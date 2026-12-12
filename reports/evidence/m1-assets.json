@@ -1,0 +1,16 @@
+[
+  {
+    "path": "assets/hand_landmarker.task",
+    "url": "https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task",
+    "size_bytes": 7819105,
+    "sha256": "fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1",
+    "license": "Apache-2.0; see docs/third-party-licenses.md"
+  },
+  {
+    "path": "data/samples/thumb_up.jpg",
+    "url": "https://storage.googleapis.com/mediapipe-assets/thumb_up.jpg",
+    "size_bytes": 80388,
+    "sha256": "5d673c081ab13b8a1812269ff57047066f9c33c07db5f4178089e8cb3fdc0291",
+    "license": "Apache-2.0; see docs/third-party-licenses.md"
+  }
+]

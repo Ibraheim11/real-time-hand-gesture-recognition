@@ -1,5 +1,9 @@
 # Dataset discovery
 
+## M1 update (supersedes M0 license uncertainty)
+
+The actual five-page English agreement has now been read. It is a custom public license and explicitly not a Creative Commons license. Its reproduction/adaptation/database-reuse grants provide a viable basis for local academic annotation work; public features and trained artifacts require a separate review because their classification is not expressly addressed. See [the clause-by-clause activity review](third-party-licenses.md). No HaGRID archive or images were acquired in M1. The original M0 findings below remain historical evidence; their unread-license statements describe M0, not current review status. The nine classes and subject-disjoint approach are approved provisionally; actual coordinate parity still requires same-image M2 evidence.
+
 **Recommendation (proposed): HaGRIDv2-1M official annotations, landmark-only subset, conditional on M2 validation and license review.** No approved final taxonomy or measured full-dataset statistics exist.
 
 ## Authoritative source register

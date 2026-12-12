@@ -18,7 +18,26 @@
 | All 13 requested files exist | PASS | Local file audit in evidence report |
 | Internal consistency reviewed | PASS | Status, classes, features, boundaries and links checked |
 
-**Overall: WARN.** A viable path exists, but unresolved license, geometry and runtime gates prevent unconditional PASS. M0 is documented and ready for review; M1 is not authorized.
+**M0 overall: WARN.** A viable path exists, but unresolved license, geometry and runtime gates prevent unconditional PASS. M0 was subsequently reviewed and accepted by the user; M1 was explicitly authorized. The table above preserves the M0 assessment.
+
+## M1 acceptance (December 12, 2026)
+
+| # | Criterion | Actual result |
+| --- | --- | --- |
+| 1–5 | M0 preserved/committed, Git initialized, private remote verified, baseline SHAs equal, M1 branch | PASS; baseline 4a8059e8f80afa698ac710c726cb30626ff0a13e |
+| 6 | Python 3.12.10 environment functional | PASS for interpreter; native runtime limitations below |
+| 7–8 | Dependency resolution and integrity | PASS; 148 lock entries, 144 installed Windows distributions; uv pip check passes |
+| 9 | All mandatory imports | FAIL where native imports are blocked; see test XML |
+| 10–11 | Structure and Jupyter execution | PASS; saved infrastructure notebook, exact .venv interpreter |
+| 12 | Detector initialization and hand extraction | BLOCKED locally by Application Control; licensed assets available but no landmarks observed |
+| 13 | Streamlit local server | PASS for startup and HTTP 200; browser/streaming acceptance not implied |
+| 14 | Webcam feasibility documented | PASS for documentation; actual frontend/physical capture UNVERIFIED |
+| 15 | Dataset/model licenses reviewed | PASS for actual text review; derived-artifact publication uncertainty retained |
+| 16 | Automated smoke tests pass | FAIL locally; failures retained rather than skipped; exact results in M1 evidence |
+| 17–19 | Ruff, CI workflow, reproducible instructions | PASS for local Ruff and created workflow/docs; hosted outcome separate |
+| 20 | No secrets/data/restricted assets committed | Candidate audit passed; payload exclusions verified; staged audit and commit file list required for preservation |
+
+**M1 overall: BLOCKED for local runtime acceptance.** Native runtime failures require approved environment/policy remediation; they are not downgraded to a hardware-only webcam warning. See [M1 evidence](../reports/evidence/m1-environment.md) for actual failures, preservation and hosted results. No M2 authorization is inferred.
 
 ## Later milestone gates (not executed)
 

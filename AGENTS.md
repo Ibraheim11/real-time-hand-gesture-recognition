@@ -2,7 +2,7 @@
 
 Project: Route Academy AI & Machine Learning Diploma, project 3.7. Developer: Ibrahem Ashraf Shaldoum. Individual project approved by academy (user-provided information).
 
-- Current milestone: M0 completed with WARN. Do not begin M1 without explicit user approval.
+- Current milestone: M1 explicitly approved after M0 was accepted with WARN. Execute foundation work only; do not begin M2 without explicit approval.
 - Preserve completed work. Inspect actual files and Git status before edits; never perform destructive cleanup.
 - Windows / PowerShell workspace: `D:\AI&MlL\real-time-hand-gesture-recognition`.
 - Mandatory scope: static, single-hand gestures; image upload and live browser webcam; custom-trained classifier on pretrained landmark detection. Dynamic gestures are excluded.
@@ -15,3 +15,7 @@ Project: Route Academy AI & Machine Learning Diploma, project 3.7. Developer: Ib
 - Unknown/low confidence and no-hand are distinct states. `no_gesture` denotes hands and must not mean no hand.
 - Optional features must not delay mandatory delivery. Target December 13, 2026; submit before December 16, 2026 (Africa/Cairo).
 - See [decision log](docs/decision-log.md), [acceptance criteria](docs/acceptance-criteria.md), and [M0 evidence](reports/evidence/m0-discovery.md).
+- M1 approved stack: Python 3.12.10, uv, local `.venv`, CPU-first MediaPipe Tasks, scikit-learn and Streamlit-WebRTC. Use `uv sync --locked --group dev`; exactly one OpenCV provider (contrib).
+- M1 may use tiny synthetic infrastructure fixtures, not project model training. No HaGRID archive downloads, final preprocessing, tuning, final UI or cloud deployment.
+- Development repository is private. Work on `feature/m1-project-foundation`; preserve main's M0 baseline. Commit/push and open a PR as authorized, but do not merge or change visibility.
+- Review [third-party licenses](docs/third-party-licenses.md) before acquiring/releasing payloads. Untracked, hash-pinned smoke assets are retrieved separately; never commit webcam media.

@@ -18,4 +18,21 @@ Date for all entries: December 12, 2026 (Africa/Cairo).
 | D12 | Do not redistribute dataset rows or detector asset until terms reviewed | Interim engineering policy because exact permissions remain unresolved |
 | D13 | Overall M0 WARN | Verified discovery complete; unresolved legal/geometry/dependency/runtime evidence |
 
-Approval requested for the next step: begin M1 with Python 3.12 as the preferred interpreter and a CPU-first stack. Dataset route and nine-class taxonomy remain conditional recommendations; M2 must validate them before they become final. No approval has been assumed and no M1 work performed.
+The preceding entries record M0 decisions. M1 approval was subsequently granted explicitly by the user; the M0 baseline is preserved in Git.
+
+## M1 decisions
+
+| ID | Decision | Status and rationale |
+| --- | --- | --- |
+| D14 | Python 3.12.10, uv and local .venv; CPU-first | Approved by user; exact dependency set is resolved in uv.lock |
+| D15 | Private GitHub development, main baseline, M1 feature branch and PR | Approved; no merge or public visibility change authorized |
+| D16 | OpenCV contrib as the sole provider | Chosen because MediaPipe requires it; do not additionally install opencv-python |
+| D17 | HaGRID agreement is custom, not CC | Verified from actual English PDF; academic local work viable, public artifact classification remains a review gate |
+| D18 | Separately retrieved Apache-2.0 official MediaPipe smoke resources | Official model-card and test-package evidence; payloads remain untracked and hash-pinned |
+| D19 | Synthetic infrastructure training only; no gesture model | M1 boundary; explicit unavailable-model behavior prevents fabricated predictions |
+| D20 | Windows and Linux hosted CI matrix | Tests the universal lockfile on both target development and likely deployment platforms; no webcam or large data |
+| D21 | No optional Plotly/XGBoost | Defer to reduce dependencies and preserve deadline |
+
+M2 requires a new explicit approval. Dataset parity and the public artifact review must not be mistaken for resolved issues.
+
+D22: Actual native-library loads were blocked by Windows Application Control; keep local M1 runtime status BLOCKED, retain failures in test evidence, and do not modify security policy. Preserve work in a draft PR for review and observe hosted CI separately. This does not grant local acceptance, merge approval or M2 authorization.

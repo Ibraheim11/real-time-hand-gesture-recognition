@@ -8,6 +8,9 @@ __pycache__/
 htmlcov/
 .vscode/
 .idea/
+.codex/
+.agents/
+.aws/
 .env
 .env.*
 !.env.example
@@ -34,6 +37,9 @@ model/artifacts/**
 *.task
 webcam_captures/
 captures/
+*.mp4
+*.avi
+*.webm
 dist/
 build/
 *.egg-info/
