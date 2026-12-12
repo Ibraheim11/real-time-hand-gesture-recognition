@@ -1,5 +1,23 @@
 # Decision log
 
+## M4/M5 recovery — December 13, 2026
+
+- D38: User explicitly authorizes M4/M5 and interrupted-session recovery. Work on
+  `feature/m4-m5-model-training` based exactly on accepted cf8f1f6; preserve all
+  completed experiments and prior evidence. No M6/M7, merge or visibility change.
+- D39: Recovered nine matching completed experiment artifacts; no freeze/test ledger
+  or running worker existed. Reuse all fits; new work is grouped calibration,
+  isolated negatives, frozen evaluation/export and notebook/reporting.
+- D40: Pre-test final-selection rule admits candidates within .002 validation macro
+  F1 of best, then avoids stored support examples and minimizes artifact size.
+  Include logistic alongside the strongest SVM/forest finalists; select logistic.
+- D41: Sigmoid calibration uses training-only grouped OOF scores. Validation-negative
+  rejection optimized on fixed .01 threshold grid with >=95% known coverage;
+  lowest tie. Freeze .97 and artifact hashes before final test. No refitting after.
+- D42: One final evaluation completed; later reporting loads saved results. Export
+  remains private/untracked under conditional custom-license review. Source/hashes
+  and local-generation instructions are publication-safe packaging for now.
+
 ## M2/M3 decisions — December 13, 2026 (Africa/Cairo)
 
 - D30: The attached request accepts M1-R and explicitly approves M2/M3 together.

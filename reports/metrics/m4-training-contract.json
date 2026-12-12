@@ -1,0 +1,177 @@
+{
+  "fingerprint": "0f6864cafcb86bdc592d76983230a42051f9745aa25026ece9aa17636b918a77",
+  "config": {
+    "schema": "route-gesture-training-v1",
+    "seed": 42,
+    "feature_version": "xy-wrist-maxradius-distances-v1",
+    "feature_dimension": 52,
+    "cv_folds": 3,
+    "selection_metric": "validation_macro_f1",
+    "tune_top": 2,
+    "minimum_known_validation_coverage": 0.95,
+    "unknown_labels": [
+      "stop",
+      "point",
+      "peace_inverted",
+      "no_gesture"
+    ],
+    "negative_per_class_per_partition": 100,
+    "negative_subject_cap": 5,
+    "calibration": "sigmoid_training_group_oof_ensemble_false",
+    "candidates": {
+      "dummy": {
+        "strategy": "prior"
+      },
+      "logistic": {
+        "C": 1.0,
+        "solver": "lbfgs",
+        "max_iter": 2000
+      },
+      "forest": {
+        "n_estimators": 200,
+        "max_depth": 24,
+        "min_samples_leaf": 1
+      },
+      "svm": {
+        "C": 10.0,
+        "gamma": "scale",
+        "cache_size": 256
+      },
+      "mlp": {
+        "hidden_layer_sizes": [
+          128,
+          64
+        ],
+        "alpha": 0.001,
+        "max_iter": 400,
+        "batch_size": 128
+      }
+    },
+    "search": {
+      "logistic": [
+        {
+          "C": 0.1
+        },
+        {
+          "C": 10.0
+        }
+      ],
+      "forest": [
+        {
+          "n_estimators": 100,
+          "max_depth": 12
+        },
+        {
+          "max_depth": null,
+          "min_samples_leaf": 2
+        }
+      ],
+      "svm": [
+        {
+          "C": 1.0
+        },
+        {
+          "C": 100.0
+        }
+      ],
+      "mlp": [
+        {
+          "hidden_layer_sizes": [
+            64
+          ],
+          "alpha": 0.0001
+        },
+        {
+          "hidden_layer_sizes": [
+            128
+          ],
+          "alpha": 0.001
+        }
+      ]
+    }
+  },
+  "dataset_archive_sha256": "ca27a177cc9f061e92d59f6a7d9b1b10fe2ee8289ab5f2068cde6ab197d2a286",
+  "data_hashes": {
+    "train-pending.npz": "958a7280021f46eee35d2ab99ad550e00d7446e7cc4ed3df395d5d2249524e58",
+    "val-pending.npz": "a0db405a367c433a7bdd6b1d5e5d50026143e50df82bec2c07cf1fe51ca61c3f",
+    "test-pending.npz": "651ddc215f078b51f8db96cd6eebb0190f811c436ba52ee89313847064a6f955",
+    "train-features.npz": "4fb36af88a026550a63ba5bf466d867237a7beb6a9ea686d512ceb5dd037441c",
+    "val-features.npz": "90f56434fc7b36bd3699c99fbbac767c826e8522f83dee6a8bb055f4890a62c3",
+    "test-features.npz": "0a82e62e84c63fc73408a6fc27a1fcc1c3e35c735a7099d7cbcdad39473513d6"
+  },
+  "feature_version": "xy-wrist-maxradius-distances-v1",
+  "feature_names": [
+    "landmark_0_x",
+    "landmark_0_y",
+    "landmark_1_x",
+    "landmark_1_y",
+    "landmark_2_x",
+    "landmark_2_y",
+    "landmark_3_x",
+    "landmark_3_y",
+    "landmark_4_x",
+    "landmark_4_y",
+    "landmark_5_x",
+    "landmark_5_y",
+    "landmark_6_x",
+    "landmark_6_y",
+    "landmark_7_x",
+    "landmark_7_y",
+    "landmark_8_x",
+    "landmark_8_y",
+    "landmark_9_x",
+    "landmark_9_y",
+    "landmark_10_x",
+    "landmark_10_y",
+    "landmark_11_x",
+    "landmark_11_y",
+    "landmark_12_x",
+    "landmark_12_y",
+    "landmark_13_x",
+    "landmark_13_y",
+    "landmark_14_x",
+    "landmark_14_y",
+    "landmark_15_x",
+    "landmark_15_y",
+    "landmark_16_x",
+    "landmark_16_y",
+    "landmark_17_x",
+    "landmark_17_y",
+    "landmark_18_x",
+    "landmark_18_y",
+    "landmark_19_x",
+    "landmark_19_y",
+    "landmark_20_x",
+    "landmark_20_y",
+    "distance_4_8",
+    "distance_4_12",
+    "distance_4_16",
+    "distance_4_20",
+    "distance_8_12",
+    "distance_8_16",
+    "distance_8_20",
+    "distance_12_16",
+    "distance_12_20",
+    "distance_16_20"
+  ],
+  "labels": [
+    "call",
+    "dislike",
+    "fist",
+    "like",
+    "ok",
+    "one",
+    "palm",
+    "peace",
+    "rock"
+  ],
+  "dependencies": {
+    "scikit-learn": "1.10.0",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "joblib": "1.6.0",
+    "mediapipe": "1.4.0",
+    "pandas": "3.1.2"
+  },
+  "configuration_source_sha256": "abb567aac558d5ce7f528d24d5bb14fd1410d1c228227512cfcf20cb33ee6ed3"
+}

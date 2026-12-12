@@ -1,5 +1,22 @@
 # Risks and mitigations
 
+## M4/M5 measured limitations
+
+Known-class test accuracy is .991111 on stored landmarks; it is not end-to-end
+webcam accuracy. Threshold .97 rejects only .66 of 400 held-out source-domain
+unknown hands, leaving .34 false acceptance. No reliable open-set claim; display
+unknown/low confidence separately and evaluate live behavior in later milestones.
+No-hand/multi-hand/invalid states are explicit runtime outputs. Physical webcam
+remains unverified. Aspect/orientation/source-label and perceptual-duplicate limits
+from M2/M3 remain. Repeated validation comparisons create selection optimism;
+single frozen test result and complete comparison logs are preserved.
+
+Selected logistic state avoids support examples, but custom-license learned-weight
+classification is unresolved. Keep export private; retain attribution, license,
+disclaimers and changes for any approved release. Candidate RBF SVMs retain
+transformed training rows; do not distribute them as unrestricted learned weights.
+Joblib loads trusted local outputs only, with checksum/schema/dependency checks.
+
 ## M2/M3 observations — December 13, 2026
 
 Completion update: acquisition recovered and all ZIP CRCs passed. The 27-image

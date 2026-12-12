@@ -1,0 +1,5 @@
+# Adds only the model source directory to the accepted scoped data overlay.
+services:
+  worker:
+    volumes:
+      - ./model:/workspace/model

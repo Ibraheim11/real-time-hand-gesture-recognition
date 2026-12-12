@@ -76,7 +76,7 @@ def records(stream):
         raise ValueError("Trailing JSON data")
 
 
-def validate_record(record, label):
+def validate_record(record, label, *, allowed_labels=CLASSES):
     """One label, box and detection only; no undocumented per-hand association."""
     if not isinstance(record, dict):
         return "schema", None
@@ -89,7 +89,7 @@ def validate_record(record, label):
         return "missing_landmarks", None
     if len(labels) != 1 or len(boxes) != 1 or len(hands) != 1:
         return "multi_hand_or_alignment_ambiguity", None
-    if labels != [label] or label not in CLASSES:
+    if labels != [label] or label not in allowed_labels:
         return "label_mismatch", None
     try:
         points = np.asarray(hands[0], dtype=float)
