@@ -2,6 +2,13 @@
 
 ## M2/M3 observations — December 13, 2026
 
+Completion update: acquisition recovered and all ZIP CRCs passed. The 27-image
+diagnostic passed fixed criteria, with one original no-hand result; representative
+nine-class indexed overlays were reviewed. Sampling retained 14,400 isolated hands.
+This closes the bounded M2/M3 data gate, not global detector reliability, pixel-isotropic
+aspect correction, physical camera delivery or final model publication. Final actual
+results supersede the in-progress risk wording below.
+
 Official object-storage access has shown intermittent DNS failures and slow
 transfers. Resume preserves the ETag-validated prefix/chunks; HTTP retries are
 bounded. Cached small-range reads avoid repeated tiny requests for streaming JSON.

@@ -22,6 +22,11 @@
   out of Git. The custom license supplies a conditional adapted-model path with
   notices and same-version terms, but actual weight classification/release needs
   review. No model training, merging, public visibility or deployment is authorized.
+- D37: Actual acquisition/validation and 27-image diagnostics completed. Retain all
+  nine classes and 14,400 samples in official partitions. Representative indexed
+  overlays support semantics/full-image ordering. Record M2/M3 data-ready after
+  reproducible artifacts, executed notebook and final checks, with bounded detector,
+  aspect and publication limitations. Await separate M4/M5 approval.
 
 Date for all entries: December 12, 2026 (Africa/Cairo).
 

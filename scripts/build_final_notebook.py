@@ -23,10 +23,12 @@ def build(*, execute=True):
             "from pathlib import Path\nimport json\nfrom collections import Counter\n"
             "import numpy as np\nimport pandas as pd\nimport matplotlib.pyplot as plt\n"
             "from IPython.display import display\n"
+            "from IPython import get_ipython\n"
             "from model.preprocess import features, FEATURE_NAMES, VERSION\n"
             "from src.data.annotations import CLASSES\n"
             "from src.data.pipeline import assert_isolation\n"
             "from src.data.acquisition import sha256\n"
+            "get_ipython().run_line_magic('matplotlib', 'inline')\n"
             "ROOT = Path.cwd()\nMETRICS = ROOT / 'reports/metrics'\n"
             "FIGURES = ROOT / 'reports/figures'\nFIGURES.mkdir(parents=True, exist_ok=True)"
         ),

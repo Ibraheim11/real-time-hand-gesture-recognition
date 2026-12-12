@@ -1,5 +1,6 @@
 """Export shared features only after the actual same-image diagnostic gate."""
 
+import argparse
 import json
 from pathlib import Path
 
@@ -11,7 +12,7 @@ from src.data.annotations import CLASSES, SPLITS
 from src.data.pipeline import assert_isolation
 
 
-def finalize():
+def finalize(*, visual_review_recorded=False):
     metrics = Path("reports/metrics")
     report = json.loads((metrics / "m2-validation.json").read_text())
     parity = json.loads((metrics / "m2-compatibility.json").read_text())
@@ -43,7 +44,21 @@ def finalize():
         with np.load(destination, allow_pickle=False) as restored:
             np.testing.assert_array_equal(restored["features"], matrix)
         report["artifact_sha256"][destination.name] = sha256(destination)
-    report["status"] = "CONDITIONAL_SCIENTIFIC_REVIEW_REQUIRED"
+    report["status"] = (
+        "PASS_M2_M3_DATA_READY"
+        if visual_review_recorded
+        else "CONDITIONAL_SCIENTIFIC_REVIEW_REQUIRED"
+    )
+    if visual_review_recorded:
+        report["scientific_review"] = {
+            "visual_scope": "nine representative original-image indexed overlays, one per class",
+            "findings": "gesture meanings and landmark index/full-image association supported",
+            "limits": "bounded stratified diagnostic; no pixel-isotropic aspect correction "
+            "or global quality guarantee; see measured detection counts",
+            "original_detection_counts": parity["original_hand_counts"],
+            "mirror_detection_counts": parity["mirror_runtime_diagnostic"]["hand_counts"],
+            "publication": "actual trained-model release review still required",
+        }
     report["coordinate_contract"] = (
         "full-image normalized xy; aspect correction omitted consistently"
     )
@@ -54,4 +69,6 @@ def finalize():
 
 
 if __name__ == "__main__":
-    finalize()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--visual-review-recorded", action="store_true")
+    finalize(visual_review_recorded=parser.parse_args().visual_review_recorded)

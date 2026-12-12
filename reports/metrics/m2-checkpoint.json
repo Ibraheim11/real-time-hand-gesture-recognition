@@ -1,16 +1,16 @@
 {
-  "checked_utc": "2026-12-12T22:53:44.211385+00:00",
-  "prefix_bytes": 73400320,
-  "completed_chunk_bytes": 192937984,
-  "partial_chunk_bytes": 17031168,
+  "checked_utc": "2026-12-12T23:15:05.180464+00:00",
+  "prefix_bytes": 0,
+  "completed_chunk_bytes": 651932450,
+  "partial_chunk_bytes": 0,
   "http": {
     "url": "https://rndml-team-cv.obs.ru-moscow-1.hc.sbercloud.ru/datasets/hagrid_v2/annotations_with_landmarks/annotations.zip",
     "bytes": 719041314,
     "etag": "\"dce88057a11a665ec53ef1ac9bf2acd4-138\""
   },
-  "complete_archive_present": false,
-  "validation_report_present": false,
-  "original_sample_images": 0,
+  "complete_archive_present": true,
+  "validation_report_present": true,
+  "original_sample_images": 27,
   "notebook": "created; execution must be established from actual cell outputs",
   "webcam": "NOT VERIFIED"
 }

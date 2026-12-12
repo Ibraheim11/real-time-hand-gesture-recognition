@@ -8,7 +8,9 @@ Run with the accepted image, without rebuilding dependencies:
 ```powershell
 docker compose -f compose.yaml -f compose.data.yaml run --rm worker python -m scripts.acquire_hagrid
 docker compose -f compose.yaml -f compose.data.yaml run --rm worker python -m scripts.prepare_data
+docker compose -f compose.yaml -f compose.data.yaml run --rm worker python -m scripts.prefetch_parity_images
 docker compose -f compose.yaml -f compose.data.yaml run --rm worker python -m scripts.check_hagrid_compatibility
+docker compose -f compose.yaml -f compose.data.yaml run --rm worker python -m scripts.finalize_data
 docker compose -f compose.yaml -f compose.data.yaml run --rm worker python -m scripts.build_final_notebook
 ```
 
@@ -56,6 +58,19 @@ processing. `*-pending.npz` artifacts are explicitly not training-ready until th
 same-image gate and scientific review pass. Do not infer PASS from unit tests.
 
 Same-image diagnostics select three seed-42 validation images per candidate class.
+Optional prefetch uses three bounded I/O connections and a private ETag-keyed block
+cache, preserves completed original images and verifies each against its ZIP CRC.
+Run finalization only after a passing diagnostic and scientific review; it does not
+fit any transformation or model. Uncertainty must not be overwritten as PASS.
+After actually reviewing private indexed overlays, use `--visual-review-recorded`
+on finalization; otherwise output remains conditional. Run preparation, finalization,
+notebook execution and `scripts.verify_data_outputs` sequentially.
+
+Actual December 13 run: 281,190 records; 214,211 passed validation; ten duplicate
+rows quarantined; 214,201 eligible and 14,400 selected. Source subject/sample
+overlap groups were zero. Selected isolation checks all zero. Same-image diagnostic
+passed with 26/27 original single-hand detections and one no-hand. All nine class
+meanings were visually reviewed. See aggregate metrics for errors and limitations.
 Only bounded ZIP ranges are read from official original-image archives. ZIP reads
 check image CRC; image SHA-256 and dimensions are recorded privately. The actual
 CPU MediaPipe Tasks detector is compared with stored landmarks in original image

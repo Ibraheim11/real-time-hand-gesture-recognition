@@ -5,8 +5,10 @@ import zipfile
 from pathlib import Path
 
 import numpy as np
+import pytest
 
 from model.preprocess import VERSION
+from scripts.finalize_data import finalize
 from src.data.acquisition import sha256
 from src.data.annotations import CLASSES, SPLITS
 from src.data.pipeline import run
@@ -60,3 +62,17 @@ def test_artifacts_resume_reproducibility_and_quarantine(tmp_path, monkeypatch):
         with np.load(path, allow_pickle=False) as restored:
             assert restored["landmarks"].shape == (18, 21, 2)
             assert set(restored["labels"]) == set(CLASSES)
+    Path("reports/metrics/m2-compatibility.json").write_text(json.dumps({"status": "BLOCKED"}))
+    with pytest.raises(ValueError, match="diagnostic has not passed"):
+        finalize()
+    assert not Path("data/processed/hagrid-v2-1m/train-features.npz").exists()
+    Path("reports/metrics/m2-compatibility.json").write_text(
+        json.dumps({"status": "PASS_DIAGNOSTIC_ONLY", "purpose": "synthetic test only"})
+    )
+    finalize()
+    with np.load("data/processed/hagrid-v2-1m/train-features.npz", allow_pickle=False) as artifact:
+        assert artifact["features"].shape == (18, 52)
+        assert artifact["version"].item() == VERSION
+        assert len(artifact["names"]) == 52
+    report = json.loads(Path("reports/metrics/m2-validation.json").read_text())
+    assert report["status"] == "CONDITIONAL_SCIENTIFIC_REVIEW_REQUIRED"

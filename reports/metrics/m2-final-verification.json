@@ -1,0 +1,54 @@
+{
+  "status": "PASS_M2_M3_DATA_READY",
+  "raw_candidate_records": 281190,
+  "validation_passed": 214211,
+  "validation_exclusion_reasons": {
+    "multi_hand_or_alignment_ambiguity": 64184,
+    "landmark_shape": 2524,
+    "coordinate_range": 216,
+    "landmark_bbox_mismatch": 54,
+    "label_mismatch": 1
+  },
+  "quarantine_rows": 10,
+  "eligible_after_quarantine": 214201,
+  "selected": 14400,
+  "split_sizes": {
+    "train": 10800,
+    "val": 1350,
+    "test": 2250
+  },
+  "selected_subjects": {
+    "train": 4607,
+    "val": 375,
+    "test": 676
+  },
+  "selected_overlap": {
+    "subject": 0,
+    "sample": 0,
+    "raw_hash": 0,
+    "feature_hash": 0
+  },
+  "notebook": {
+    "executed_code_cells": 8,
+    "embedded_aggregate_plots": 4,
+    "errors": 0,
+    "all_imports_first_code_cell": true,
+    "identifier_output_audit": "PASS",
+    "sha256": "a5ffaa90c2662444b3c0a77406a72d37fe029988fc7ce61d27250a1968b4a6ee"
+  },
+  "artifact_integrity": "six hashes and train/val shared-feature samples verified",
+  "tests": [
+    {
+      "name": "pytest",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "tests": "54",
+      "time": "45.575",
+      "timestamp": "2026-12-12T23:14:03.815343+00:00",
+      "hostname": "187e26231464"
+    }
+  ],
+  "webcam": "NOT VERIFIED",
+  "model_training": "NOT PERFORMED"
+}

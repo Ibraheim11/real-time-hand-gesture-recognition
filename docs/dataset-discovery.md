@@ -2,6 +2,13 @@
 
 ## M2/M3 update — December 13, 2026
 
+Observed completion: all nine candidate classes retained after actual validation
+and representative visual review. 281,190 candidate records scanned; 14,400 hands
+selected with official subject isolation. The 27-image same-image diagnostic passed
+its fixed criteria. See [final evidence](../reports/evidence/m2-m3-data-pipeline.md)
+for measured counts/errors and bounded conclusions; no global annotation-quality
+or exact detector-equality claim is made.
+
 M2/M3 are explicitly approved. Official source revision reconfirmed through GitHub:
 `1f2ff7b2a6e648ad50328e565428bb1130cced01` (master). The selected version is
 HaGRIDv2-1M, announced September 24, 2024. Source revision is distinct from the

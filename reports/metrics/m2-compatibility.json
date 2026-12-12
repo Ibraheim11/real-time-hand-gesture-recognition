@@ -1,0 +1,79 @@
+{
+  "status": "PASS_DIAGNOSTIC_ONLY",
+  "criteria": {
+    "samples_per_class": 3,
+    "one_hand_rate_min": 0.9,
+    "median_point_error_max": 0.1,
+    "p95_point_error_max": 0.25,
+    "median_feature_rmse_max": 0.1,
+    "p95_feature_rmse_max": 0.25
+  },
+  "attempted": 27,
+  "one_hand": 26,
+  "one_hand_per_class": {
+    "like": 2,
+    "dislike": 3,
+    "fist": 3,
+    "palm": 3,
+    "peace": 3,
+    "ok": 3,
+    "one": 3,
+    "call": 3,
+    "rock": 3
+  },
+  "errors": [],
+  "source": "official original class ZIP HTTP ranges, validation only",
+  "mirroring_policy": "original unmirrored inputs; signed x retained",
+  "coordinate_policy": "normalized x/image_width, y/image_height; no aspect correction",
+  "physical_webcam": "NOT VERIFIED",
+  "handedness_counts": {
+    "Left": 12,
+    "missing": 1,
+    "Right": 14
+  },
+  "original_hand_counts": {
+    "1": 26,
+    "0": 1
+  },
+  "image_size_counts": {
+    "[1440, 1920]": 16,
+    "[1920, 1440]": 2,
+    "[1445, 1920]": 1,
+    "[1280, 720]": 2,
+    "[1437, 1920]": 1,
+    "[912, 1920]": 1,
+    "[863, 1920]": 1,
+    "[1920, 1080]": 1,
+    "[1920, 960]": 1,
+    "[1920, 1920]": 1
+  },
+  "nontrivial_exif_orientation": 0,
+  "point_error": {
+    "median": 0.01768112971363033,
+    "p95": 0.0534853965922676
+  },
+  "feature_rmse": {
+    "median": 0.022462578490376472,
+    "p95": 0.08147681690752506
+  },
+  "crop_mapped_error": {
+    "median": 0.3138357931637119,
+    "p95": 0.4492789847761087
+  },
+  "mirrored_error": {
+    "median": 1.9770704953100044,
+    "p95": 4.994233354007282
+  },
+  "mirror_runtime_diagnostic": {
+    "attempted": 26,
+    "one_hand": 24,
+    "hand_counts": {
+      "1": 24,
+      "0": 1,
+      "2": 1
+    },
+    "median_feature_rmse": 0.03092894982546568,
+    "p95_feature_rmse": 0.06907170861959457
+  },
+  "private_manifest_sha256": "8078ba6c70dc2523afce3352b0ad2b0f46dbe303ff8b94463b82aacf4b8fb9ab"
+}

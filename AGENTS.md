@@ -3,6 +3,7 @@
 Project: Route Academy AI & Machine Learning Diploma, project 3.7. Developer: Ibrahem Ashraf Shaldoum. Individual project approved by academy (user-provided information).
 
 - Current milestone: M1-R accepted; the December 13, 2026 request explicitly approves M2 and M3 together. Execute data acquisition, validation, EDA and shared features only. M4/M5 training/tuning remain unauthorized.
+- M2/M3 execution now records PASS for data readiness in `reports/evidence/m2-m3-data-pipeline.md`: 14,400 hands, nine classes, 52 features, actual same-image diagnostic, executed notebook and 54 passing Docker tests. This is engineering evidence, not inferred user approval for M4/M5. Preserve private data and wait for explicit next-milestone authorization.
 - Preserve completed work. Inspect actual files and Git status before edits; never perform destructive cleanup.
 - Windows / PowerShell workspace: `D:\AI&MlL\real-time-hand-gesture-recognition`.
 - Mandatory scope: static, single-hand gestures; image upload and live browser webcam; custom-trained classifier on pretrained landmark detection. Dynamic gestures are excluded.
