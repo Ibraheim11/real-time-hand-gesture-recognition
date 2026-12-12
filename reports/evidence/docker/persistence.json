@@ -1,0 +1,21 @@
+{
+  "after_compose_down": {
+    "data/processed/m1r-persistence.txt": {
+      "exists": true,
+      "sha256": "5b164c18456a2f76c1bd1ed9eebceed5655162fcbdfbd0537b6da9eb5ddda3ff"
+    },
+    "model/artifacts/m1r-synthetic.joblib": {
+      "exists": true,
+      "sha256": "a2ad43729f94da935882c451252f9b88fb7c7cc055f040f409cadc3867aec32b"
+    },
+    "reports/evidence/docker/infrastructure-smoke.ipynb": {
+      "exists": true,
+      "sha256": "6619105c318391ef0a3f03d6333a003e57a0f697dee290f819430c9783c34182"
+    },
+    "reports/evidence/docker/acceptance.json": {
+      "exists": true,
+      "sha256": "ca9041c860b5fb1e7c8b670b80a0ff778ec58cd852a72810183b0faccf1d25d6"
+    }
+  },
+  "original_hashes_preserved": true
+}

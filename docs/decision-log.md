@@ -38,3 +38,12 @@ M2 requires a new explicit approval. Dataset parity and the public artifact revi
 D22: Actual native-library loads were blocked by Windows Application Control; keep local M1 runtime status BLOCKED, retain failures in test evidence, and do not modify security policy. Preserve work in a draft PR for review and observe hosted CI separately. This does not grant local acceptance, merge approval or M2 authorization.
 
 D23: Initial hosted CI found separate portability/test defects. Add Linux EGL/GLES dependencies, use the actual HandLandmark module export, and replace AppTest's incompatible mock with an actual HTTP/WebSocket app session. Preserve the failed run reference; do not describe hosted failures as local security-policy problems.
+
+## M1-R recovery decisions
+
+- D24: User explicitly approved Docker Linux containers on the existing WSL2 backend as the primary environment, subject to host/organizational policy. Native Windows stays blocked; preserve `.venv` and prior evidence. No security or global resource settings changed.
+- D25: Use official Python 3.12.10 slim-bookworm and Astral uv 0.13.7 images pinned by verified digests, with the existing uv.lock. Install required native Linux graphics/audio libraries; no CUDA/deep-learning stack.
+- D26: Dedicated Compose project with shared image, non-root UID/GID, localhost ports and scoped persistence. Notebook/worker are opt-in, with conservative memory/thread limits for the 3.7 GiB VM. Jupyter authentication stays enabled.
+- D27: Interrupted build output was recovered: package connection timeout, not successful image creation. Resume with ordinary cache, bounded longer retries/timeouts and build-only package cache; do not change versions or prune resources.
+- D28: Add only a privacy-preserving receive-frame counter and its concurrency test to distinguish browser preview from server-received media. No gesture predictions or recordings. M2 and final UI remain out of scope.
+- D29: Docker Linux acceptance passed: 30 tests with zero skips, actual detector/synthetic fitting/Jupyter/WebRTC script sessions, authenticated notebook and persistence. Native Windows remains blocked; physical browser camera and HaGRID parity remain separate manual/M2 gates. Keep project services stopped after verification.

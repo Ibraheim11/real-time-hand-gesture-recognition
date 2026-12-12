@@ -1,5 +1,9 @@
 # Risks and mitigations
 
+M1-R update: Docker Linux/WSL2 is explicitly approved as the primary execution environment. This is a supported environment choice, not a change to Windows Application Control. Native evidence remains historical and blocked. Docker's VM has about 3.7 GiB: run large workers/notebooks separately, stream future datasets, cap threads and avoid global configuration changes. PyPI connectivity caused the interrupted build to fail; bounded retries and build-only caches reduce repeated downloads without changing the lockfile. Browser-to-container ICE connectivity remains a separate manual risk; a 200 response cannot prove camera frames. See [recovery evidence](../reports/evidence/m1-docker-runtime.md).
+
+Recovery outcome: Docker infrastructure passed all 30 tests and explicit runtime/persistence/authentication checks. This closes the primary execution-environment blocker for future approved work, while the unchanged native Windows environment is still blocked. The 2.44 GB development image and build cache consume disk; no automatic pruning is authorized. Apt packages are not snapshot-pinned. Physical media delivery, HaGRID geometry and public model/feature publication remain open gates.
+
 M1 update: the English dataset license has been read; academic local reuse is viable under its custom grants. The remaining legal uncertainty concerns classification/publication of features and trained artifacts. MediaPipe local smoke use is supported by model-specific and test-package Apache-2.0 notices. See [license review](third-party-licenses.md). Historical M0 statuses in the table below are superseded by this update and [M1 evidence](../reports/evidence/m1-environment.md). Actual HaGRID same-image parity and physical webcam behavior remain separate gates.
 
 | Risk / status | Impact | Practical mitigation and fallback | Closure gate |

@@ -1,8 +1,27 @@
 """M1 development smoke application. No gesture model or predictions are available."""
 
+from threading import Lock
+
 import streamlit as st
 
 MODEL_STATUS = "Final gesture model is not available. No gesture predictions are produced."
+
+
+class FrameCounter:
+    """Count server-received frames without retaining any image or recording."""
+
+    def __init__(self) -> None:
+        self._lock = Lock()
+        self._count = 0
+
+    def receive(self, frame):
+        with self._lock:
+            self._count += 1
+        return frame
+
+    def count(self) -> int:
+        with self._lock:
+            return self._count
 
 
 def main() -> None:
@@ -18,12 +37,19 @@ def main() -> None:
             "See docs/runtime-feasibility.md for the environment checks."
         )
         return
-    webrtc_streamer(
+    if "m1_frame_counter" not in st.session_state:
+        st.session_state.m1_frame_counter = FrameCounter()
+    counter = st.session_state.m1_frame_counter
+    context = webrtc_streamer(
         key="m1-camera-preview",
         mode=WebRtcMode.SENDRECV,
         media_stream_constraints={"video": True, "audio": False},
         async_processing=True,
+        video_frame_callback=counter.receive,
     )
+    st.button("Refresh frame count")
+    st.metric("Frames received by Python", counter.count())
+    st.caption(f"WebRTC playing: {context.state.playing}")
     st.info("Use Start to request camera access, and Stop to release the camera.")
 
 

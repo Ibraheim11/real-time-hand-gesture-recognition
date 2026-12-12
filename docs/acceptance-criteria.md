@@ -39,6 +39,26 @@
 
 **M1 overall: BLOCKED for local runtime acceptance.** Native runtime failures require approved environment/policy remediation; they are not downgraded to a hardware-only webcam warning. See [M1 evidence](../reports/evidence/m1-environment.md) for actual failures, preservation and hosted results. No M2 authorization is inferred.
 
+## M1-R recovery acceptance
+
+**PASS for Docker Linux infrastructure; physical webcam remains a manual gate. Native Windows remains BLOCKED.** See [actual evidence](../reports/evidence/m1-docker-runtime.md).
+
+| Gate | Observed result |
+| --- | --- |
+| Authorized WSL2/Linux Docker runtime | PASS; existing desktop-linux backend, no global policy/config changes |
+| Image build and non-root start | PASS; pinned Python/uv, UID 1000, scoped mounts and localhost ports |
+| Dependency integrity and complete tests | PASS; 144 distributions, one OpenCV provider; 30/30 tests, zero skips (original 29 preserved) |
+| MediaPipe hand/blank/mirror detection | PASS; actual 21x3 landmarks, Right/Left mirror outputs, blank=0 |
+| Synthetic sklearn fitting/inference/serialization | PASS; infrastructure fixture only, no gesture metrics |
+| PyAV/WebRTC/Jupyter | PASS in Linux; imports, notebook execution and authenticated notebook API |
+| Streamlit real script session | PASS; HTTP/health 200, WebSocket completion, component initialized |
+| Persistence and permissions | PASS; non-root writes survive down and fresh worker; original hashes unchanged |
+| Reproducible commands and preservation | PASS; Docker setup/evidence, Windows environment preserved |
+| Security settings unchanged | PASS; no weakening, no privileged container/socket/GPU or public ports |
+| Physical browser webcam and ICE/media | MANUAL GATE; backend success is not physical-frame evidence |
+
+M2 remains unstarted; a new approval is required. Subsequent milestone gates below remain future requirements.
+
 ## Later milestone gates (not executed)
 
 - M1: Python/Windows dependency resolution and import smoke tests succeed; exact versions locked; no secrets/raw data tracked; CI configured.

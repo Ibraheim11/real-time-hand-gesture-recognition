@@ -1,5 +1,15 @@
 # Real-Time AI Hand Gesture Recognition System
 
+**M1-R runtime recovery: PASS for Docker Linux infrastructure (30 tests passed).** Docker Linux on WSL2 is the approved primary environment; native Windows remains blocked and preserved. Physical webcam/ICE validation remains a manual gate. See [Docker setup](docs/docker-setup.md) and [recovery evidence](reports/evidence/m1-docker-runtime.md). No final gesture model exists.
+
+```powershell
+docker compose build app
+docker compose run --rm worker python -m scripts.docker_smoke
+docker compose up -d --wait app
+```
+
+Open `http://localhost:8501`. Start the camera manually, grant browser permission, then refresh **Frames received by Python** to verify incoming frames; preview alone is insufficient. No video is stored. For authenticated Jupyter on demand: `docker compose --profile notebook up -d --wait notebook`, then privately inspect its token with `docker compose exec notebook jupyter server list`. Stop project services with `docker compose --profile notebook --profile tools down` (no `--volumes`).
+
 Route Academy AI & Machine Learning Diploma project **3.7**, developed individually by **Ibrahem Ashraf Shaldoum**.
 
 The planned system uses pretrained MediaPipe hand detection and a custom-trained static gesture classifier. Mandatory inputs are uploaded images and live browser webcam video, with landmark overlays, labels, confidence, low-confidence rejection, and a separate no-hand state.

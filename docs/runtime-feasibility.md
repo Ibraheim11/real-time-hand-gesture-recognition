@@ -1,5 +1,7 @@
 # M1 runtime feasibility
 
+M1-R update: Docker Linux on the existing WSL2 backend is the approved recovery route. Its actual runtime results are separate from the historical Windows failures below: see [Docker evidence](../reports/evidence/m1-docker-runtime.md). The smoke app includes a synchronized frame counter that retains no images; a manual browser test must show this counter increasing before physical media success can be claimed. A new concurrency/privacy test supplements the original 29 tests; no baseline check was removed.
+
 M1 is infrastructure only: no final feature pipeline, trained gesture classifier or recognition UI exists. Exact outcomes are recorded in [M1 evidence](../reports/evidence/m1-environment.md) and the test XML; do not infer live behavior from package imports.
 
 ## Local Windows observations

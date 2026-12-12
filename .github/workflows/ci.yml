@@ -10,6 +10,27 @@ permissions:
   contents: read
 
 jobs:
+  docker-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Match project bind-mount ownership to the Linux runner
+        run: |
+          echo "LOCAL_UID=$(id -u)" >> "$GITHUB_ENV"
+          echo "LOCAL_GID=$(id -g)" >> "$GITHUB_ENV"
+      - name: Build independently from the allowlisted context
+        run: docker compose build app
+      - name: Run the same Linux acceptance with persistent evidence
+        run: docker compose run --rm worker python -m scripts.docker_smoke
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: docker-runtime-evidence
+          path: reports/evidence/docker/
+      - name: Stop only this project's services; retain data
+        if: always()
+        run: docker compose --profile tools --profile notebook down
   smoke:
     strategy:
       fail-fast: false

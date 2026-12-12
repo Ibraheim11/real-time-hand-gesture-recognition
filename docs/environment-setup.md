@@ -1,5 +1,7 @@
 # Reproducible environment
 
+M1-R update: the user approved Docker Linux/WSL2 as the primary environment. Use [Docker setup](docker-setup.md); the native Windows instructions below are preserved for historical reproducibility, not a recommendation to continue native troubleshooting. Existing dependency versions and lockfile are unchanged. Docker acceptance results live separately in [recovery evidence](../reports/evidence/m1-docker-runtime.md).
+
 Approved interpreter: CPython **3.12.10**, Windows AMD64. Environment: project-local `.venv`; manager: uv **0.13.7**. No global interpreter/package change is required. Use the project root as working directory.
 
 Local acceptance is currently **BLOCKED** by Windows Application Control on native modules. The commands below reproduce the resolved environment; they do not promise that this machine's policy will permit detector, classifier or PyAV execution. See [runtime feasibility](runtime-feasibility.md). No security-policy change is part of setup.

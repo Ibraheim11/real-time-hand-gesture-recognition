@@ -9,7 +9,7 @@ from jupyter_client import KernelManager
 from nbclient import NotebookClient
 
 
-def execute_smoke_notebook(output: Path) -> dict:
+def execute_smoke_notebook(output: Path, source: Path | None = None) -> dict:
     notebook = nbformat.v4.new_notebook(
         cells=[
             nbformat.v4.new_markdown_cell(
@@ -25,6 +25,8 @@ def execute_smoke_notebook(output: Path) -> dict:
             "kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"}
         },
     )
+    if source is not None:
+        notebook = nbformat.read(source, as_version=4)
     manager = KernelManager(kernel_name="python3")
     manager.kernel_spec.argv = [
         sys.executable,
