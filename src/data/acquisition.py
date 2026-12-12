@@ -105,7 +105,8 @@ def download(url: str, destination: Path, max_bytes: int) -> dict:
         if previous != expected or destination.stat().st_size != size:
             raise ValueError("Existing destination is not validated; preserve and inspect it")
     else:
-        if partial.exists() and previous != expected:
+        has_chunks = size > 100_000_000 and (partial.parent / "download-chunks").exists()
+        if (partial.exists() or has_chunks) and previous != expected:
             raise ValueError("Partial source changed; preserve and inspect it")
         metadata.write_text(json.dumps(expected, indent=2) + "\n")
         if size > 100_000_000:
@@ -153,7 +154,8 @@ def validate_zip(archive: zipfile.ZipFile) -> None:
     for member in archive.infolist():
         path = PurePosixPath(member.filename)
         if (
-            path.is_absolute()
+            member.orig_filename != member.filename
+            or path.is_absolute()
             or ".." in path.parts
             or "\\" in member.filename
             or ":" in member.filename

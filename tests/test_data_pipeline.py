@@ -96,8 +96,13 @@ def test_split_checks_detect_each_leakage_type():
 def test_archive_path_validation(name):
     source = io.BytesIO()
     with zipfile.ZipFile(source, "w") as archive:
-        archive.writestr(name, "fixture")
-    source.seek(0)
+        archive.writestr("a_b" if name == "a\\b" else name, "fixture")
+    # Windows ZipInfo normalizes separators while writing; craft the actual wire
+    # filename in both local and central headers to test hostile input on every OS.
+    if name == "a\\b":
+        source = io.BytesIO(source.getvalue().replace(b"a_b", b"a\\b"))
+    else:
+        source.seek(0)
     with zipfile.ZipFile(source) as archive, pytest.raises(ValueError, match="Unsafe"):
         validate_zip(archive)
 
