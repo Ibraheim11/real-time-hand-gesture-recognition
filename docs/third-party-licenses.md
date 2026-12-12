@@ -1,5 +1,47 @@
 # Third-party license review — M1
 
+## M2/M3 reconfirmation — December 13, 2026
+
+Rechecked the official README at source commit
+`1f2ff7b2a6e648ad50328e565428bb1130cced01`; it still links the specific English
+agreement, rather than granting an unqualified standard CC license. Acquisition
+retrieves the PDF and refuses a hash different from the five-page agreement read
+below. That same text was read again before acquisition. No permission is inferred
+from repository code licensing or from a Creative Commons badge.
+
+Sections 2(a)(1), 2(a)(4), and 4(a) support private academic reproduction,
+transformation and database reuse subject to the agreement. No express
+research-only/noncommercial restriction was found in that text. This supports
+local M2/M3 processing and the small original-image diagnostic sample; images
+are not displayed publicly. Privacy/portrait rights remain outside the full grant.
+
+There is a viable conditional public-model path: if trained weights are Adapted
+Material under section 1(a), section 3(b)(1) allows the same-version custom license
+with its License Elements. A future artifact can conservatively retain those terms,
+source and license links, supplied notices/disclaimers, creator attribution and a
+modification statement. Do not replace them with the code's license. If weights
+are not protected adaptation/database content, those conditions may not attach;
+the agreement does not resolve that classification. This is a reasoned conditional
+path, not specific author permission or a guarantee that any future artifact may
+be published. Review the actual model for copied rows/media and notices before
+release; if no viable compliant release remains, stop before final training/release
+and investigate an alternative with clearer compatible rights. No author message
+has been sent and no dataset switch or blanket permission is claimed.
+
+Annotation rows and derived feature rows are different from learned weights and
+are not published in this project. Public code, aggregate statistics and an
+aggregate-output notebook can be reviewed independently of an artifact release.
+Per-image skeletons/overlays remain private pending publication review.
+
+HaGRIDv2 citation: Anton Nuzhdin, Alexander Nagaev, Alexander Sautin, Alexander
+Kapitanov and Karina Kvanchiani (2024), *HaGRIDv2: 1M Images for Static and Dynamic
+Hand Gesture Recognition*, [arXiv:2412.01508](https://arxiv.org/abs/2412.01508).
+Retain the [official project](https://github.com/hukenovs/hagrid) and
+[actual license](https://github.com/hukenovs/hagrid/blob/master/license/en_us.pdf)
+links, supplied authorship/copyright/disclaimer notices and a description of
+filtering, subject quarantine, sampling and feature transformations. Current
+project author is Ibrahem Ashraf Shaldoum; that does not replace dataset attribution.
+
 Reviewed December 12, 2026. This separates source code, data and model weights; a repository license is not assumed to cover unrelated assets. Source payloads remain outside Git.
 
 ## HaGRIDv2

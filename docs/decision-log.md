@@ -1,5 +1,28 @@
 # Decision log
 
+## M2/M3 decisions — December 13, 2026 (Africa/Cairo)
+
+- D30: The attached request accepts M1-R and explicitly approves M2/M3 together.
+  Create `feature/m2-m3-data-pipeline` from `6a774aa386038f60492ec99dfa4a5e376c495d6d`.
+  Main and draft PR #1 remain unchanged; the new PR targets the foundation branch.
+- D31: Reuse the accepted Docker image/lockfile with opt-in scoped source mounts.
+  Never use blocked native Windows Python or alter security/global Docker settings.
+- D32: Acquire official annotations with reviewed-license hash, resumable ranges,
+  archive hash and CRC. Stream JSON into a private disk-backed audit; no complete
+  image dataset or archive extraction. Original-image sampling is range-bounded.
+- D33: Require exactly one label, box and hand; reject ambiguous association.
+  Quarantine candidate subject/image overlap and exact raw/normalized duplicates
+  before deterministic seed-42, subject-capped official-partition sampling.
+- D34: Version `xy-wrist-maxradius-distances-v1` emits 52 features through one shared
+  function. Preserve orientation/mirroring; no depth or inferred handedness.
+  Apply no aspect correction without per-image dimensions. Joint angles deferred.
+- D35: Same-image diagnostics are a required scientific gate, independent of tests
+  and physical webcam delivery. Pending private tensors cannot authorize training.
+- D36: Keep all raw/derived rows, subjects, original media and individual overlays
+  out of Git. The custom license supplies a conditional adapted-model path with
+  notices and same-version terms, but actual weight classification/release needs
+  review. No model training, merging, public visibility or deployment is authorized.
+
 Date for all entries: December 12, 2026 (Africa/Cairo).
 
 | ID | Decision | Status and rationale |

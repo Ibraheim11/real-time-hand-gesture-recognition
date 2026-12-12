@@ -1,0 +1,10 @@
+{
+  "dataset": "HaGRIDv2-1M (2024 release)",
+  "seed": 42,
+  "classes": ["like", "dislike", "fist", "palm", "peace", "ok", "one", "call", "rock"],
+  "per_class": {"train": 1200, "val": 150, "test": 250},
+  "max_per_subject_per_class_split": 10,
+  "feature_version": "xy-wrist-maxradius-distances-v1",
+  "compatibility_gate": "required before training",
+  "test_policy": "integrity and aggregate counts only; no EDA or selection"
+}
