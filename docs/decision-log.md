@@ -36,3 +36,5 @@ The preceding entries record M0 decisions. M1 approval was subsequently granted 
 M2 requires a new explicit approval. Dataset parity and the public artifact review must not be mistaken for resolved issues.
 
 D22: Actual native-library loads were blocked by Windows Application Control; keep local M1 runtime status BLOCKED, retain failures in test evidence, and do not modify security policy. Preserve work in a draft PR for review and observe hosted CI separately. This does not grant local acceptance, merge approval or M2 authorization.
+
+D23: Initial hosted CI found separate portability/test defects. Add Linux EGL/GLES dependencies, use the actual HandLandmark module export, and replace AppTest's incompatible mock with an actual HTTP/WebSocket app session. Preserve the failed run reference; do not describe hosted failures as local security-policy problems.

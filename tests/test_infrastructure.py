@@ -3,7 +3,6 @@
 import importlib.metadata
 import subprocess
 import sys
-from pathlib import Path
 
 import cv2
 import joblib
@@ -11,10 +10,10 @@ import numpy as np
 import pandas as pd
 import pytest
 from scipy.linalg import solve
-from streamlit.testing.v1 import AppTest
 
 from model.predict import predict_gesture
 from scripts.check_notebook import execute_smoke_notebook
+from scripts.check_streamlit import check as check_streamlit
 
 
 @pytest.mark.parametrize(
@@ -109,11 +108,9 @@ def test_no_fabricated_predictions():
 
 
 def test_application_startup_contract():
-    app = AppTest.from_file(
-        Path(__file__).resolve().parents[1] / "app.py", default_timeout=30
-    ).run()
-    assert not app.exception
-    assert any("Final gesture model is not available" in warning.value for warning in app.warning)
+    result = check_streamlit()
+    assert result["script_finished"] and result["model_unavailable_warning"]
+    assert result["camera_error"] or result["component_names"]
 
 
 def test_jupyter_execution(tmp_path):

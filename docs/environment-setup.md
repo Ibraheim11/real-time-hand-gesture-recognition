@@ -19,6 +19,8 @@ uv venv --python 'C:\Users\DELL\AppData\Local\Programs\Python\Python312\python.e
 
 `.python-version` pins the patch version; pyproject constrains Python to 3.12. uv.lock is the authoritative universal resolution; the installed platform-specific subset is recorded in [installed package evidence](../reports/evidence/m1-installed-packages.json). Windows and Linux are tested in CI; Linux-specific success is claimed only after hosted results. Do not install both OpenCV contrib and another OpenCV provider. Latest-version metadata alone is not compatibility evidence; see the actual checks in [M1 evidence](../reports/evidence/m1-environment.md).
 
+Linux additionally needs EGL/GLES native runtime libraries (`libegl1`, `libgles2` on Ubuntu); the CI workflow installs them based on the actual missing-libEGL failure. CPU inference does not remove every native graphics-library linkage from the MediaPipe wheel.
+
 ## Export and dependency inspection
 
 ```powershell

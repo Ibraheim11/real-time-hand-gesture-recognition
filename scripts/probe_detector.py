@@ -6,6 +6,7 @@ from pathlib import Path
 import cv2
 import mediapipe as mp
 import numpy as np
+from mediapipe.tasks.python.vision.hand_landmarker import HandLandmark
 
 from model.hand_detector import create_smoke_detector
 from scripts.fetch_smoke_assets import ROOT, fetch
@@ -45,9 +46,7 @@ def probe() -> dict:
         "wide_canvas_hands": len(wide.hand_landmarks),
         "wrist_xy": coordinates[0, :2].tolist(),
         "wide_canvas_wrist_xy": [[h[0].x, h[0].y] for h in wide.hand_landmarks],
-        "index_order": {
-            name: int(value) for name, value in mp.tasks.vision.HandLandmark.__members__.items()
-        },
+        "index_order": {name: int(value) for name, value in HandLandmark.__members__.items()},
         "opencv_version": cv2.__version__,
         "hagrid_parity": "NOT VERIFIED: same-image HaGRID comparison required in M2",
     }

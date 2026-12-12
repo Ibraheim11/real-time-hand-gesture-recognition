@@ -6,6 +6,7 @@ import json
 import mediapipe as mp
 import numpy as np
 import pytest
+from mediapipe.tasks.python.vision.hand_landmarker import HandLandmark
 
 from model.hand_detector import create_smoke_detector
 from scripts.fetch_smoke_assets import MANIFEST, ROOT
@@ -33,8 +34,8 @@ def test_detector_hand_and_no_hand(detector):
     assert ((points[:, :2] >= 0) & (points[:, :2] <= 1)).all()
     assert len(result.hand_world_landmarks[0]) == 21
     assert result.handedness[0][0].category_name in {"Left", "Right"}
-    assert mp.tasks.vision.HandLandmark.WRIST == 0
-    assert mp.tasks.vision.HandLandmark.PINKY_TIP == 20
+    assert HandLandmark.WRIST == 0
+    assert HandLandmark.PINKY_TIP == 20
     blank = mp.Image(image_format=mp.ImageFormat.SRGB, data=np.zeros((256, 256, 3), np.uint8))
     assert detector.detect(blank).hand_landmarks == []
 
