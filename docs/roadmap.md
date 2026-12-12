@@ -1,0 +1,20 @@
+# Roadmap
+
+User target: finish December 13, 2026; final submission before December 16, 2026, Africa/Cairo. Starting discovery on December 12 leaves very little contingency. Dates below are proposed timeboxes, not promises; accuracy and execution evidence cannot be compressed into invented results.
+
+| Milestone | Deliverable / exit condition | Proposed timebox |
+| --- | --- | --- |
+| M0 | Inventory, authoritative feasibility research, all 13 documents, honest status | Dec 12; completed WARN |
+| M1 | Approved interpreter, isolated environment, resolved pins/lock, repo hygiene and CI foundation | Dec 12, only after explicit approval |
+| M2 | License review, acquired bounded data, validated taxonomy/schema/subject splits/manifests | Dec 12; critical feasibility checkpoint |
+| M3 | EDA, quality filters and tested shared features | Dec 12 |
+| M4 | Dummy plus Logistic Regression and Random Forest; grouped CV and bounded tuning | Dec 12–13 |
+| M5 | Frozen configuration, test evaluation, exported pipeline and provenance | Dec 13 |
+| M6 | Validated inference contract and all output states | Dec 13 |
+| M7 | Streamlit uploads and actual live webcam acceptance | Dec 13 |
+| M8 | Automated tests, measured CPU performance and defect fixes | Dec 13 |
+| M9 | Fully executed notebook, all imports first code cell, verified run instructions | Dec 13 |
+| M10 | Public GitHub delivery and secret/data review; optional deployment only if mandatory passes | Dec 13 target; buffer Dec 14–15 |
+| M11 | Academic checklist and presentation/rehearsal | Target Dec 13; buffer Dec 14–15 |
+
+If licensing or geometry fails at M2, stop model work and present a concrete fallback for approval. If compute is limiting, reduce search breadth and sample budget with disclosure; preserve two meaningful trained comparisons. If cloud WebRTC fails, prioritize proven localhost Streamlit live capture. If mandatory gates cannot pass by target, report revised readiness; secondary features remain deferred. No milestone after M0 was started.

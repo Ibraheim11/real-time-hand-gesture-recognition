@@ -1,0 +1,13 @@
+# Proposed evaluation strategy
+
+Primary selection metric: **macro F1**. Report accuracy, macro precision/recall, per-class precision/recall/F1 and support, raw and row-normalized confusion matrices, classifier latency, end-to-end frame latency and serialized model size. There are no project metrics yet.
+
+Preserve official subject partitions, assert pairwise-disjoint user_id and image IDs, and check exact feature hashes across partitions. Check image hashes/perceptual duplicates only if images become available. Landmark-only checks cannot prove absence of near-duplicate images. Group folds by subject, never frame or hand. Include split subject counts and class support in the final report.
+
+Use grouped training CV for tuning, validation for model choice and rejection, and untouched test for final assessment. Report fold means and dispersion, parameter search budget, chosen settings, seed, software versions and dataset/manifest hashes. If repeated test access becomes necessary after a bug, disclose it and do not describe the test as untouched.
+
+Closed-set and rejection-aware results must be separate. Report accepted-sample accuracy with coverage and total rejection rate, so rejecting difficult examples cannot inflate apparent performance invisibly. Use held-out non-selected gesture classes and compatible no_gesture hand annotations as rejection evaluation candidates, preserving subject separation and avoiding their use as positive classes. These are known benchmark negatives, not proof of rejecting all possible unknowns. Select threshold on validation negatives; report unknown acceptance and known rejection on separate held-out negatives. If suitable negative data is unavailable, mark unknown performance unevaluated.
+
+No-hand is detector behavior, measured on a separately described set of empty scenes; it is not a classifier label. For webcam acceptance, manually record recognized, unknown, no-hand, invalid upload and multiple-hand behaviors with lighting/distance variation. User webcam media remain private; document outcomes without publishing recordings.
+
+Latency: use warm-up, fixed image resolution and thread settings, then record at least 100 measurements, sample count, p50/p95 and whether capture/network/render are included. Proposed local goals (not academic guarantees or measured results): processed output >=10 FPS, p95 capture-to-display <=200 ms where measurable. Measure classifier and landmark detector separately to diagnose bottlenecks. Suggested quality goal: macro F1 >=0.90, subject to M2 feasibility and user approval; never hide failures behind an unapproved threshold. Browser buffering must be assessed by real live testing, not inferred from classifier timings.
