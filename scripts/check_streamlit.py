@@ -17,7 +17,7 @@ from websockets.sync.client import connect
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def check() -> dict:
+def check(page="Live Recognition") -> dict:
     with socket.socket() as sock:
         sock.bind(("127.0.0.1", 0))
         port = sock.getsockname()[1]
@@ -61,7 +61,7 @@ def check() -> dict:
                 open_timeout=10,
             ) as websocket:
                 request = BackMsg()
-                request.rerun_script.query_string = ""
+                request.rerun_script.query_string = "page=" + page.replace(" ", "+")
                 request.rerun_script.context_info.url = url
                 websocket.send(request.SerializeToString())
                 for _ in range(200):
@@ -84,7 +84,8 @@ def check() -> dict:
                 "http_status": 200,
                 "health_status": 200,
                 "script_finished": True,
-                "model_unavailable_warning": any("Final gesture model" in s for s in alerts),
+                "model_unavailable_warning": any("Trusted model unavailable" in s for s in alerts),
+                "model_available": any("Trusted model ready" in s for s in alerts),
                 "camera_error": any("Camera preview unavailable" in s for s in alerts),
                 "component_names": components,
                 "physical_camera_frames": "UNVERIFIED",

@@ -1,0 +1,23 @@
+# Runtime source/report mounts use the accepted image; model payloads remain outside builds.
+x-app-source: &app-source
+  - ./app.py:/workspace/app.py:ro
+  - ./src:/workspace/src:ro
+  - ./model:/workspace/model:ro
+  - ./model/artifacts:/workspace/model/artifacts:ro
+  - ./reports/metrics:/workspace/reports/metrics:ro
+  - ./reports/figures:/workspace/reports/figures:ro
+  - ./reports/evidence/m1-assets.json:/workspace/reports/evidence/m1-assets.json:ro
+  - ./scripts:/workspace/scripts:ro
+services:
+  app:
+    volumes: *app-source
+    environment:
+      STREAMLIT_SERVER_MAX_UPLOAD_SIZE: "10"
+  worker:
+    volumes:
+      - ./app.py:/workspace/app.py
+      - ./src:/workspace/src
+      - ./model:/workspace/model
+      - ./scripts:/workspace/scripts
+      - ./tests:/workspace/tests
+      - ./configs:/workspace/configs:ro

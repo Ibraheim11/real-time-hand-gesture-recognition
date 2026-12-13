@@ -1,5 +1,24 @@
 # Decision log
 
+## M6/M7 — December 13, 2026
+
+- D43: Explicit user approval for M6/M7 from exact accepted f5bbfff; isolate on
+  `feature/m6-m7-gesture-application`, draft PR against the training branch. No merge,
+  model publication, M8/M9 or deployment authorization.
+- D44: Pin model and manifest to accepted hashes before local trusted deserialization;
+  verify freeze/threshold/schema. Keep the artifact private and outside build context.
+- D45: One session-owned CPU detector, original unmirrored RGB/full-image xy input,
+  shared features and frozen .97 policy. No depth, aspect/handedness transformation
+  or smoothing. Latest-frame processing, lock-protected counters, teardown cleanup;
+  no camera frame persistence or Streamlit calls in the processing thread.
+- D46: Reuse accepted Docker image with scoped runtime source/report mounts.
+  Real reviewed fixture and blank acceptance are independent of held-out test data.
+  Browser helper failed at initialization; physical camera/ICE stays unverified.
+- D47: After local runtime acceptance, the developer explicitly confirmed "Camera
+  works: all listed checks pass" to the physical webcam checklist. Mark that gate
+  PASS_DEVELOPER_REPORTED, retaining no agent-observed screenshot, numeric live FPS
+  or detailed ICE claim. Original automated evidence remains unchanged as history.
+
 ## M4/M5 recovery — December 13, 2026
 
 - D38: User explicitly authorizes M4/M5 and interrupted-session recovery. Work on

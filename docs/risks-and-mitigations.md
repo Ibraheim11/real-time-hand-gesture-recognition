@@ -1,5 +1,20 @@
 # Risks and mitigations
 
+## M6/M7 observed application limits
+
+Local image/model/detector acceptance and published app protocol checks pass;
+they do not prove a rendered browser layout or physical camera/media delivery.
+Desktop/browser helper failed before initialization. The developer subsequently
+confirmed all webcam checklist items passed, including incoming counters, changing
+labels, hand states and Stop/restart. Numeric live FPS and ICE details remain
+unmeasured. Local ICE uses no external STUN/TURN by default. Investigate
+browser diagnostics/project logs without firewall/global-policy changes.
+
+The .97 threshold and known-class benchmark are unchanged. Unknown false acceptance
+is still 34% on the source-domain negative sample; the interface discloses this.
+Per-frame processing time/throughput exclude camera/network/browser latency.
+Webcam images stay transient; only counters/prediction metadata persist per session.
+
 ## M4/M5 measured limitations
 
 Known-class test accuracy is .991111 on stored landmarks; it is not end-to-end

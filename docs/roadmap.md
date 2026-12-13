@@ -1,5 +1,12 @@
 # Roadmap
 
+Current execution update, December 13, 2026: M0–M5 accepted/preserved. M6 inference
+and M7 GestureAI image/live implementation are complete with actual fixture/backend
+acceptance. Developer explicitly confirmed the full physical webcam checklist
+passed; no independent browser screenshot or numeric live-FPS claim follows protocol
+tests. M8/M9 remain unauthorized. Historical
+timeboxes and approval states below describe earlier planning, not current authority.
+
 User target: finish December 13, 2026; final submission before December 16, 2026, Africa/Cairo. Starting discovery on December 12 leaves very little contingency. Dates below are proposed timeboxes, not promises; accuracy and execution evidence cannot be compressed into invented results.
 
 | Milestone | Deliverable / exit condition | Proposed timebox |

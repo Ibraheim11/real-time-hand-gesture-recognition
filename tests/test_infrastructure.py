@@ -103,13 +103,15 @@ def test_joblib_array_roundtrip(tmp_path):
 
 
 def test_no_fabricated_predictions():
-    with pytest.raises(NotImplementedError, match="prediction is disabled"):
-        predict_gesture(np.zeros((21, 2)))
+    result = predict_gesture(np.zeros((21, 2)))
+    assert result["state"] in {"model_unavailable", "invalid_landmarks"}
+    assert result["label"] is None and result["confidence"] is None
 
 
 def test_application_startup_contract():
     result = check_streamlit()
-    assert result["script_finished"] and result["model_unavailable_warning"]
+    assert result["script_finished"]
+    assert result["model_available"] != result["model_unavailable_warning"]
     assert result["camera_error"] or result["component_names"]
 
 

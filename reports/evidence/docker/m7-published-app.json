@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "http": 200,
+  "health": 200,
+  "pages": {
+    "Overview": {
+      "script_finished": true,
+      "model_available": true,
+      "components": []
+    },
+    "Live Recognition": {
+      "script_finished": true,
+      "model_available": true,
+      "components": [
+        "streamlit_webrtc.component.webrtc_streamer"
+      ]
+    },
+    "Image Recognition": {
+      "script_finished": true,
+      "model_available": true,
+      "components": []
+    },
+    "Model Performance": {
+      "script_finished": true,
+      "model_available": true,
+      "components": []
+    }
+  },
+  "physical_camera": "NOT VERIFIED",
+  "browser_rendering": "not verified by protocol"
+}

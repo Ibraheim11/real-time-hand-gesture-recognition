@@ -1,4 +1,80 @@
-# Real-Time AI Hand Gesture Recognition System
+# GestureAI
+
+**Real-Time Intelligent Hand Gesture Recognition**
+
+Ibrahem Ashraf Shaldoum — AI Engineer
+
+Route Academy AI & Machine Learning Graduation Project
+
+M6 image inference and the GestureAI application are implemented. The local
+Docker app serves seven pages: Overview, Live Recognition, Image Recognition,
+Gesture Library, Model Performance, How It Works and About. Dark navy/cyan styling,
+responsive columns and local assets; no external font or image service needed.
+
+The frozen calibrated Logistic Regression model recognizes nine static single-hand
+poses from the same versioned 52-feature implementation used in training. Uploads
+are decoded in memory with size/pixel limits. Live WebRTC processes original RGB
+frames, overlays landmarks/labels and exposes server counters, processed FPS and
+detector/classifier timings. Audio and recording are disabled. Unknown, no hand,
+invalid landmarks/input, multiple hands and unavailable model are distinct states.
+
+**Observed:** real private-model + MediaPipe inference on the reviewed thumb fixture
+returned `like`, confidence 0.97789; blank returned `no_hand`. Published app health,
+HTTP and real WebSocket sessions passed. **The developer confirmed every physical
+webcam checklist item passed**, including increasing counters, changing predictions,
+no-hand/two-hand states and Stop/restart. This is developer-reported evidence;
+the agent could not independently inspect the browser. No screenshot or numeric
+live FPS is fabricated. See the manual evidence record in the application report.
+
+## Run the current application (PowerShell)
+
+Use the accepted local image and existing ignored model export. From this workspace:
+
+```powershell
+docker compose -f compose.yaml -f compose.application.yaml up -d --no-build --wait app
+docker compose -f compose.yaml -f compose.application.yaml ps
+```
+
+Open **http://localhost:8501** in Windows Chrome/Edge. Select **Live Recognition**,
+Start and grant camera permission. Confirm **both received and processed counters
+increase**, show gestures, remove the hand, show two hands, Stop and restart. Preview
+alone is insufficient. See [application guide](docs/application-guide.md) for the
+exact acceptance and safe ICE diagnostics. The app is localhost-only and does not
+change firewall/WSL settings. Stop with:
+
+```powershell
+docker compose -f compose.yaml -f compose.application.yaml stop app
+```
+
+No private classifier is shipped in Git or built into the image. Missing or altered
+trusted artifacts disable recognition gracefully. Local model-generation history
+and commands are in [model training](docs/model-training.md); do not retrain the
+accepted model or reevaluate test data for app startup. [Model card](docs/model-card.md)
+documents the exact classifier and limitations. A later release needs separate
+artifact-license review and authorization.
+
+Offline test accuracy **99.11%**, macro F1 **0.99111**; these are stored-landmark
+benchmarks, not webcam accuracy. Threshold stays **0.97**. Unknown rejection is
+**66%**, with **34% false acceptance** on the small held-out source-domain negative
+sample; confidence is not proof an input belongs to the supported taxonomy.
+
+New checks use the existing runtime and synthetic CI fixtures; real local inference
+acceptance uses the separate reviewed MediaPipe fixture, never the final test set:
+
+```powershell
+docker compose -f compose.yaml -f compose.application.yaml run --rm worker python -m scripts.application_smoke
+docker compose -f compose.yaml -f compose.application.yaml run --rm worker python -m pytest -q --junitxml=reports/evidence/docker/m6-m7-tests.xml
+```
+
+[M6/M7 evidence](reports/evidence/m6-m7-application.md) ·
+[Accepted M4/M5 evidence](reports/evidence/m4-m5-model-training.md) ·
+[Third-party notices](THIRD_PARTY_NOTICES.md). Repository remains private; no PR is
+merged. M8/M9 and public deployment/publication are not authorized.
+
+## Historical M1 README (preserved)
+
+The following describes the foundation milestone only. Its no-model statements,
+native setup and camera-preview startup are historical; use the current commands above.
 
 **M1-R runtime recovery: PASS for Docker Linux infrastructure (30 tests passed).** Docker Linux on WSL2 is the approved primary environment; native Windows remains blocked and preserved. Physical webcam/ICE validation remains a manual gate. See [Docker setup](docs/docker-setup.md) and [recovery evidence](reports/evidence/m1-docker-runtime.md). No final gesture model exists.
 

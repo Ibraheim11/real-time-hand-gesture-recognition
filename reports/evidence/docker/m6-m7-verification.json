@@ -1,0 +1,20 @@
+{
+  "status": "PASS_M6_M7_LOCAL_WITH_ATTRIBUTED_MANUAL_GATE",
+  "app_source_sha256": "a281f5f60f4e980a700dd63071559759054730ea381993c666495a1eeef1f9f5",
+  "tests": {
+    "tests": 77,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0
+  },
+  "model_sha256": "4304fa74b6f7609b010c12b974a0df39c9aa87de80bdf58a527404534ae13a83",
+  "manifest_sha256": "7565669792e88542fdfecb540f7f48fdcba0513db118876ba2de2c856075a413",
+  "threshold": 0.9700000000000006,
+  "m5_notebook_unchanged": true,
+  "test_access_ledger_unchanged": true,
+  "webcam_evidence": "PASS_DEVELOPER_REPORTED",
+  "independent_browser_visual_review": false,
+  "numeric_live_fps": "NOT COLLECTED",
+  "model_publication": "NOT AUTHORIZED",
+  "next_milestone": "await explicit M8/M9 approval"
+}
