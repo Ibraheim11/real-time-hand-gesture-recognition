@@ -36,3 +36,13 @@ Official reference: https://docs.streamlit.io/deploy/streamlit-community-cloud/d
 
 Docker Ruff and pip check passed during preparation. Regression result is recorded separately when complete. Cloud image inference and webcam acceptance remain unverified. This document does not claim deployment completion.
 `nObserved regression result: 77 passed in 62.96s in the accepted Docker worker.
+
+## Resumed implementation checkpoint
+
+Private repository Ibraheim11/gestureai-cloud-deployment was created and its PRIVATE visibility observed. No weights have been transferred. Cloud mode now performs bounded official-detector retrieval with size/hash verification before atomic cache replacement; local mode retains manual assets. Cloud ICE uses STUN and accepts only TURN credentials expiring within one hour through Streamlit secrets. Those ephemeral credentials necessarily reach the browser; long-lived credentials are not supported. Source-only snapshot builder uses an explicit file allowlist and excludes training payloads, environments, lockfiles and credentials.
+
+Hosting gate remains unresolved: the prior artifact inspection establishes absence of copied rows, but does not establish whether the learned parameters constitute Adapted Material or settle the hosting recipient's terms under the non-sublicensable grant. Required clarification is permission from the HaGRID rights holder (or a documented qualified interpretation resolving these issues) to store this exact logistic classifier on private GitHub and Streamlit servers and offer public server-side inference without distributing model files, retaining the actual custom license and notices. No license permission is inferred from private repository status. Public source implementation can proceed independently.
+
+The browser access host returned unavailable when opening share.streamlit.io. No deployment was initiated. Once the hosting gate is resolved, upload only the accepted classifier/manifest after checking repository visibility and hashes, then log in at share.streamlit.io; choose Ibraheim11/gestureai-cloud-deployment, main, app.py, Python 3.12, requested domain gestureai-ibraheim. Keep the app private for acceptance, then Settings > Sharing > Who can view this app > This app is public and searchable. Keep the repository private. Do not add a proposed domain to the academic README as a verified URL.
+
+Resumed validation: 80 tests passed (77 preserved plus 3 cloud tests), pip check passed. Real licensed fixture recognized like at 0.9778922704581189 confidence; blank image returned no_hand. Local Streamlit HTTP/health 200 and trusted model loaded. Test-access ledger unchanged. No physical cloud webcam observation.

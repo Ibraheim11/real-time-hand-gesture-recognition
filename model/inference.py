@@ -14,6 +14,7 @@ from PIL import Image, ImageOps, UnidentifiedImageError
 
 from model.hand_detector import create_smoke_detector
 from model.runtime import GestureArtifact
+from src.cloud import detector_asset
 from src.data.acquisition import sha256
 
 MODEL_SHA = "4304fa74b6f7609b010c12b974a0df39c9aa87de80bdf58a527404534ae13a83"
@@ -166,7 +167,7 @@ class InferenceEngine:
         try:
             self.artifact = artifact if artifact is not None else accepted_artifact()
             factory = detector_factory or (
-                lambda: create_smoke_detector(Path("assets/hand_landmarker.task"))
+                lambda: create_smoke_detector(detector_asset())
             )
             self._detector = factory()
         except (OSError, ValueError, RuntimeError, KeyError, TypeError) as error:
@@ -224,3 +225,4 @@ class InferenceEngine:
 
     def __exit__(self, *args):
         self.close()
+
