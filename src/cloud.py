@@ -50,7 +50,10 @@ def ice_configuration(settings=None):
         return {"iceServers": []}
     servers = [{"urls": ["stun:stun.l.google.com:19302"]}]
     # Only short-lived TURN credentials may be sent to the browser.
-    turn = (settings or {}).get("turn", {})
+    try:
+        turn = settings.get("turn", {}) if settings is not None else {}
+    except FileNotFoundError:
+        turn = {}
     if turn:
         import time
 

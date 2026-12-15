@@ -46,3 +46,12 @@ def test_cloud_cache_and_stun(monkeypatch, tmp_path):
     assert ice_configuration()["iceServers"][0]["urls"][0].startswith("stun:")
     with pytest.raises(ValueError):
         ice_configuration({"turn": {"expires_at": 0}})
+
+
+def test_cloud_missing_optional_secrets(monkeypatch):
+    class MissingSecrets:
+        def get(self, *args):
+            raise FileNotFoundError("No secrets configured")
+
+    monkeypatch.setenv("GESTUREAI_CLOUD", "1")
+    assert len(ice_configuration(MissingSecrets())["iceServers"]) == 1
