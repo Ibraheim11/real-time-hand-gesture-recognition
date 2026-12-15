@@ -60,6 +60,8 @@ jobs:
       - run: uv run --locked ruff format --check .
       - name: Retrieve hash-pinned Apache-2.0 smoke assets (under 8 MB)
         run: uv run --locked python -m scripts.fetch_smoke_assets
+      - name: Stage verified pretrained bundle for real server tests
+        run: uv run --locked python -m scripts.prepare_demo
       - run: uv run --locked pytest -q --junitxml=reports/evidence/ci-tests.xml
       - name: Record actual detector geometry probe
         run: uv run --locked python -m scripts.probe_detector
