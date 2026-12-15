@@ -15,7 +15,7 @@ from src.ui.content import PAGES
 
 
 def test_demo_pages_and_snapshot_toggle():
-    app = AppTest.from_file("demo.py", default_timeout=30).run()
+    app = AppTest.from_file(Path("demo.py").resolve(), default_timeout=30).run()
     assert not app.exception
     for page in PAGES:
         app.sidebar.radio[0].set_value(page).run()
@@ -37,7 +37,7 @@ def test_academic_retry_and_navigation(monkeypatch):
     )
     st.cache_resource.clear()
     try:
-        app = AppTest.from_file("app.py", default_timeout=30).run()
+        app = AppTest.from_file(Path("app.py").resolve(), default_timeout=30).run()
         app.sidebar.radio[0].set_value("Live Recognition").run()
         assert not app.exception and mock.call_args.kwargs["desired_playing_state"] is False
         slot = app.session_state["gesture_live"]
