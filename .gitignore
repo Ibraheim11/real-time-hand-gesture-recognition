@@ -43,3 +43,5 @@ captures/
 dist/
 build/
 *.egg-info/
+
+/src/ui/browser_gesture/thumb_up.jpg

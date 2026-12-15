@@ -237,6 +237,7 @@ def performance(test, data):
         strict=True,
     ):
         col.metric(title, f"{test['closed_set'][key]:.2%}")
+    st.info("These results measure stored landmarks. Webcam accuracy depends on detection, lighting and framing. The browser demo has a separate classifier.")
     st.subheader("Models compared")
     path = Path("reports/metrics/m4-model-comparison.csv")
     if path.exists():
@@ -365,6 +366,7 @@ def main():
         st.divider()
         st.caption("Ibrahem Ashraf Shaldoum\n\nAI Engineer · Route Academy")
         st.caption("Local processing · no recordings")
+        st.caption("Academic · 9 gestures · threshold 0.97")
     artifact, error = trusted_model()
     if artifact is not None:
         st.success("Trusted model ready · frozen policy 0.97")

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box}
+body{font:16px/1.5 system-ui;color:#edf6ff;background:#0c1a2e;margin:0;padding:16px}
+main{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(235px,1fr);gap:20px}
+section{min-width:0}h2{font-size:1.1rem;margin:0 0 8px}
+button,select{font:inherit;background:#173550;color:#fff;border:1px solid #5291af;border-radius:9px;padding:10px 13px;min-height:46px;cursor:pointer}
+button:disabled{opacity:.6;cursor:default}
+button:enabled:hover,select:hover{border-color:#67e8f9}
+#start{background:#67e8f9;color:#062339;font-weight:700}
+:focus-visible{outline:3px solid #facc15;outline-offset:2px}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+canvas{display:block;width:100%;max-height:66vh;object-fit:contain;background:#050e1e;border-radius:12px}
+video{display:none}
+#status{color:#99f6e4;font-weight:600;margin:.6rem 0}
+#score{font-variant-numeric:tabular-nums}
+#stats,#history,#frequency,#tip,small{color:#c6d9ef;overflow-wrap:anywhere;font-size:.93rem}
+aside{padding:16px;border:1px solid #294968;border-radius:12px;min-width:0}
+progress,select{width:100%;accent-color:#22d3ee}
+hr{border:0;border-top:1px solid #35516f;margin:16px 0}
+@media(max-width:680px){main{grid-template-columns:1fr}body{padding:10px}button{flex:1 1 auto}}
+</style></head>
+<body>
+<nav aria-label="Camera controls">
+<button id="start">Start camera</button><button id="stop" disabled>Stop</button>
+<button id="example">Try thumb-up example</button>
+</nav>
+<main>
+<section aria-label="Recognition">
+<video id="video" playsinline muted></video>
+<canvas id="canvas" width="640" height="480" aria-label="Mirrored live preview with hand landmarks"></canvas>
+<div id="status" role="status">Ready. Live frames stay on your device.</div>
+<div id="confidence"></div>
+<small>One hand · No audio or recording · Stop before using the snapshot camera.</small>
+</section>
+<aside>
+<h2><label for="target">Practice</label></h2>
+<select id="target"><option value="">Free recognition</option></select>
+<p id="tip"></p>
+<progress id="progress" max="1" value="0" aria-label="Continuous hold"></progress>
+<div id="score" role="status"></div>
+<hr>
+<h2>Session</h2>
+<div id="stats"></div><p id="frequency"></p><p id="history"></p>
+<button id="reset">Reset session</button>
+</aside>
+</main>
+<script type="module" src="./live.js"></script>
+</body></html>

@@ -1,96 +1,118 @@
 """Transparent online demo UI, independent of academic model availability."""
 
 import streamlit as st
-from streamlit_webrtc import WebRtcMode, webrtc_streamer
 
 from model.cloud_demo import LABELS, DemoEngine
 from model.inference import decode_image
-from src.cloud import ice_configuration
+from src.ui.browser_live import browser_live
 from src.ui.content import GESTURES, PAGES
-from src.ui.session import LiveSession
 from src.ui.style import CSS
 
 
+DEMO_GUIDE = {
+    "Closed_Fist": GESTURES["fist"],
+    "Open_Palm": GESTURES["palm"],
+    "Pointing_Up": GESTURES["one"],
+    "Thumb_Down": GESTURES["dislike"],
+    "Thumb_Up": GESTURES["like"],
+    "Victory": GESTURES["peace"],
+    "ILoveYou": ("🤟","I love you","Extend thumb, index and little finger. Fold the other two."),
+}
+
+
 def show_result(result):
-    st.write(
-        {
-            "state": result["state"],
-            "gesture": result.get("label"),
-            "confidence": result.get("confidence"),
-            "model": "MediaPipe Cloud Demo",
-        }
-    )
+    state = result["state"]
+    if state == "recognized":
+        st.success(DEMO_GUIDE[result["label"]][1])
+    elif state.endswith("_error") or state in {"invalid_input","model_unavailable"}:
+        st.error(result["message"])
+    else:
+        st.info(result["message"])
+    score = result.get("confidence")
+    if score is not None:
+        st.metric("Pretrained score", f"{score:.1%}")
+        st.caption("This score does not guarantee a correct prediction.")
+
+
+def process_still(payload):
+    rgb = decode_image(payload)
+    with DemoEngine() as engine:
+        if not engine.available:
+            raise RuntimeError("Demo model unavailable")
+        return engine.process(rgb)
+
+
+def show_still(upload, source):
+    if upload is None:
+        return
+    try:
+        with st.spinner("Checking the model and processing your image…"):
+            result, annotated = process_still(upload.getvalue())
+        show_result(result)
+        if annotated is not None:
+            st.image(annotated,caption=f"{source} · pretrained MediaPipe")
+    except ValueError:
+        st.error("Choose a still JPEG, PNG or WebP up to 10 MiB, 12 MP and 4096 px per side.")
+    except (OSError, RuntimeError):
+        st.error("Model unavailable. Check the demo bundle or try again.")
+        st.button("Retry inference",key=f"retry-{source}")
+
+
+def library():
+    st.caption("One static pose at a time. Use these same seven targets in Live Recognition.")
+    for index, label in enumerate(LABELS):
+        if index % 2 == 0:
+            cols = st.columns(2)
+        icon,name,hint = DEMO_GUIDE[label]
+        with cols[index % 2].container(border=True):
+            st.subheader(f"{icon} {name}")
+            st.caption(label)
+            st.write(hint)
+    st.info("ILoveYou includes the thumb. Rock, call and OK belong to the academic model only.")
 
 
 def main():
-    st.set_page_config(page_title="GestureAI | Cloud Demo", page_icon="?", layout="wide")
+    st.set_page_config(page_title="GestureAI | Cloud Demo", page_icon="✋", layout="wide")
     st.markdown(CSS, unsafe_allow_html=True)
-    st.warning(
-        "CLOUD DEMO — separate pretrained MediaPipe Gesture Recognizer. "
-        "The custom-trained academic Logistic Regression model runs locally. "
-        "Its 99.11% test accuracy does not measure this demo."
-    )
-    st.caption(
-        "Images and video are processed on the server. Audio disabled; no recording. "
-        "Static single-hand gestures only. Demo confidence is not calibrated academic confidence."
-    )
     with st.sidebar:
         st.title("GestureAI")
         st.caption("Pretrained Cloud Demo")
-        page = st.radio("Workspace", PAGES)
+        page = st.radio("Workspace", PAGES, key="demo_page")
+        st.caption("MediaPipe · 7 gestures · threshold 0.50")
+    st.caption("GESTUREAI   /   PRETRAINED CLOUD DEMO")
     st.title(page)
-    if page == "Image Recognition":
-        upload = st.file_uploader("Choose a hand image", type=["jpg", "jpeg", "png", "webp"])
-        if upload:
-            try:
-                rgb = decode_image(upload.getvalue())
-                with DemoEngine() as engine:
-                    if not engine.available:
-                        st.error(
-                            f"Demo model initialization failed ({engine.error}). Retry shortly."
-                        )
-                        return
-                    result, annotated = engine.process(rgb)
-                if annotated is not None:
-                    st.image(annotated, caption="MediaPipe Cloud Demo landmarks and prediction")
-                show_result(result)
-            except (OSError, ValueError, RuntimeError) as error:
-                st.error(f"Image processing unavailable: {type(error).__name__}")
+    if page == "Overview":
+        st.markdown(
+            '<div class="hero"><h2>Learn a gesture. Hold it steady.</h2>'
+            '<p>Practice seven static poses with live feedback, or check a single photo.</p></div>',
+            unsafe_allow_html=True,
+        )
+        st.info("This demo uses the pretrained MediaPipe Gesture Recognizer. "
+                "The nine-class academic classifier runs separately.")
+        def open_page(name):
+            st.session_state.demo_page = name
+
+        for col,name in zip(st.columns(2),PAGES[1:3],strict=True):
+            col.button(name, on_click=open_page,args=(name,),width="stretch")
+        st.caption("Live video stays in your browser. Only uploads and snapshots go to the server. "
+                   "No audio or recording.")
+    elif page == "Image Recognition":
+        st.caption("Processed in memory on the server · JPEG, PNG or WebP · up to 10 MiB")
+        show_still(st.file_uploader("Choose a hand image",type=["jpg","jpeg","png","webp"]), "Image")
     elif page == "Live Recognition":
-        if "demo_live" not in st.session_state:
-            st.session_state.demo_live = LiveSession(DemoEngine)
-        slot = st.session_state.demo_live
-        context = webrtc_streamer(
-            key="gestureai-pretrained-demo",
-            mode=WebRtcMode.SENDRECV,
-            rtc_configuration=ice_configuration(st.secrets),
-            media_stream_constraints={
-                "video": {"width": {"ideal": 640}, "frameRate": {"ideal": 15}},
-                "audio": False,
-            },
-            video_processor_factory=slot.create,
-            async_processing=True,
-            video_receiver_size=1,
-        )
-
-        @st.fragment(run_every=1.0 if context.state.playing else None)
-        def statistics():
-            snapshot = slot.snapshot()
-            if snapshot:
-                a, b, c = st.columns(3)
-                a.metric("Received frames", snapshot["received"])
-                b.metric("Processed frames", snapshot["processed"])
-                c.metric("Processing FPS", f"{snapshot['fps']:.1f}")
-                show_result(snapshot)
-            else:
-                st.info("Click Start and allow camera access. Both counters must increase.")
-
-        statistics()
-        st.caption(
-            "Stop releases resources. Start again to restart. FPS excludes network latency. "
-            "If frames stay at zero, ICE may require authorized short-lived TURN credentials."
-        )
+        mode = st.radio("Camera mode", ["Live & practice","Snapshot"],horizontal=True)
+        if mode == "Live & practice":
+            st.caption("On-device inference · 0.50 minimum score · Stop clears this run. "
+                       "Choose Snapshot if your browser blocks live video.")
+            browser_live()
+        else:
+            st.caption("One still image will be processed on the server. No live stream.")
+            show_still(st.camera_input("Take a gesture snapshot"), "Snapshot")
+    elif page == "Gesture Library":
+        library()
     elif page == "Model Performance":
+        st.metric("Demo acceptance threshold", "0.50")
+        st.caption("Scores reflect the pretrained classifier. Unsupported poses can be accepted.")
         st.info(
             "Cloud Demo accuracy has not been evaluated on the academic test set. "
             "No cloud accuracy or webcam accuracy claim is made."
@@ -100,6 +122,8 @@ def main():
             "34% unknown false acceptance limitation. These results do not apply to MediaPipe."
         )
     elif page == "How It Works":
+        st.markdown("**Live** → browser camera → frozen frame → WASM inference → mirrored overlay")
+        st.markdown("**Still** → server decode → verified MediaPipe bundle → annotated result")
         st.write(
             "Official MediaPipe Gesture Recognizer detects hands, extracts landmarks, "
             "and runs its pretrained gesture classifier. Two detected hands are rejected. "
@@ -112,25 +136,12 @@ def main():
             "The primary academic system uses a custom-trained Logistic Regression classifier. "
             "This online demonstration uses a separate pretrained model."
         )
+        st.caption("Subsequent engineering · Mohamed Hisham Qassim with AI assistance")
         st.markdown(
             "MediaPipe Authors / Google — [Apache-2.0 license]"
             "(https://github.com/google-ai-edge/mediapipe/blob/master/LICENSE). "
             "No endorsement or warranties. See deployment license notices."
         )
-    else:
-        st.subheader("Cloud Demo supported gestures")
-        st.write(", ".join(LABELS))
-        st.write(
-            "None means a detected hand with no supported classification; no_hand means no hand."
-        )
-        st.subheader("Academic local model supported gestures")
-        st.write(", ".join(GESTURES))
-        st.info(
-            "OK, call and rock are academic classes only. ILoveYou is a separate MediaPipe "
-            "class and is not relabeled as rock. Neither model recognizes dynamic gestures."
-        )
-    if page != "Live Recognition" and "demo_live" in st.session_state:
-        st.session_state.demo_live.close()
 
 
 if __name__ == "__main__":

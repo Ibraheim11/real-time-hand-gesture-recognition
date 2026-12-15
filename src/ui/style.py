@@ -42,5 +42,16 @@ color:#a6b9d3;font-size:.8rem;}
 .stButton>button {background:#18334f;color:#f1f6ff !important;}
 .stButton>button:hover {background:#245377;border-color:#67e8f9;}
 [data-testid="stRadio"] label {color:#f1f6ff !important;}
+[data-testid="stMetricValue"] {font-size:clamp(1.15rem,2.4vw,1.9rem);color:#a5f3fc;}
+[data-testid="stCaptionContainer"] p {color:#bfd1e7;line-height:1.55;}
+.stButton>button[kind="primary"] {background:#155e75;}
+.stButton>button:focus-visible, [role="radiogroup"] label:focus-within {
+outline:3px solid #fde68a;outline-offset:3px;}
+[data-testid="stRadio"] label {min-height:40px;align-items:center;}
+@media(max-width:640px){
+.block-container {padding-top:3.75rem;}
+.stButton>button {width:100%;white-space:normal;}
+[data-testid="stMetricValue"] {white-space:normal;overflow-wrap:anywhere;}
+}
 </style>
 """
