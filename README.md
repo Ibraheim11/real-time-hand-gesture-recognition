@@ -2,6 +2,28 @@
 
 **Real-Time Intelligent Hand Gesture Recognition**
 
+Route Academy AI & Machine Learning Diploma — project 3.7.
+
+Original academic development: Ibrahem Ashraf Shaldoum. Mohamed Hisham Qassim has approved a proposed subsequent development role; team approval and completed contributions must be documented separately in [CONTRIBUTIONS.md](CONTRIBUTIONS.md).
+
+## Current baseline (December 16, 2026)
+
+- Public source: [repository](https://github.com/Ibraheim11/real-time-hand-gesture-recognition) and [v1.0.0 release](https://github.com/Ibraheim11/real-time-hand-gesture-recognition/releases/tag/v1.0.0).
+- Academic runtime: custom calibrated Logistic Regression, nine static single-hand classes, 52 features, threshold 0.97. Private classifier and dataset are not included in the public checkout.
+- Hosted demonstration: [GestureAI](https://gestureai-ibraheim.streamlit.app/), a separate pretrained MediaPipe demonstration, not the academic classifier. Its deployed revision and live behavior have not been independently verified in this review.
+- Recorded academic held-out landmark accuracy: 99.11%; macro F1: 0.991111; unknown rejection: 66%. These are not webcam or hosted-demo accuracy figures.
+- Historical CI run [49548197839](https://github.com/Ibraheim11/real-time-hand-gesture-recognition/actions/runs/49548197839): 95 tests passed per Windows, Ubuntu and Docker environment according to the inspected audit. No fresh local execution is claimed.
+- Preserve the frozen model, thresholds, final-test ledger, notebook and academic evidence. Do not redistribute private data or weights without authorization and license review.
+
+See [model card](docs/model-card.md), [local application guide](docs/application-guide.md), [cloud deployment notes](docs/streamlit-cloud.md), and [third-party notices](THIRD_PARTY_NOTICES.md).
+
+## Historical delivery README (preserved for provenance)
+
+The following is the original milestone record. Status statements and counts below describe their respective historical checkpoints; the current baseline above takes precedence.
+
+
+**Real-Time Intelligent Hand Gesture Recognition**
+
 Ibrahem Ashraf Shaldoum — AI Engineer
 
 Route Academy AI & Machine Learning Graduation Project

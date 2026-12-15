@@ -1,5 +1,8 @@
 # M4/M5 reproduction and recovery
 
+> Current-state note (2026-12-16): The accepted run is frozen. The commands below document historical reproduction and recovery, not instructions to repeat the accepted evaluation. Any independent training exercise must be separately authorized, use permitted data and separate outputs, and never modify the original ledger or select using its test set.
+
+
 Use the accepted Docker image/lockfile, non-root CPU worker, 2 GiB/2 CPUs and one
 numerical thread. No data downloads, environment rebuild or Windows Python needed.
 All commands use this prefix:
