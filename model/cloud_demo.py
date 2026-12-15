@@ -3,16 +3,15 @@
 import hashlib
 import os
 import tempfile
-import time
+import math
 import urllib.request
 from pathlib import Path
 from threading import Lock
 
-import mediapipe as mp
 from mediapipe.tasks import python
 from mediapipe.tasks.python import vision
 
-from model.inference import InferenceEngine, overlay, state_result, validate_rgb
+from model.inference import InferenceEngine, state_result
 
 LABELS = (
     "Closed_Fist",
@@ -29,6 +28,9 @@ SIZE = 8373440
 
 
 def asset(path=Path("assets/gesture_recognizer.task"), opener=urllib.request.urlopen):
+    if not path.is_absolute():
+        path = Path(__file__).resolve().parents[1] / path
+
     def verify(payload):
         if len(payload) != SIZE or hashlib.sha256(payload).hexdigest() != SHA256:
             raise ValueError("Demo model checksum mismatch")
@@ -36,6 +38,12 @@ def asset(path=Path("assets/gesture_recognizer.task"), opener=urllib.request.url
     if path.exists():
         verify(path.read_bytes())
         return path
+    # Private cloud snapshots already include the reviewed browser demo bundle.
+    # Reuse it for uploads/snapshots, avoiding a second network dependency.
+    bundled = Path(__file__).resolve().parents[1] / "src/ui/browser_gesture/gesture_recognizer.task"
+    if bundled.exists():
+        verify(bundled.read_bytes())
+        return bundled
     with opener(URL, timeout=30) as response:
         payload = response.read(SIZE + 1)
     verify(payload)
@@ -58,6 +66,8 @@ def prediction(detected):
     result["hands"] = count
     if count == 1 and detected.gestures and detected.gestures[0]:
         category = detected.gestures[0][0]
+        if not math.isfinite(category.score) or not 0 <= category.score <= 1:
+            return result
         result["confidence"] = float(category.score)
         if category.category_name in LABELS and category.score >= 0.5:
             result.update(
@@ -79,7 +89,7 @@ class DemoEngine(InferenceEngine):
         try:
             self._detector = recognizer or vision.GestureRecognizer.create_from_options(
                 vision.GestureRecognizerOptions(
-                    base_options=python.BaseOptions(model_asset_path=str(asset())),
+                    base_options=python.BaseOptions(model_asset_buffer=asset().read_bytes()),
                     running_mode=vision.RunningMode.IMAGE,
                     num_hands=2,
                 )
@@ -91,25 +101,8 @@ class DemoEngine(InferenceEngine):
     def available(self):
         return self._detector is not None and not self._closed
 
-    def process(self, rgb):
-        start = time.perf_counter()
-        try:
-            rgb = validate_rgb(rgb)
-        except ValueError:
-            return state_result("invalid_input"), None
-        with self._lock:
-            if not self.available:
-                result = state_result("model_unavailable")
-                return result, overlay(rgb, result, [])
-            try:
-                detected = self._detector.recognize(
-                    mp.Image(image_format=mp.ImageFormat.SRGB, data=rgb)
-                )
-                result = prediction(detected)
-                hands = [[[p.x, p.y] for p in hand] for hand in detected.hand_landmarks]
-                result["detector_ms"] = (time.perf_counter() - start) * 1000
-                result["processing_ms"] = result["detector_ms"]
-                return result, overlay(rgb, result, hands)
-            except (ValueError, RuntimeError, TypeError, IndexError):
-                result = state_result("invalid_landmarks")
-                return result, overlay(rgb, result, [])
+    def _detect(self, image):
+        return self._detector.recognize(image)
+
+    def _classify(self, detected, hands):
+        return prediction(detected)

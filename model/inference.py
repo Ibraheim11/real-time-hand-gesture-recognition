@@ -48,6 +48,11 @@ EDGES = (
     (19, 20),
 )
 MESSAGES = {
+    "stopped": "Camera stopped. Start again for a new session.",
+    "waiting": "Waiting for a camera frame…",
+    "detector_error": "Hand detection failed. Check the detector asset and restart.",
+    "classifier_error": "Classification failed. Retry with a verified model.",
+    "render_error": "Preview unavailable. Restart the camera or retry the image.",
     "recognized": "Recognized gesture",
     "unknown": "Unknown or low-confidence gesture.",
     "no_hand": "No hand detected",
@@ -176,6 +181,12 @@ class InferenceEngine:
     def available(self):
         return self.artifact is not None and self._detector is not None and not self._closed
 
+    def _detect(self, image):
+        return self._detector.detect(image)
+
+    def _classify(self, detected, hands):
+        return self.artifact.predict_hands(hands)
+
     def process(self, rgb):
         start = time.perf_counter()
         try:
@@ -184,39 +195,39 @@ class InferenceEngine:
             return state_result("invalid_input"), None
         with self._lock:
             if not self.available:
-                result = state_result("model_unavailable")
-                return result, overlay(rgb, result, [])
+                return state_result("model_unavailable"), rgb
+            # Only boundary exceptions are translated. Never retry a failed overlay.
+            stage = "detector_error"
             try:
-                t = time.perf_counter()
-                detected = self._detector.detect(
-                    mp.Image(image_format=mp.ImageFormat.SRGB, data=rgb)
-                )
-                detector_ms = (time.perf_counter() - t) * 1000
+                detected = self._detect(mp.Image(image_format=mp.ImageFormat.SRGB, data=rgb))
+                detected_at = time.perf_counter()
+                stage = "invalid_landmarks"
                 hands = [[[p.x, p.y] for p in hand] for hand in detected.hand_landmarks]
-                t = time.perf_counter()
-                prediction = self.artifact.predict_hands(hands)
-                classifier_ms = (time.perf_counter() - t) * 1000
+                if any(len(hand) != 21 or not np.isfinite(hand).all() for hand in hands):
+                    raise ValueError("Malformed landmark set")
+                stage = "classifier_error"
+                prediction = self._classify(detected, hands)
                 result = {
                     **prediction,
-                    "message": MESSAGES[prediction["state"]],
+                    "message": prediction.get("message") or MESSAGES[prediction["state"]],
                     "hands": len(hands),
-                    "detector_ms": detector_ms,
-                    "classifier_ms": classifier_ms,
+                    "detector_ms": (detected_at - start) * 1000,
+                    "classifier_ms": (time.perf_counter() - detected_at) * 1000,
                 }
+                stage = "render_error"
                 annotated = overlay(rgb, result, hands)
-                result["processing_ms"] = (time.perf_counter() - start) * 1000
-                return result, annotated
-            except (ValueError, RuntimeError, TypeError, IndexError):
-                result = state_result("invalid_landmarks")
-                result["processing_ms"] = (time.perf_counter() - start) * 1000
-                return result, overlay(rgb, result, [])
+            except (ValueError, RuntimeError, TypeError, LookupError, AttributeError,
+                    OSError, OverflowError, cv2.error):
+                result, annotated = state_result(stage), rgb
+            result["processing_ms"] = (time.perf_counter() - start) * 1000
+            return result, annotated
 
     def close(self):
         with self._lock:
-            if self._detector is not None:
-                self._detector.close()
-                self._detector = None
+            detector, self._detector = self._detector, None
             self._closed = True
+            if detector is not None:
+                detector.close()
 
     def __enter__(self):
         return self

@@ -4,6 +4,9 @@ import time
 from threading import Lock
 
 import av
+import cv2
+
+from src.ui.analytics import SessionStats
 from streamlit_webrtc import VideoProcessorBase
 
 from model.inference import InferenceEngine, bgr_to_rgb, state_result
@@ -27,7 +30,7 @@ class FrameCounter:
 
 
 class GestureProcessor(VideoProcessorBase):
-    def __init__(self, engine_factory=InferenceEngine):
+    def __init__(self, engine_factory=InferenceEngine, target=None):
         self._lock = Lock()
         self._engine_factory = engine_factory
         self._engine = None
@@ -37,18 +40,40 @@ class GestureProcessor(VideoProcessorBase):
         self._first = None
         self._last = None
         self._ended = False
-        self._result = state_result("no_hand")
+        self._result = state_result("waiting")
+        self._stats = SessionStats(target)
+
+    def reset(self, target):
+        with self._lock:
+            self._stats = SessionStats(target)
+            self._received = self._processed = self._dropped = 0
+            self._first = self._last = None
+            self._result = state_result("stopped" if self._ended else "waiting")
 
     def recv(self, frame):
         with self._lock:
             if self._ended:
                 return frame
             self._received += 1
-            if self._engine is None:
-                self._engine = self._engine_factory()
-            rgb = bgr_to_rgb(frame.to_ndarray(format="bgr24"))
-            result, annotated = self._engine.process(rgb)
-            if annotated is None:
+            stage = "invalid_input"
+            try:
+                rgb = bgr_to_rgb(frame.to_ndarray(format="bgr24"))
+                stage = "model_unavailable"
+                if self._engine is None:
+                    self._engine = self._engine_factory()
+                stage = "detector_error"
+                result, annotated = self._engine.process(rgb)
+                if annotated is None:
+                    self._result = result
+                    self._stats.interrupt()
+                    return frame
+                stage = "render_error"
+                output = av.VideoFrame.from_ndarray(annotated, format="rgb24")
+                output.pts, output.time_base = frame.pts, frame.time_base
+            except (ValueError, TypeError, RuntimeError, AttributeError, OSError,
+                    OverflowError, cv2.error):
+                self._result = state_result(stage)
+                self._stats.interrupt()
                 return frame
             self._result = result
             self._processed += 1
@@ -56,14 +81,14 @@ class GestureProcessor(VideoProcessorBase):
             if self._first is None:
                 self._first = now
             self._last = now
-            # Never retain incoming or annotated arrays on the processor object.
-            output = av.VideoFrame.from_ndarray(annotated, format="rgb24")
-            output.pts, output.time_base = frame.pts, frame.time_base
+            self._stats.observe(result, now)
             return output
 
     async def recv_queued(self, frames):
         # No application queue: process the newest frame, explicitly count discarded arrivals.
         with self._lock:
+            if self._ended:
+                return []
             self._received += max(0, len(frames) - 1)
             self._dropped += max(0, len(frames) - 1)
         return [self.recv(frames[-1])] if frames else []
@@ -74,6 +99,7 @@ class GestureProcessor(VideoProcessorBase):
             fps = (self._processed - 1) / duration if duration > 0 else 0
             return {
                 **self._result,
+                **self._stats.snapshot(),
                 "received": self._received,
                 "processed": self._processed,
                 "dropped": self._dropped,
@@ -83,7 +109,9 @@ class GestureProcessor(VideoProcessorBase):
 
     def on_ended(self):
         with self._lock:
-            if self._engine is not None:
-                self._engine.close()
-                self._engine = None
+            engine, self._engine = self._engine, None
             self._ended = True
+            self._result = state_result("stopped")
+            self._stats.interrupt()
+            if engine is not None:
+                engine.close()
