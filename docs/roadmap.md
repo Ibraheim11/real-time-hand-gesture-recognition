@@ -1,5 +1,11 @@
 # Roadmap
 
+Final delivery update (December 15, 2026): M8–M11 execution/publication were
+explicitly authorized; PRs #1–#4 merged after passing checks and source-only v1.0.0
+was published. See [final observed evidence](../reports/evidence/final-delivery.md).
+Earlier authorization/status statements below are historical. Developer rehearsal
+and academy submission are not claimed as agent-completed actions.
+
 Current execution update, December 13, 2026: M0–M5 accepted/preserved. M6 inference
 and M7 GestureAI image/live implementation are complete with actual fixture/backend
 acceptance. Developer explicitly confirmed the full physical webcam checklist

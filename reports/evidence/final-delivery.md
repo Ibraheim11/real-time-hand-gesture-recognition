@@ -45,9 +45,34 @@ trained inference requires separately obtained private inputs and license review
 
 ## Integration and submission
 
-PRs #1–#4 were inspected: all existing Docker/Linux/Windows checks passed. Final
-changes are validated before integration. The approved merge/publication actions
-and anonymous URL verification will be appended after execution.
+PRs #1–#4 were merged after passing Docker/Linux/Windows checks, using explicit
+head-commit guards. PRs #2–#4 were retargeted to main after each foundation merge;
+accepted feature heads were not rewritten. Merge commits:
+
+| PR | Merge commit |
+| --- | --- |
+| #1 foundation | `0ad0ea3777f69ea997ade3eb7eeb7f66914f34c5` |
+| #2 data | `4d9a5ecb04ebc45d18a1f6035227c8769f185326` |
+| #3 model source/reports | `8dd66e6e94ea26fb0960b4ea2a2992200cee1165` |
+| #4 application/final acceptance | `ac0d384c775229f87271dbe085196a7ec91e27ca` |
+
+Final PR #4 head: `1a0c0320bd4052e3589a21076582d5b0e1267186`.
+Both its push and PR CI runs passed all three jobs:
+[push run](https://github.com/Ibraheim11/real-time-hand-gesture-recognition/actions/runs/49537885741),
+[PR run](https://github.com/Ibraheim11/real-time-hand-gesture-recognition/actions/runs/49537898692).
+
+GitHub reported PUBLIC visibility after approved publication. Anonymous HTTP check
+at December 15, 2026 12:21 UTC returned **200 OK**, with `logged_in=no`, using
+`curl.exe -q` without credentials or curl configuration. The anonymous raw notebook
+download SHA-256 matched accepted `27a05f42e8febd9a56c2fbc8769949be83d66da64c9b9a8e55f5f66329709ad2`.
+The web-reader tool could not access the newly public page; the independent direct
+HTTP and raw-file verification succeeded.
+
+[Source-only v1.0.0 release](https://github.com/Ibraheim11/real-time-hand-gesture-recognition/releases/tag/v1.0.0)
+was published at the final merge commit, without binary/model attachments.
+These final publication observations are a documentation-only follow-up; release
+code and accepted notebook/model/ledger remain unchanged. Project app was stopped
+after acceptance; no unrelated Docker resources or volumes were removed.
 
 Submission target: https://github.com/Ibraheim11/real-time-hand-gesture-recognition
 No cloud app URL, academy submission or developer rehearsal is claimed.
