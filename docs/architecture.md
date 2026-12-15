@@ -1,4 +1,32 @@
-# Proposed architecture and contracts
+# GestureAI architecture
+
+## Current source baseline — December 16, 2026
+
+The project has two distinct recognition paths. The local academic application uses the frozen custom classifier; the hosted demonstration uses a separate pretrained MediaPipe gesture recognizer. Do not transfer metrics or label mappings between them.
+
+### Local academic path
+
+1. Still image decoding or browser WebRTC frame capture.
+2. CPU MediaPipe Hand Landmarker extracts 21 two-dimensional landmarks per detected hand.
+3. Shared geometry produces 52 features: wrist-centered, radius-normalized XY coordinates and ten fingertip distances.
+4. The trusted artifact contains a scaled, sigmoid-calibrated Logistic Regression classifier for nine static gestures.
+5. The frozen 0.97 threshold and explicit hand-count/geometry states control the result.
+6. Streamlit presents the label, confidence and overlay. The local video processor owns session resources and counters.
+
+Source entry points: `app.py`, `model/inference.py`, `model/runtime.py`, `src/features/geometry.py`, `src/ui/live.py` and `src/ui/session.py`. Training and evaluation are separate under `src/training/` and `src/evaluation/`. The public checkout excludes private academic model weights and dataset rows.
+
+### Hosted demonstration
+
+The public source includes a separate pretrained demo under `model/cloud_demo.py` and `src/ui/demo_app.py`. The deployed implementation is reported to include newer browser-local inference changes; its exact revision and behavior must be checked against the authorized deployment repository before synchronizing shared code. The academic accuracy is not a measurement of this demo.
+
+### Evidence and change boundaries
+
+Recorded academic accuracy is 99.11% on held-out source landmarks, not physical webcam input. Preserve the original model, feature schema, threshold, notebook, evaluation ledger and reports. Application changes must be tested without repeating the frozen evaluation. This documentation review is not fresh runtime verification.
+
+## Historical architecture proposal (preserved)
+
+The sections below record earlier design decisions; statements about missing modules and proposed detector modes are historical rather than descriptions of the current implementation.
+
 
 ## M1-R execution environment update
 
