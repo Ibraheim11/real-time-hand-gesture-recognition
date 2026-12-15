@@ -1,5 +1,16 @@
 # Acceptance criteria
 
+## Final delivery — December 15, 2026
+
+M8/M9: 77 regression tests passed without skips; notebook has 12 sequential saved
+code-cell executions, zero errors and all imports in the first code cell. Accepted
+notebook/model/manifest/test-ledger hashes are unchanged. CPU fixture wall latency
+median 30.91 ms, p95 39.25 ms; classifier file 54,962 bytes. No training or repeated
+final-test evaluation. Physical webcam acceptance remains developer-reported, with
+no measured live FPS. M10/M11 are explicitly authorized; publication/integration
+results are recorded in [final delivery](../reports/evidence/final-delivery.md).
+Earlier authorization boundaries below are historical.
+
 ## M6/M7 current application gate
 
 M6: actual trusted-model and detector integration, shared features, all output

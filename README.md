@@ -6,7 +6,11 @@ Ibrahem Ashraf Shaldoum — AI Engineer
 
 Route Academy AI & Machine Learning Graduation Project
 
-M6 image inference and the GestureAI application are implemented. The local
+M6 image inference and the GestureAI application are implemented. M8/M9 final
+verification passed: 77 tests, preserved executed notebook and frozen artifacts.
+See the [final delivery record](reports/evidence/final-delivery.md) and
+[academic checklist and presentation](docs/final-submission.md).
+The local
 Docker app serves seven pages: Overview, Live Recognition, Image Recognition,
 Gesture Library, Model Performance, How It Works and About. Dark navy/cyan styling,
 responsive columns and local assets; no external font or image service needed.
@@ -69,7 +73,9 @@ docker compose -f compose.yaml -f compose.application.yaml run --rm worker pytho
 [M6/M7 evidence](reports/evidence/m6-m7-application.md) ·
 [Accepted M4/M5 evidence](reports/evidence/m4-m5-model-training.md) ·
 [Third-party notices](THIRD_PARTY_NOTICES.md). Repository remains private; no PR is
-merged. M8/M9 and public deployment/publication are not authorized.
+merged at the historical M6/M7 checkpoint. Final delivery and publication of source,
+notebook and aggregate results are now authorized. Model weights, dataset rows and
+private media remain excluded. No cloud application deployment is claimed.
 
 ## Historical M1 README (preserved)
 

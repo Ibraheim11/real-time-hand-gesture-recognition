@@ -1,5 +1,19 @@
 # Decision log
 
+## Final delivery — December 15, 2026
+
+- D48: User explicitly requested completion of M8–M11 after runtime recovery,
+  then explicitly approved publishing the existing repository and merging passing
+  milestone PRs. This supersedes earlier no-merge/no-visibility boundaries.
+- D49: Scoped elevated Docker access works; no reinstall, permission/security
+  changes, TCP API or environment recreation. Existing accepted image retained.
+- D50: Preserve the executed M5 notebook byte-for-byte and audit its saved execution
+  instead of regenerating accepted results. Benchmark only the separately reviewed
+  detector fixture. No retraining or repeated final-test predictions.
+- D51: Source-only public delivery includes code, executed notebook and aggregate
+  results/notices. Model weights, feature rows, source images and private media
+  remain ignored/private. No artifact license permission or cloud deployment claimed.
+
 ## M6/M7 — December 13, 2026
 
 - D43: Explicit user approval for M6/M7 from exact accepted f5bbfff; isolate on

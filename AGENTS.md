@@ -1,5 +1,7 @@
 # Engineering instructions
 
+- Final delivery override (December 15, 2026): user explicitly authorized M8/M9/M10/M11 completion and subsequently approved publishing the existing repository and merging passing milestone PRs. Earlier no-merge/no-visibility and milestone-approval boundaries below are historical. Preserve all frozen artifacts, dataset and final-test ledger; no retraining, recalibration or final-test evaluation. Public release is source/notebook/aggregate evidence only; model assets remain private. Use scoped Docker/GitHub escalation, never weaken host security.
+
 Project: Route Academy AI & Machine Learning Diploma, project 3.7. Developer: Ibrahem Ashraf Shaldoum. Individual project approved by academy (user-provided information).
 
 - Current milestone: M4/M5 accepted for local use; M6/M7 explicitly approved. Branch `feature/m6-m7-gesture-application` from exact accepted `f5bbfff91c8c33adb074a52a61d37b2d3eb21b09`. Integrate GestureAI image/live inference only; never retrain, recalibrate, change threshold/features or repeat final evaluation. M8/M9 remain unauthorized. Draft PR targets the training branch. Model artifacts stay private/untracked and outside builds. Physical webcam is a separate manual gate. Never merge or change visibility.
