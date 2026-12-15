@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="1" failures="3" skipped="0" tests="29" time="22.317" timestamp="2026-12-12T19:01:52.271880+02:00" hostname="DESKTOP-I6SAPCS"><testcase classname="tests.test_detector" name="test_detector_hand_and_no_hand" time="2.754"><error message="failed on setup with &quot;OSError: [WinError 4551] An Application Control policy has blocked this file&quot;">tests\test_detector.py:22: in detector
+    with create_smoke_detector(ROOT / "assets/hand_landmarker.task") as instance:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+model\hand_detector.py:20: in create_smoke_detector
+    return vision.HandLandmarker.create_from_options(options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\mediapipe\tasks\python\vision\hand_landmarker.py:409: in create_from_options
+    lib = mediapipe_c_bindings.load_shared_library(_CTYPES_SIGNATURES)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\mediapipe\tasks\python\core\mediapipe_c_bindings.py:122: in load_shared_library
+    raw_lib = load_raw_library()
+              ^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\mediapipe\tasks\python\core\mediapipe_c_bindings.py:93: in load_raw_library
+    _shared_lib = ctypes.CDLL(lib_path)
+                  ^^^^^^^^^^^^^^^^^^^^^
+C:\Users\DELL\AppData\Local\Programs\Python\Python312\Lib\ctypes\__init__.py:379: in __init__
+    self._handle = _dlopen(self._name, mode)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   OSError: [WinError 4551] An Application Control policy has blocked this file</error></testcase><testcase classname="tests.test_detector" name="test_missing_asset_fails" time="0.003" /><testcase classname="tests.test_infrastructure" name="test_mandatory_import[numpy]" time="0.161" /><testcase classname="tests.test_infrastructure" name="test_mandatory_import[pandas]" time="0.580" /><testcase classname="tests.test_infrastructure" name="test_mandatory_import[scipy]" time="0.182" /><testcase classname="tests.test_infrastructure" name="test_mandatory_import[sklearn]" time="0.638" /><testcase classname="tests.test_infrastructure" name="test_mandatory_import[joblib]" time="0.273" /><testcase classname="tests.test_infrastructure" name="test_mandatory_import[mediapipe]" time="1.131" /><testcase classname="tests.test_infrastructure" name="test_mandatory_import[matplotlib]" time="0.471" /><testcase classname="tests.test_infrastructure" name="test_mandatory_import[seaborn]" time="2.336" /><testcase classname="tests.test_infrastructure" name="test_mandatory_import[cv2]" time="0.202" /><testcase classname="tests.test_infrastructure" name="test_mandatory_import[streamlit]" time="0.548" /><testcase classname="tests.test_infrastructure" name="test_mandatory_import[streamlit_webrtc]" time="0.699"><failure message="AssertionError: Traceback (most recent call last):&#10;    File &quot;&lt;string&gt;&quot;, line 1, in &lt;module&gt;&#10;    File &quot;C:\Users\DELL\AppData\Local\Programs\Python\Python312\Lib\importlib\__init__.py&quot;, line 90, in import_module&#10;      return _bootstrap._gcd_import(name[level:], package, level)&#10;             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^&#10;    File &quot;&lt;frozen importlib._bootstrap&gt;&quot;, line 1387, in _gcd_import&#10;    File &quot;&lt;frozen importlib._bootstrap&gt;&quot;, line 1360, in _find_and_load&#10;[+18 more lines; full report in element text]">tests\test_infrastructure.py:51: in test_mandatory_import
+    assert result.returncode == 0, result.stderr
+E   AssertionError: Traceback (most recent call last):
+E       File "&lt;string&gt;", line 1, in &lt;module&gt;
+E       File "C:\Users\DELL\AppData\Local\Programs\Python\Python312\Lib\importlib\__init__.py", line 90, in import_module
+E         return _bootstrap._gcd_import(name[level:], package, level)
+E                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       File "&lt;frozen importlib._bootstrap&gt;", line 1387, in _gcd_import
+E       File "&lt;frozen importlib._bootstrap&gt;", line 1360, in _find_and_load
+E       File "&lt;frozen importlib._bootstrap&gt;", line 1331, in _find_and_load_unlocked
+E       File "&lt;frozen importlib._bootstrap&gt;", line 935, in _load_unlocked
+E       File "&lt;frozen importlib._bootstrap_external&gt;", line 999, in exec_module
+E       File "&lt;frozen importlib._bootstrap&gt;", line 488, in _call_with_frames_removed
+E       File "D:\AI&amp;MlL\real-time-hand-gesture-recognition\.venv\Lib\site-packages\streamlit_webrtc\__init__.py", line 5, in &lt;module&gt;
+E         from .component import (
+E       File "D:\AI&amp;MlL\real-time-hand-gesture-recognition\.venv\Lib\site-packages\streamlit_webrtc\component.py", line 25, in &lt;module&gt;
+E         from aiortc import RTCConfiguration as AiortcRTCConfiguration
+E       File "D:\AI&amp;MlL\real-time-hand-gesture-recognition\.venv\Lib\site-packages\aiortc\__init__.py", line 5, in &lt;module&gt;
+E         from .mediastreams import (
+E       File "D:\AI&amp;MlL\real-time-hand-gesture-recognition\.venv\Lib\site-packages\aiortc\mediastreams.py", line 8, in &lt;module&gt;
+E         from av import AudioFrame, VideoFrame
+E       File "D:\AI&amp;MlL\real-time-hand-gesture-recognition\.venv\Lib\site-packages\av\__init__.py", line 23, in &lt;module&gt;
+E         from av import _bundle
+E     ImportError: DLL load failed while importing _bundle: An Application Control policy has blocked this file.
+E
+E   assert 1 == 0
+E    +  where 1 = CompletedProcess(args=['D:\\AI&amp;MlL\\real-time-hand-gesture-recognition\\.venv\\Scripts\\python.exe', '-c', 'import imp..._bundle\nImportError: DLL load failed while importing _bundle: An Application Control policy has blocked this file.\n').returncode</failure></testcase><testcase classname="tests.test_infrastructure" name="test_mandatory_import[av]" time="0.180"><failure message="AssertionError: Traceback (most recent call last):&#10;    File &quot;&lt;string&gt;&quot;, line 1, in &lt;module&gt;&#10;    File &quot;C:\Users\DELL\AppData\Local\Programs\Python\Python312\Lib\importlib\__init__.py&quot;, line 90, in import_module&#10;      return _bootstrap._gcd_import(name[level:], package, level)&#10;             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^&#10;    File &quot;&lt;frozen importlib._bootstrap&gt;&quot;, line 1387, in _gcd_import&#10;    File &quot;&lt;frozen importlib._bootstrap&gt;&quot;, line 1360, in _find_and_load&#10;[+10 more lines; full report in element text]">tests\test_infrastructure.py:51: in test_mandatory_import
+    assert result.returncode == 0, result.stderr
+E   AssertionError: Traceback (most recent call last):
+E       File "&lt;string&gt;", line 1, in &lt;module&gt;
+E       File "C:\Users\DELL\AppData\Local\Programs\Python\Python312\Lib\importlib\__init__.py", line 90, in import_module
+E         return _bootstrap._gcd_import(name[level:], package, level)
+E                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       File "&lt;frozen importlib._bootstrap&gt;", line 1387, in _gcd_import
+E       File "&lt;frozen importlib._bootstrap&gt;", line 1360, in _find_and_load
+E       File "&lt;frozen importlib._bootstrap&gt;", line 1331, in _find_and_load_unlocked
+E       File "&lt;frozen importlib._bootstrap&gt;", line 935, in _load_unlocked
+E       File "&lt;frozen importlib._bootstrap_external&gt;", line 999, in exec_module
+E       File "&lt;frozen importlib._bootstrap&gt;", line 488, in _call_with_frames_removed
+E       File "D:\AI&amp;MlL\real-time-hand-gesture-recognition\.venv\Lib\site-packages\av\__init__.py", line 23, in &lt;module&gt;
+E         from av import _bundle
+E     ImportError: DLL load failed while importing _bundle: An Application Control policy has blocked this file.
+E
+E   assert 1 == 0
+E    +  where 1 = CompletedProcess(args=['D:\\AI&amp;MlL\\real-time-hand-gesture-recognition\\.venv\\Scripts\\python.exe', '-c', 'import imp..._bundle\nImportError: DLL load failed while importing _bundle: An Application Control policy has blocked this file.\n').returncode</failure></testcase><testcase classname="tests.test_infrastructure" name="test_mandatory_import[PIL]" time="0.045" /><testcase classname="tests.test_infrastructure" name="test_mandatory_import[jupyter]" time="0.044" /><testcase classname="tests.test_infrastructure" name="test_mandatory_import[ipykernel]" time="0.260" /><testcase classname="tests.test_infrastructure" name="test_mandatory_import[nbconvert]" time="1.851" /><testcase classname="tests.test_infrastructure" name="test_mandatory_import[pytest]" time="0.239" /><testcase classname="tests.test_infrastructure" name="test_mandatory_import[pytest_cov]" time="0.224" /><testcase classname="tests.test_infrastructure" name="test_mandatory_import[ruff]" time="0.049" /><testcase classname="tests.test_infrastructure" name="test_interpreter_and_opencv_provider" time="0.067" /><testcase classname="tests.test_infrastructure" name="test_numerical_and_dataframe_operations" time="0.007" /><testcase classname="tests.test_infrastructure" name="test_opencv_processing" time="0.002" /><testcase classname="tests.test_infrastructure" name="test_synthetic_pipeline_serialization" time="2.650"><failure message="AssertionError: Traceback (most recent call last):&#10;    File &quot;&lt;frozen runpy&gt;&quot;, line 198, in _run_module_as_main&#10;    File &quot;&lt;frozen runpy&gt;&quot;, line 88, in _run_code&#10;    File &quot;D:\AI&amp;MlL\real-time-hand-gesture-recognition\scripts\synthetic_smoke.py&quot;, line 8, in &lt;module&gt;&#10;      from sklearn.linear_model import LogisticRegression&#10;    File &quot;D:\AI&amp;MlL\real-time-hand-gesture-recognition\.venv\Lib\site-packages\sklearn\linear_model\__init__.py&quot;, line 42, in &lt;module&gt;&#10;[+9 more lines; full report in element text]">tests\test_infrastructure.py:92: in test_synthetic_pipeline_serialization
+    assert result.returncode == 0, result.stderr
+E   AssertionError: Traceback (most recent call last):
+E       File "&lt;frozen runpy&gt;", line 198, in _run_module_as_main
+E       File "&lt;frozen runpy&gt;", line 88, in _run_code
+E       File "D:\AI&amp;MlL\real-time-hand-gesture-recognition\scripts\synthetic_smoke.py", line 8, in &lt;module&gt;
+E         from sklearn.linear_model import LogisticRegression
+E       File "D:\AI&amp;MlL\real-time-hand-gesture-recognition\.venv\Lib\site-packages\sklearn\linear_model\__init__.py", line 42, in &lt;module&gt;
+E         from sklearn.linear_model._perceptron import Perceptron
+E       File "D:\AI&amp;MlL\real-time-hand-gesture-recognition\.venv\Lib\site-packages\sklearn\linear_model\_perceptron.py", line 6, in &lt;module&gt;
+E         from sklearn.linear_model._stochastic_gradient import BaseSGDClassifier
+E       File "D:\AI&amp;MlL\real-time-hand-gesture-recognition\.venv\Lib\site-packages\sklearn\linear_model\_stochastic_gradient.py", line 29, in &lt;module&gt;
+E         from sklearn.linear_model._sgd_fast import (
+E     ImportError: DLL load failed while importing _sgd_fast: An Application Control policy has blocked this file.
+E
+E   assert 1 == 0
+E    +  where 1 = CompletedProcess(args=['D:\\AI&amp;MlL\\real-time-hand-gesture-recognition\\.venv\\Scripts\\python.exe', '-m', 'scripts.sy...ort (\nImportError: DLL load failed while importing _sgd_fast: An Application Control policy has blocked this file.\n').returncode</failure></testcase><testcase classname="tests.test_infrastructure" name="test_joblib_array_roundtrip" time="0.004" /><testcase classname="tests.test_infrastructure" name="test_no_fabricated_predictions" time="0.002" /><testcase classname="tests.test_infrastructure" name="test_application_startup_contract" time="2.110" /><testcase classname="tests.test_infrastructure" name="test_jupyter_execution" time="1.120" /></testsuite></testsuites>

@@ -1,0 +1,7 @@
+{
+  "authenticated_api_status": 200,
+  "token_enabled": true,
+  "url": "http://localhost:8888",
+  "root_dir": "/workspace",
+  "uid": 1000
+}

@@ -1,0 +1,7 @@
+{
+  "status": "BLOCKED",
+  "error_type": "OSError",
+  "error": "[WinError 4551] An Application Control policy has blocked this file",
+  "landmark_extraction": "NOT VERIFIED",
+  "hagrid_parity": "NOT VERIFIED"
+}

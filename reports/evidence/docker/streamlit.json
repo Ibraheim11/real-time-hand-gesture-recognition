@@ -1,0 +1,11 @@
+{
+  "http_status": 200,
+  "health_status": 200,
+  "script_finished": true,
+  "model_unavailable_warning": true,
+  "camera_error": false,
+  "component_names": [
+    "streamlit_webrtc.component.webrtc_streamer"
+  ],
+  "physical_camera_frames": "UNVERIFIED"
+}

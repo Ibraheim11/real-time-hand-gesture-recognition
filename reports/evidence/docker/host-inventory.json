@@ -1,0 +1,14 @@
+{
+  "preserved_sha256": {
+    "uv.lock": "081801ffff4cacbdbef5d3c2fff5f4b65f9be782abcbc380649ff60dfa6dc2b6",
+    "requirements.txt": "bdea71143938740052c03261388127c970e83ea51a2036f072b3fb2a05606770",
+    ".venv/pyvenv.cfg": "0c69686511b268ab47070e03a2ba5744f30e98374933e30ea3782f10b5bc9d39",
+    "reports/evidence/m0-discovery.md": "4b8d8910bbf483b477b6da6e2072aeb9f634ecb84547ba364e25c92bae0f252a",
+    "reports/evidence/m1-environment.md": "b4ffef3a3d730dcea22fa4157f10746e0b29e39f5f935f3ef57284ae14fe8009",
+    "reports/evidence/m1-tests.xml": "6adbb7c7abd2eb7cfa94f6c5ccc8fafe920c0dd3bf9ed44b03f9e201c1ed9055",
+    "notebooks/infrastructure-smoke.ipynb": "f1c34ed6a6853b2e4c9a4bcc4ae3e0ab5e0a4943abb77e022bff84ae4fbf9c22"
+  },
+  "docker_version": "Docker version 29.9.3, build 5457199",
+  "compose_version": "Docker Compose version v5.7.0",
+  "context": "desktop-linux"
+}

@@ -17,4 +17,6 @@ User target: finish December 13, 2026; final submission before December 16, 2026
 | M10 | Public GitHub delivery and secret/data review; optional deployment only if mandatory passes | Dec 13 target; buffer Dec 14–15 |
 | M11 | Academic checklist and presentation/rehearsal | Target Dec 13; buffer Dec 14–15 |
 
-If licensing or geometry fails at M2, stop model work and present a concrete fallback for approval. If compute is limiting, reduce search breadth and sample budget with disclosure; preserve two meaningful trained comparisons. If cloud WebRTC fails, prioritize proven localhost Streamlit live capture. If mandatory gates cannot pass by target, report revised readiness; secondary features remain deferred. No milestone after M0 was started.
+If licensing or geometry fails at M2, stop model work and present a concrete fallback for approval. If compute is limiting, reduce search breadth and sample budget with disclosure; preserve two meaningful trained comparisons. If cloud WebRTC fails, prioritize proven localhost Streamlit live capture. If mandatory gates cannot pass by target, report revised readiness; secondary features remain deferred.
+
+M1 was explicitly authorized after acceptance of M0 with WARN. Its actual completion evidence is recorded in [M1 environment](../reports/evidence/m1-environment.md); the original timeboxes above are plans, not assertions of completed work. M2 remains unstarted and requires approval.

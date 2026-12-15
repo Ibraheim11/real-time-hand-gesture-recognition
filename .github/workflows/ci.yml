@@ -1,0 +1,66 @@
+name: Foundation CI
+
+on:
+  push:
+    branches: [main, feature/m1-project-foundation]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  docker-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Match project bind-mount ownership to the Linux runner
+        run: |
+          echo "LOCAL_UID=$(id -u)" >> "$GITHUB_ENV"
+          echo "LOCAL_GID=$(id -g)" >> "$GITHUB_ENV"
+      - name: Build independently from the allowlisted context
+        run: docker compose build app
+      - name: Run the same Linux acceptance with persistent evidence
+        run: docker compose run --rm worker python -m scripts.docker_smoke
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: docker-runtime-evidence
+          path: reports/evidence/docker/
+      - name: Stop only this project's services; retain data
+        if: always()
+        run: docker compose --profile tools --profile notebook down
+  smoke:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    env:
+      MPLBACKEND: Agg
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.13.7"
+          enable-cache: true
+      - run: uv python install 3.12.10
+      - name: Linux native detector libraries
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libegl1 libgles2
+      - run: uv sync --locked --group dev
+      - run: uv pip check
+      - run: uv run --locked ruff check .
+      - run: uv run --locked ruff format --check .
+      - name: Retrieve hash-pinned Apache-2.0 smoke assets (under 8 MB)
+        run: uv run --locked python -m scripts.fetch_smoke_assets
+      - run: uv run --locked pytest -q --junitxml=reports/evidence/ci-tests.xml
+      - name: Record actual detector geometry probe
+        run: uv run --locked python -m scripts.probe_detector
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: smoke-tests-${{ matrix.os }}
+          path: reports/evidence/ci-tests.xml

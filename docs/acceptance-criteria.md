@@ -18,7 +18,46 @@
 | All 13 requested files exist | PASS | Local file audit in evidence report |
 | Internal consistency reviewed | PASS | Status, classes, features, boundaries and links checked |
 
-**Overall: WARN.** A viable path exists, but unresolved license, geometry and runtime gates prevent unconditional PASS. M0 is documented and ready for review; M1 is not authorized.
+**M0 overall: WARN.** A viable path exists, but unresolved license, geometry and runtime gates prevent unconditional PASS. M0 was subsequently reviewed and accepted by the user; M1 was explicitly authorized. The table above preserves the M0 assessment.
+
+## M1 acceptance (December 12, 2026)
+
+| # | Criterion | Actual result |
+| --- | --- | --- |
+| 1–5 | M0 preserved/committed, Git initialized, private remote verified, baseline SHAs equal, M1 branch | PASS; baseline 4a8059e8f80afa698ac710c726cb30626ff0a13e |
+| 6 | Python 3.12.10 environment functional | PASS for interpreter; native runtime limitations below |
+| 7–8 | Dependency resolution and integrity | PASS; 148 lock entries, 144 installed Windows distributions; uv pip check passes |
+| 9 | All mandatory imports | FAIL where native imports are blocked; see test XML |
+| 10–11 | Structure and Jupyter execution | PASS; saved infrastructure notebook, exact .venv interpreter |
+| 12 | Detector initialization and hand extraction | BLOCKED locally by Application Control; licensed assets available but no landmarks observed |
+| 13 | Streamlit local server | PASS for startup and HTTP 200; browser/streaming acceptance not implied |
+| 14 | Webcam feasibility documented | PASS for documentation; actual frontend/physical capture UNVERIFIED |
+| 15 | Dataset/model licenses reviewed | PASS for actual text review; derived-artifact publication uncertainty retained |
+| 16 | Automated smoke tests pass | FAIL locally; failures retained rather than skipped; exact results in M1 evidence |
+| 17–19 | Ruff, CI workflow, reproducible instructions | PASS for local Ruff and created workflow/docs; hosted outcome separate |
+| 20 | No secrets/data/restricted assets committed | Candidate audit passed; payload exclusions verified; staged audit and commit file list required for preservation |
+
+**M1 overall: BLOCKED for local runtime acceptance.** Native runtime failures require approved environment/policy remediation; they are not downgraded to a hardware-only webcam warning. See [M1 evidence](../reports/evidence/m1-environment.md) for actual failures, preservation and hosted results. No M2 authorization is inferred.
+
+## M1-R recovery acceptance
+
+**PASS for Docker Linux infrastructure; physical webcam remains a manual gate. Native Windows remains BLOCKED.** See [actual evidence](../reports/evidence/m1-docker-runtime.md).
+
+| Gate | Observed result |
+| --- | --- |
+| Authorized WSL2/Linux Docker runtime | PASS; existing desktop-linux backend, no global policy/config changes |
+| Image build and non-root start | PASS; pinned Python/uv, UID 1000, scoped mounts and localhost ports |
+| Dependency integrity and complete tests | PASS; 144 distributions, one OpenCV provider; 30/30 tests, zero skips (original 29 preserved) |
+| MediaPipe hand/blank/mirror detection | PASS; actual 21x3 landmarks, Right/Left mirror outputs, blank=0 |
+| Synthetic sklearn fitting/inference/serialization | PASS; infrastructure fixture only, no gesture metrics |
+| PyAV/WebRTC/Jupyter | PASS in Linux; imports, notebook execution and authenticated notebook API |
+| Streamlit real script session | PASS; HTTP/health 200, WebSocket completion, component initialized |
+| Persistence and permissions | PASS; non-root writes survive down and fresh worker; original hashes unchanged |
+| Reproducible commands and preservation | PASS; Docker setup/evidence, Windows environment preserved |
+| Security settings unchanged | PASS; no weakening, no privileged container/socket/GPU or public ports |
+| Physical browser webcam and ICE/media | MANUAL GATE; backend success is not physical-frame evidence |
+
+M2 remains unstarted; a new approval is required. Subsequent milestone gates below remain future requirements.
 
 ## Later milestone gates (not executed)
 

@@ -1,0 +1,10 @@
+{
+  "component_names": [
+    "streamlit_webrtc.component.webrtc_streamer"
+  ],
+  "warnings": [
+    "Final gesture model is not available. No gesture predictions are produced.",
+    "Use Start to request camera access, and Stop to release the camera."
+  ],
+  "script_finished": true
+}

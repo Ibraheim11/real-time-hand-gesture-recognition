@@ -1,0 +1,67 @@
+{
+  "fixture_shape_hwc": [
+    406,
+    382,
+    3
+  ],
+  "hands": 1,
+  "points_per_hand": 21,
+  "dimensions": 3,
+  "xy_min": [
+    0.33720579743385315,
+    0.251022607088089
+  ],
+  "xy_max": [
+    0.638752818107605,
+    0.698922872543335
+  ],
+  "handedness": [
+    [
+      "Right",
+      0.9835516810417175
+    ]
+  ],
+  "mirrored_handedness": [
+    [
+      "Left",
+      0.9749371409416199
+    ]
+  ],
+  "blank_hands": 0,
+  "wide_canvas_hands": 1,
+  "wrist_xy": [
+    0.638752818107605,
+    0.6713405251502991
+  ],
+  "wide_canvas_wrist_xy": [
+    [
+      0.3248600363731384,
+      0.6657485365867615
+    ]
+  ],
+  "index_order": {
+    "WRIST": 0,
+    "THUMB_CMC": 1,
+    "THUMB_MCP": 2,
+    "THUMB_IP": 3,
+    "THUMB_TIP": 4,
+    "INDEX_FINGER_MCP": 5,
+    "INDEX_FINGER_PIP": 6,
+    "INDEX_FINGER_DIP": 7,
+    "INDEX_FINGER_TIP": 8,
+    "MIDDLE_FINGER_MCP": 9,
+    "MIDDLE_FINGER_PIP": 10,
+    "MIDDLE_FINGER_DIP": 11,
+    "MIDDLE_FINGER_TIP": 12,
+    "RING_FINGER_MCP": 13,
+    "RING_FINGER_PIP": 14,
+    "RING_FINGER_DIP": 15,
+    "RING_FINGER_TIP": 16,
+    "PINKY_MCP": 17,
+    "PINKY_PIP": 18,
+    "PINKY_DIP": 19,
+    "PINKY_TIP": 20
+  },
+  "opencv_version": "5.1.0",
+  "hagrid_parity": "NOT VERIFIED: same-image HaGRID comparison required in M2"
+}

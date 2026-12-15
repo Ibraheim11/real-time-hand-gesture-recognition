@@ -1,5 +1,11 @@
 # Proposed architecture and contracts
 
+## M1-R execution environment update
+
+The approved primary development runtime is a shared Docker Linux image on Docker Desktop's WSL2 backend. Compose isolates the Streamlit app, opt-in authenticated notebook and one-off worker under `route-gesture`. Python dependencies remain locked; data/artifacts/notebooks/evidence persist in scoped project mounts. Models/test images are retrieved separately, never embedded. The image runs non-root with dropped capabilities, no Docker socket and no GPU/CUDA; browser ports bind to Windows localhost only. See [Docker setup](docker-setup.md) and [observed recovery evidence](../reports/evidence/m1-docker-runtime.md). The original proposal below remains the eventual gesture architecture, not a claim of completed functionality. M1 verified licensed smoke asset use in clean hosted runtimes; M2 still must establish HaGRID parity.
+
+Windows browser WebRTC provides camera input; no USB passthrough is required. HTTP and script sessions are distinct from ICE/media connectivity. The M1 smoke counter reports only received-frame count, with no image retention or predictions. Actual physical camera remains a manual gate until that count increases on observed live input.
+
 ```text
 Image upload / browser WebRTC frames
   -> decode, size limits, RGB conversion, orientation handling

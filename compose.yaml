@@ -1,0 +1,54 @@
+name: route-gesture
+
+x-runtime: &runtime
+  image: route-gesture-foundation:m1r
+  build:
+    context: .
+    args:
+      APP_UID: ${LOCAL_UID:-1000}
+      APP_GID: ${LOCAL_GID:-1000}
+  platform: linux/amd64
+  init: true
+  user: "${LOCAL_UID:-1000}:${LOCAL_GID:-1000}"
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  cpus: 2.0
+  mem_limit: 2g
+  pids_limit: 256
+  volumes:
+    - ./data:/workspace/data
+    - ./model/artifacts:/workspace/model/artifacts
+    - ./notebooks:/workspace/notebooks
+    - ./reports/evidence/docker:/workspace/reports/evidence/docker
+    - ./reports/figures:/workspace/reports/figures
+    - ./reports/metrics:/workspace/reports/metrics
+    - smoke-assets:/workspace/assets
+
+services:
+  app:
+    <<: *runtime
+    mem_limit: 1g
+    ports: ["127.0.0.1:8501:8501"]
+
+  notebook:
+    <<: *runtime
+    profiles: [notebook]
+    mem_limit: 1536m
+    ports: ["127.0.0.1:8888:8888"]
+    command: ["jupyter", "lab", "--ip=0.0.0.0", "--port=8888", "--no-browser", "--ServerApp.root_dir=/workspace"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8888/login', timeout=2)"]
+      interval: 10s
+      timeout: 3s
+      start_period: 20s
+      retries: 6
+
+  worker:
+    <<: *runtime
+    profiles: [tools]
+    command: ["python", "--version"]
+    healthcheck:
+      disable: true
+
+volumes:
+  smoke-assets:

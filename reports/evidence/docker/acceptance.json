@@ -1,0 +1,37 @@
+{
+  "status": "PASS",
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.36",
+  "python": "3.12.10",
+  "interpreter": "/opt/venv/bin/python",
+  "uid": 1000,
+  "tests": [
+    {
+      "name": "pytest",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "tests": "30",
+      "time": "50.030",
+      "timestamp": "2026-12-12T17:47:41.822410+00:00",
+      "hostname": "51a3d718b89a"
+    }
+  ],
+  "synthetic_fixture": "PASS; infrastructure only",
+  "notebook": {
+    "interpreter": "/opt/venv/bin/python",
+    "version": "3.12.10",
+    "result": "PASS"
+  },
+  "streamlit": {
+    "http_status": 200,
+    "health_status": 200,
+    "script_finished": true,
+    "model_unavailable_warning": true,
+    "camera_error": false,
+    "component_names": [
+      "streamlit_webrtc.component.webrtc_streamer"
+    ],
+    "physical_camera_frames": "UNVERIFIED"
+  },
+  "physical_webcam": "MANUAL GATE; no physical frames observed"
+}

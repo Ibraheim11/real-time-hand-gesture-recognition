@@ -1,5 +1,11 @@
 # Risks and mitigations
 
+M1-R update: Docker Linux/WSL2 is explicitly approved as the primary execution environment. This is a supported environment choice, not a change to Windows Application Control. Native evidence remains historical and blocked. Docker's VM has about 3.7 GiB: run large workers/notebooks separately, stream future datasets, cap threads and avoid global configuration changes. PyPI connectivity caused the interrupted build to fail; bounded retries and build-only caches reduce repeated downloads without changing the lockfile. Browser-to-container ICE connectivity remains a separate manual risk; a 200 response cannot prove camera frames. See [recovery evidence](../reports/evidence/m1-docker-runtime.md).
+
+Recovery outcome: Docker infrastructure passed all 30 tests and explicit runtime/persistence/authentication checks. This closes the primary execution-environment blocker for future approved work, while the unchanged native Windows environment is still blocked. The 2.44 GB development image and build cache consume disk; no automatic pruning is authorized. Apt packages are not snapshot-pinned. Physical media delivery, HaGRID geometry and public model/feature publication remain open gates.
+
+M1 update: the English dataset license has been read; academic local reuse is viable under its custom grants. The remaining legal uncertainty concerns classification/publication of features and trained artifacts. MediaPipe local smoke use is supported by model-specific and test-package Apache-2.0 notices. See [license review](third-party-licenses.md). Historical M0 statuses in the table below are superseded by this update and [M1 evidence](../reports/evidence/m1-environment.md). Actual HaGRID same-image parity and physical webcam behavior remain separate gates.
+
 | Risk / status | Impact | Practical mitigation and fallback | Closure gate |
 | --- | --- | --- | --- |
 | Exact HaGRID license unread / unresolved | Data and artifact release permissions unclear | Read official English PDF; record modifications and attribution; keep data private. If unsuitable, request approved alternative or consented collection | M2 before acquisition/release |
@@ -17,3 +23,7 @@
 | Privacy / secrets | Public disclosure | Keep webcam media and credentials out of Git; no recording by default; review before public delivery | M10 |
 
 All issues belong to the individual developer. GTX 1650 availability does not imply MediaPipe Python GPU support on this platform; CPU is the baseline. No blocker currently prevents documentation or environment planning, so status is WARN rather than BLOCKED.
+
+## M1 observed blocker (supersedes planning status above)
+
+Local Windows Application Control blocked MediaPipe's libmediapipe.dll and SciPy's `_slsqplib` native extension. Actual WebRTC/PyAV import outcomes are in M1 test evidence. Dependency resolution/integrity passing does not establish native execution. Do not disable security policy; obtain trusted administrator/vendor review or an explicitly approved suitable environment, then rerun the failed tests and detector probe. This is a **BLOCKED local M1 runtime gate**, not an optional webcam-only warning. Browser automation also failed at sandbox-helper initialization, so HTTP/server tests do not count as frontend or physical webcam verification. The private draft PR preserves work without claiming local acceptance.
