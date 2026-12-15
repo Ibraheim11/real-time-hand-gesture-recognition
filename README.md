@@ -6,6 +6,12 @@ Ibrahem Ashraf Shaldoum — AI Engineer
 
 Route Academy AI & Machine Learning Graduation Project
 
+**Public source delivery:** [repository](https://github.com/Ibraheim11/real-time-hand-gesture-recognition)
+and [v1.0.0 release](https://github.com/Ibraheim11/real-time-hand-gesture-recognition/releases/tag/v1.0.0).
+PRs #1–#4 merged after passing checks. Anonymous repository access and the public
+notebook hash were verified. Trained weights and dataset files remain private;
+this public checkout does not include a ready-to-use classifier or hosted demo.
+
 M6 image inference and the GestureAI application are implemented. M8/M9 final
 verification passed: 77 tests, preserved executed notebook and frozen artifacts.
 See the [final delivery record](reports/evidence/final-delivery.md) and
