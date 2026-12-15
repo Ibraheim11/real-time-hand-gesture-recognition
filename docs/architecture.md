@@ -17,7 +17,9 @@ Source entry points: `app.py`, `model/inference.py`, `model/runtime.py`, `src/fe
 
 ### Hosted demonstration
 
-The public source includes a separate pretrained demo under `model/cloud_demo.py` and `src/ui/demo_app.py`. The deployed implementation is reported to include newer browser-local inference changes; its exact revision and behavior must be checked against the authorized deployment repository before synchronizing shared code. The academic accuracy is not a measurement of this demo.
+The public source includes a separate pretrained demo under `model/cloud_demo.py` and `src/ui/demo_app.py`. The public demo starts at `demo.py`. The private deployment retains its own `app.py`. Both use the browser component in `src/ui/browser_gesture/`. Tasks Vision 0.10.21 receives the original frame. One canvas transform mirrors that same frozen image and its landmarks together. Each run owns an abort signal, media tracks, animation callback and recognizer. Cancellation invalidates the run before releasing resources. Late resources are closed.
+
+Uploads and snapshots share one server decoder and DemoEngine. The browser live path uses no server video, audio, TURN or recording. Academic WebRTC sends frames to the local Python process and uses IMAGE-mode Hand Landmarker detection. See [practice and analytics](integration.md). The academic accuracy is not a measurement of this demo.
 
 ### Evidence and change boundaries
 

@@ -1,6 +1,6 @@
-# Gesture Practice Mode — proposed feature
+# Gesture Practice Mode — integration behavior
 
-This is a specification, not an implemented feature. Reconcile the deployed source before modifying application code.
+Implemented in the academic live processor and the browser demo. See [integration verification](integration.md).
 
 Users select a gesture supported by the active model, see a short instruction, and receive immediate recognized/unknown/no-hand feedback. The target and current prediction are visibly distinct. Practice is optional and does not affect classifier decisions, thresholds or academic evaluation.
 
