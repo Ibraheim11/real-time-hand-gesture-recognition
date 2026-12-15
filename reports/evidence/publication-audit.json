@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "reachable_blobs_scanned": 241,
+  "findings": [],
+  "scope": "all locally reachable Git blobs and nonignored working files; common credential signatures and forbidden payload paths",
+  "limits": "Pattern scanning cannot prove absence of every possible secret; aggregate figures and notebook outputs reviewed separately.",
+  "release_contents": "source, aggregate results, executed notebook, notices and evidence",
+  "private_payloads": "model weights, data, feature rows, private media and detector binaries excluded"
+}

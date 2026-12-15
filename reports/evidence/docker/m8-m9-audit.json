@@ -1,0 +1,34 @@
+{
+  "status": "PASS",
+  "python": "3.12.10",
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.36",
+  "notebook": {
+    "code_cells": 12,
+    "sequential_saved_execution": true,
+    "errors": 0,
+    "imports_first_code_cell": true,
+    "accepted_hash_unchanged": true
+  },
+  "protected_sha256": {
+    "model/artifacts/m4-m5/export/classifier.joblib": "4304fa74b6f7609b010c12b974a0df39c9aa87de80bdf58a527404534ae13a83",
+    "model/artifacts/m4-m5/export/manifest.json": "7565669792e88542fdfecb540f7f48fdcba0513db118876ba2de2c856075a413",
+    "model/artifacts/m4-m5/test-access.json": "0746bb466e9726231516899ec1f0e0c61647b1ba33ba01c45884a6bd9f124b2a",
+    "reports/metrics/m5-test-access.json": "0746bb466e9726231516899ec1f0e0c61647b1ba33ba01c45884a6bd9f124b2a",
+    "notebooks/Final_Project.ipynb": "27a05f42e8febd9a56c2fbc8769949be83d66da64c9b9a8e55f5f66329709ad2"
+  },
+  "model_bytes": 54962,
+  "threshold": 0.9700000000000006,
+  "benchmark": {
+    "fixture": "separately reviewed MediaPipe thumb_up.jpg",
+    "warmup": 3,
+    "frames": 30,
+    "wall_ms_median": 30.90785000000551,
+    "wall_ms_p95": 39.25039444999356,
+    "scope": "offline CPU detector, classifier and overlay; not live webcam FPS"
+  },
+  "fixture_state": "recognized",
+  "fixture_label": "like",
+  "blank_state": "no_hand",
+  "training_or_final_test_evaluation": false,
+  "physical_webcam": "PASS_DEVELOPER_REPORTED; no numeric live FPS collected"
+}

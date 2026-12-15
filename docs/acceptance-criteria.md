@@ -1,5 +1,31 @@
 # Acceptance criteria
 
+## Final delivery — December 15, 2026
+
+M8/M9: 77 regression tests passed without skips; notebook has 12 sequential saved
+code-cell executions, zero errors and all imports in the first code cell. Accepted
+notebook/model/manifest/test-ledger hashes are unchanged. CPU fixture wall latency
+median 30.91 ms, p95 39.25 ms; classifier file 54,962 bytes. No training or repeated
+final-test evaluation. Physical webcam acceptance remains developer-reported, with
+no measured live FPS. M10/M11 are explicitly authorized; publication/integration
+results are recorded in [final delivery](../reports/evidence/final-delivery.md).
+Earlier authorization boundaries below are historical.
+
+## M6/M7 current application gate
+
+M6: actual trusted-model and detector integration, shared features, all output
+states and overlays implemented/tested. Reviewed thumb fixture recognized as like,
+blank as no_hand. Seven GestureAI pages implemented; actual container health,
+HTTP, published WebSocket page sessions and WebRTC declaration passed. Private
+model/policy hashes verified unchanged. Streamlit rendering tests cover available/
+unavailable states and navigation. **Physical camera checklist: PASS, developer
+reported**: "Camera works: all listed checks pass" after the explicit counter,
+prediction, no-hand/two-hand, Stop/restart checklist. Browser helper could not
+initialize, so visual browser verification is not independently claimed. Numeric
+live FPS/ICE details unmeasured. Full Docker regression: 77 passed with zero skips;
+Ruff and 144-package integrity passed. M6/M7 PASS with these evidence limits and retained
+open-set/publication limitations. M8/M9 remain unauthorized.
+
 ## M4/M5 — December 13, 2026
 
 **PASS for local training/evaluation/export; WARN for public artifact delivery and

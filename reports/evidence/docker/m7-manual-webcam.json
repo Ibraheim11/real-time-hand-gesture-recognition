@@ -1,0 +1,21 @@
+{
+  "status": "PASS_DEVELOPER_REPORTED",
+  "date_local": "2026-12-13",
+  "timezone": "Africa/Cairo",
+  "evidence_source": "Developer reply to the explicit physical-camera checklist in this session",
+  "verbatim_reply": "Camera works: all listed checks pass",
+  "checks_confirmed": [
+    "Start and browser camera permission",
+    "Server-received and processed frame counters increase",
+    "Supported gestures produce changing labels and confidence",
+    "Removing the hand produces no_hand",
+    "Two hands produce multiple_hands",
+    "Stop and restart work"
+  ],
+  "independently_observed_by_agent": false,
+  "numeric_frame_counts_collected": false,
+  "numeric_live_fps_collected": false,
+  "personal_media_saved": false,
+  "browser_automation": "unavailable: sandbox helper failed before initialization",
+  "ice": "Functional incoming media implied by developer-confirmed counters; ICE states/candidate types not captured"
+}
