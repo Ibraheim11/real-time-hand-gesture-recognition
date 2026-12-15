@@ -23,3 +23,7 @@ Transport support:
 https://developers.cloudflare.com/realtime/turn/
 
 No account keys have been provisioned by the agent. Live transport remains UNVERIFIED until actual frames are observed. Academic artifacts, thresholds and final-test ledger must remain untouched.
+
+Observed after redeployment of private commit 7ba1fde: the live page displays the new snapshot fallback and `TURN not configured; STUN only`. Received=0, processed=0, FPS=0.0. Thus Cloudflare key provisioning is currently incomplete; live recognition is not PASS. The developer's Cloudflare dashboard is at Realtime activation/billing. The developer must decide whether to activate the service and accept any billing/terms before creating a key. No financial/account activation action was taken by the agent. No actual browser ICE candidate-pair capture or server log was collected, so a deeper transport root cause is not claimed.
+
+Validation: 99-test regression run passed, followed by all five focused TURN/UI tests passing (including the additional UI test added after that regression). Ruff and pip check passed. Actual pretrained MediaPipe fixture inference again returned Thumb_Up; blank returned no_hand. UI test mocks only the WebRTC component because AppTest has no real session manager; it verifies that camera_input and the existing image uploader remain accessible without TURN Secrets. It does not verify physical capture or network media delivery.
