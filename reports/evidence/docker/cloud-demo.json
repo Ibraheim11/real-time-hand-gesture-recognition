@@ -1,0 +1,25 @@
+{
+  "fixture": {
+    "state": "recognized",
+    "label": "Thumb_Up",
+    "confidence": 0.7433374524116516,
+    "message": "Thumb Up",
+    "hands": 1,
+    "detector_ms": 57.56420900070225,
+    "classifier_ms": 0.0,
+    "processing_ms": 57.56420900070225,
+    "model": "MediaPipe pretrained Cloud Demo"
+  },
+  "blank": {
+    "state": "no_hand",
+    "label": null,
+    "confidence": null,
+    "message": "No hand detected",
+    "hands": 0,
+    "detector_ms": 15.969301999575691,
+    "classifier_ms": 0.0,
+    "processing_ms": 15.969301999575691,
+    "model": "MediaPipe pretrained Cloud Demo"
+  },
+  "scope": "local pretrained demo fixture"
+}
