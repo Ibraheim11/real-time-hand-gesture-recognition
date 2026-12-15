@@ -38,5 +38,9 @@ padding:22px;margin-bottom:16px;}
 color:#a6b9d3;font-size:.8rem;}
 @media(max-width:640px){.block-container{padding:1rem;}h1{font-size:2rem!important;}
 .hero{padding:22px;}.hero h2{font-size:1.8rem;}.gesture{min-height:150px;}}
+[data-testid="stSidebar"] * {color:#e6eefb !important;}
+.stButton>button {background:#18334f;color:#f1f6ff !important;}
+.stButton>button:hover {background:#245377;border-color:#67e8f9;}
+[data-testid="stRadio"] label {color:#f1f6ff !important;}
 </style>
 """
