@@ -1,9 +1,9 @@
 """Separate Apache-2.0 pretrained demo; never loads the academic classifier."""
 
 import hashlib
+import math
 import os
 import tempfile
-import math
 import urllib.request
 from pathlib import Path
 from threading import Lock

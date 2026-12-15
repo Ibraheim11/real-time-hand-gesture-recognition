@@ -29,7 +29,10 @@ def result_panel(result):
     label = GESTURES[result["label"]][1] if result.get("label") in GESTURES else result["message"]
     if result["state"] == "recognized":
         st.success(label)
-    elif result["state"].endswith("_error") or result["state"] in ("invalid_input", "model_unavailable"):
+    elif result["state"].endswith("_error") or result["state"] in (
+        "invalid_input",
+        "model_unavailable",
+    ):
         st.error(label)
     else:
         st.info(label)
@@ -130,8 +133,11 @@ def live_page(artifact):
             slot.close()
         slot = LiveSession(lambda: InferenceEngine(artifact=artifact), artifact=artifact)
         st.session_state.gesture_live = slot
-    target = st.selectbox("Practice target", [None, *GESTURES],
-        format_func=lambda key: GESTURES[key][1] if key else "Free recognition")
+    target = st.selectbox(
+        "Practice target",
+        [None, *GESTURES],
+        format_func=lambda key: GESTURES[key][1] if key else "Free recognition",
+    )
     if target:
         st.info(f"{GESTURES[target][2]} Hold for one second, then release to try again.")
     slot.configure(target, st.button("Reset session statistics"))
@@ -157,7 +163,10 @@ def live_page(artifact):
         slot.close()
     if artifact is None:
         st.warning("Live inference requires the trusted local model. Camera is stopped.")
-    st.caption("Camera blocked? Allow camera access for localhost, close other camera apps and restart. You can also upload a still image.")
+    st.caption(
+        "Camera blocked? Allow camera access for localhost, close other camera apps "
+        "and restart. You can also upload a still image."
+    )
     st.button("Refresh live statistics")
 
     @st.fragment(run_every=1.0 if context.state.playing else None)
@@ -169,15 +178,26 @@ def live_page(artifact):
         c.metric("Processed FPS", f"{snapshot['fps']:.1f}" if snapshot else "—")
         if snapshot:
             if snapshot["ended"]:
-                st.info("Camera stopped. Start again for a new session.")
+                st.info(snapshot["message"])
             else:
                 result_panel(snapshot)
             if snapshot["target"]:
-                st.progress(snapshot["progress"], text=f"Practice · {snapshot['successes']} successful holds / {snapshot['attempts']} attempts")
-            st.write(f"Recognized frames {snapshot['recognized']} · Rejected {snapshot['rejected']} · Recent stability {snapshot['stability']:.0%}")
+                st.progress(
+                    snapshot["progress"],
+                    text=f"Practice · {snapshot['successes']} holds / "
+                    f"{snapshot['attempts']} attempts",
+                )
+            st.write(
+                f"Recognized frames {snapshot['recognized']} · "
+                f"Rejected {snapshot['rejected']} · "
+                f"Recent stability {snapshot['stability']:.0%}"
+            )
             st.caption("Last gestures · " + (" → ".join(snapshot["history"]) or "None yet"))
             if snapshot["frequency"]:
-                st.caption("Frames per gesture · " + " · ".join(f"{key} {n}" for key,n in snapshot["frequency"].items()))
+                st.caption(
+                    "Frames per gesture · "
+                    + " · ".join(f"{key} {n}" for key, n in snapshot["frequency"].items())
+                )
             st.caption(
                 f"Skipped stale frames: {snapshot['dropped']} · "
                 f"resources released: {snapshot['ended']}"
@@ -237,7 +257,10 @@ def performance(test, data):
         strict=True,
     ):
         col.metric(title, f"{test['closed_set'][key]:.2%}")
-    st.info("These results measure stored landmarks. Webcam accuracy depends on detection, lighting and framing. The browser demo has a separate classifier.")
+    st.info(
+        "These results measure stored landmarks. Webcam accuracy depends on "
+        "detection, lighting and framing. The browser demo has a separate classifier."
+    )
     st.subheader("Models compared")
     path = Path("reports/metrics/m4-model-comparison.csv")
     if path.exists():

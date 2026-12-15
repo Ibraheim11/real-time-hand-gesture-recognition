@@ -5,11 +5,10 @@ from threading import Lock
 
 import av
 import cv2
-
-from src.ui.analytics import SessionStats
 from streamlit_webrtc import VideoProcessorBase
 
 from model.inference import InferenceEngine, bgr_to_rgb, state_result
+from src.ui.analytics import SessionStats
 
 
 class FrameCounter:
@@ -70,8 +69,15 @@ class GestureProcessor(VideoProcessorBase):
                 stage = "render_error"
                 output = av.VideoFrame.from_ndarray(annotated, format="rgb24")
                 output.pts, output.time_base = frame.pts, frame.time_base
-            except (ValueError, TypeError, RuntimeError, AttributeError, OSError,
-                    OverflowError, cv2.error):
+            except (
+                ValueError,
+                TypeError,
+                RuntimeError,
+                AttributeError,
+                OSError,
+                OverflowError,
+                cv2.error,
+            ):
                 self._result = state_result(stage)
                 self._stats.interrupt()
                 return frame
@@ -114,4 +120,7 @@ class GestureProcessor(VideoProcessorBase):
             self._result = state_result("stopped")
             self._stats.interrupt()
             if engine is not None:
-                engine.close()
+                try:
+                    engine.close()
+                except (OSError, RuntimeError):
+                    self._result["message"] = "Camera stopped. Detector cleanup failed."

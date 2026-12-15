@@ -8,7 +8,6 @@ from src.ui.browser_live import browser_live
 from src.ui.content import GESTURES, PAGES
 from src.ui.style import CSS
 
-
 DEMO_GUIDE = {
     "Closed_Fist": GESTURES["fist"],
     "Open_Palm": GESTURES["palm"],
@@ -16,7 +15,7 @@ DEMO_GUIDE = {
     "Thumb_Down": GESTURES["dislike"],
     "Thumb_Up": GESTURES["like"],
     "Victory": GESTURES["peace"],
-    "ILoveYou": ("🤟","I love you","Extend thumb, index and little finger. Fold the other two."),
+    "ILoveYou": ("🤟", "I love you", "Extend thumb, index and little finger. Fold the other two."),
 }
 
 
@@ -24,7 +23,7 @@ def show_result(result):
     state = result["state"]
     if state == "recognized":
         st.success(DEMO_GUIDE[result["label"]][1])
-    elif state.endswith("_error") or state in {"invalid_input","model_unavailable"}:
+    elif state.endswith("_error") or state in {"invalid_input", "model_unavailable"}:
         st.error(result["message"])
     else:
         st.info(result["message"])
@@ -50,12 +49,12 @@ def show_still(upload, source):
             result, annotated = process_still(upload.getvalue())
         show_result(result)
         if annotated is not None:
-            st.image(annotated,caption=f"{source} · pretrained MediaPipe")
+            st.image(annotated, caption=f"{source} · pretrained MediaPipe")
     except ValueError:
         st.error("Choose a still JPEG, PNG or WebP up to 10 MiB, 12 MP and 4096 px per side.")
     except (OSError, RuntimeError):
         st.error("Model unavailable. Check the demo bundle or try again.")
-        st.button("Retry inference",key=f"retry-{source}")
+        st.button("Retry inference", key=f"retry-{source}")
 
 
 def library():
@@ -63,7 +62,7 @@ def library():
     for index, label in enumerate(LABELS):
         if index % 2 == 0:
             cols = st.columns(2)
-        icon,name,hint = DEMO_GUIDE[label]
+        icon, name, hint = DEMO_GUIDE[label]
         with cols[index % 2].container(border=True):
             st.subheader(f"{icon} {name}")
             st.caption(label)
@@ -84,26 +83,35 @@ def main():
     if page == "Overview":
         st.markdown(
             '<div class="hero"><h2>Learn a gesture. Hold it steady.</h2>'
-            '<p>Practice seven static poses with live feedback, or check a single photo.</p></div>',
+            "<p>Practice seven static poses with live feedback, or check a single photo.</p></div>",
             unsafe_allow_html=True,
         )
-        st.info("This demo uses the pretrained MediaPipe Gesture Recognizer. "
-                "The nine-class academic classifier runs separately.")
+        st.info(
+            "This demo uses the pretrained MediaPipe Gesture Recognizer. "
+            "The nine-class academic classifier runs separately."
+        )
+
         def open_page(name):
             st.session_state.demo_page = name
 
-        for col,name in zip(st.columns(2),PAGES[1:3],strict=True):
-            col.button(name, on_click=open_page,args=(name,),width="stretch")
-        st.caption("Live video stays in your browser. Only uploads and snapshots go to the server. "
-                   "No audio or recording.")
+        for col, name in zip(st.columns(2), PAGES[1:3], strict=True):
+            col.button(name, on_click=open_page, args=(name,), width="stretch")
+        st.caption(
+            "Live video stays in your browser. Only uploads and snapshots go to the server. "
+            "No audio or recording."
+        )
     elif page == "Image Recognition":
         st.caption("Processed in memory on the server · JPEG, PNG or WebP · up to 10 MiB")
-        show_still(st.file_uploader("Choose a hand image",type=["jpg","jpeg","png","webp"]), "Image")
+        show_still(
+            st.file_uploader("Choose a hand image", type=["jpg", "jpeg", "png", "webp"]), "Image"
+        )
     elif page == "Live Recognition":
-        mode = st.radio("Camera mode", ["Live & practice","Snapshot"],horizontal=True)
+        mode = st.radio("Camera mode", ["Live & practice", "Snapshot"], horizontal=True)
         if mode == "Live & practice":
-            st.caption("On-device inference · 0.50 minimum score · Stop clears this run. "
-                       "Choose Snapshot if your browser blocks live video.")
+            st.caption(
+                "On-device inference · 0.50 minimum score · Stop clears this run. "
+                "Choose Snapshot if your browser blocks live video."
+            )
             browser_live()
         else:
             st.caption("One still image will be processed on the server. No live stream.")

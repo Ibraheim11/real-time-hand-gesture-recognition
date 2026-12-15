@@ -10,7 +10,11 @@ export function mount(loadModel) {
   const ctx = canvas.getContext("2d");
   const frame = document.createElement("canvas");
   const frameCtx = frame.getContext("2d");
-  const EDGES = [[0,1],[1,2],[2,3],[3,4],[0,5],[5,6],[6,7],[7,8],[5,9],[9,10],[10,11],[11,12],[9,13],[13,14],[14,15],[15,16],[13,17],[0,17],[17,18],[18,19],[19,20]];
+  const EDGES = [
+    [0,1],[1,2],[2,3],[3,4],[0,5],[5,6],[6,7],[7,8],
+    [5,9],[9,10],[10,11],[11,12],[9,13],[13,14],[14,15],[15,16],
+    [13,17],[0,17],[17,18],[18,19],[19,20]
+  ];
   function message(type, extras={}) { parent.postMessage({isStreamlitMessage:true,type,...extras},"*"); }
 
   message("streamlit:componentReady", {apiVersion:1});
@@ -24,7 +28,11 @@ export function mount(loadModel) {
 
   function updateStats() {
     const {frames, fps, recognized, rejected, stability, frequency, history, practice} = session;
-    el("stats").textContent = `${frames} frames · ${frames > 1 ? fps.toFixed(1) : "—"} FPS · ${recognized} recognized · ${rejected} rejected · ${Math.round(100*(stability || 0))}% recent stability`;
+    el("stats").textContent = [
+      frames + " frames", (frames > 1 ? fps.toFixed(1) : "—") + " FPS",
+      recognized + " recognized", rejected + " rejected",
+      Math.round(100 * (stability || 0)) + "% recent stability"
+    ].join(" · ");
     el("frequency").textContent = "Frames by gesture · " + ([...frequency].map(([k,n]) => title(k)+" "+n).join(" · ") || "—");
     el("history").textContent = "Recent sequence · " + (history.map(title).join(" → ") || "—");
     const score = `${practice.score} successes / ${practice.attempts} attempts` + (practice.latched ? " · Release to repeat" : "");
@@ -75,12 +83,20 @@ export function mount(loadModel) {
     ctx.drawImage(frame,0,0,canvas.width,canvas.height);
     for (const hand of result.landmarks) {
       ctx.strokeStyle="#22d3ee";ctx.lineWidth=3;
-      for (const [a,b] of EDGES) {ctx.beginPath();ctx.moveTo(hand[a].x*canvas.width,hand[a].y*canvas.height);ctx.lineTo(hand[b].x*canvas.width,hand[b].y*canvas.height);ctx.stroke();}
+      for (const [a,b] of EDGES) {
+        ctx.beginPath();
+        ctx.moveTo(hand[a].x * canvas.width, hand[a].y * canvas.height);
+        ctx.lineTo(hand[b].x * canvas.width, hand[b].y * canvas.height);
+        ctx.stroke();
+      }
       ctx.fillStyle="white";
-      for (const p of hand) {ctx.beginPath();ctx.arc(p.x*canvas.width,p.y*canvas.height,3,0,2*Math.PI);ctx.fill();}
+      for (const p of hand) {
+        ctx.beginPath();
+        ctx.arc(p.x * canvas.width, p.y * canvas.height, 3, 0, 2*Math.PI);
+        ctx.fill();
+      }
     }
     ctx.restore();
-
   }
 
   function show(prediction) {
@@ -97,6 +113,7 @@ export function mount(loadModel) {
     try {
       if (video.readyState >= 2 && video.currentTime !== run.lastTime) {
         run.lastTime = video.currentTime;
+        run.lastFrame = performance.now();
         if (!video.videoWidth || !video.videoHeight) throw Error();
         if (frame.width !== video.videoWidth || frame.height !== video.videoHeight) {
           canvas.width = frame.width = video.videoWidth;
@@ -116,6 +133,10 @@ export function mount(loadModel) {
           updateStats();
           run.updated = now;
         }
+      }
+      if (performance.now() - run.lastFrame > 5000) {
+        halt("Camera stopped sending frames. Check the camera and restart.");
+        return;
       }
       run.raf = requestAnimationFrame(() => loop(run));
     } catch { halt(failure+". Restart or use a snapshot."); }
@@ -174,6 +195,7 @@ export function mount(loadModel) {
       await video.play();
       if (current === run) {
         status.textContent = "Waiting for the first frame…";
+        run.lastFrame = performance.now();
         loop(run);
       }
     } catch (error) {

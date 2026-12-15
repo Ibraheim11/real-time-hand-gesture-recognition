@@ -216,8 +216,16 @@ class InferenceEngine:
                 }
                 stage = "render_error"
                 annotated = overlay(rgb, result, hands)
-            except (ValueError, RuntimeError, TypeError, LookupError, AttributeError,
-                    OSError, OverflowError, cv2.error):
+            except (
+                ValueError,
+                RuntimeError,
+                TypeError,
+                LookupError,
+                AttributeError,
+                OSError,
+                OverflowError,
+                cv2.error,
+            ):
                 result, annotated = state_result(stage), rgb
             result["processing_ms"] = (time.perf_counter() - start) * 1000
             return result, annotated

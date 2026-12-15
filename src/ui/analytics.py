@@ -44,9 +44,13 @@ class SessionStats:
     def snapshot(self):
         stable = self.recent and self.recent[-1]
         return {
-            "recognized": self.frequency.total(), "rejected": self.rejected,
-            "frequency": dict(self.frequency), "history": list(self.history),
+            "recognized": self.frequency.total(),
+            "rejected": self.rejected,
+            "frequency": dict(self.frequency),
+            "history": list(self.history),
             "stability": self.recent.count(stable) / len(self.recent) if stable else 0.0,
-            "target": self.target, "progress": self.progress,
-            "attempts": self.attempts, "successes": self.successes,
+            "target": self.target,
+            "progress": self.progress,
+            "attempts": self.attempts,
+            "successes": self.successes,
         }

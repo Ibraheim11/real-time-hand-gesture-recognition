@@ -1,4 +1,5 @@
 """Synthetic regression boundaries, without academic model access."""
+
 from types import SimpleNamespace as NS
 from unittest.mock import Mock
 
@@ -12,7 +13,7 @@ from src.ui.analytics import SessionStats
 from src.ui.session import LiveSession
 
 RGB = np.zeros((40, 40, 3), np.uint8)
-GOOD = {"state":"recognized", "label":"like", "confidence":0.99}
+GOOD = {"state": "recognized", "label": "like", "confidence": 0.99}
 
 
 def engine():
@@ -46,12 +47,12 @@ def test_local_corrupt_detector(tmp_path, monkeypatch):
     path.write_bytes(b"bad")
     opener = Mock()
     with pytest.raises(ValueError, match="checksum"):
-        detector_asset(path,opener)
+        detector_asset(path, opener)
     opener.assert_not_called()
 
 
 def test_restart_invalid_and_factory_retry():
-    factory = Mock(side_effect=[RuntimeError(),engine(),engine()])
+    factory = Mock(side_effect=[RuntimeError(), engine(), engine()])
     session = LiveSession(factory)
     p = session.create()
     frame = av.VideoFrame.from_ndarray(RGB, format="bgr24")
@@ -71,7 +72,7 @@ def test_restart_invalid_and_factory_retry():
     p = session.create()
     assert session.snapshot()["received"] == 0
     p.recv(frame)
-    session.configure("like",reset=True)
+    session.configure("like", reset=True)
     assert session.snapshot()["history"] == []
     assert session.snapshot()["processed"] == 0
     session.close()
@@ -82,12 +83,12 @@ def test_academic_hold_gap_release_and_bounds():
     for t in [0, 0.25, 2, 2.5, 3, 4, 4.5, 5]:
         stats.observe(GOOD, t)
     assert stats.successes == 1 and stats.attempts == 2
-    stats.observe({"state":"multiple_hands"}, 5.1)
-    for t in [6,6.5,7]:
-        stats.observe(GOOD,t)
+    stats.observe({"state": "multiple_hands"}, 5.1)
+    for t in [6, 6.5, 7]:
+        stats.observe(GOOD, t)
     assert stats.successes == 2
     for t in range(8, 100):
-        stats.observe({"state":"unknown"}, t)
+        stats.observe({"state": "unknown"}, t)
         stats.observe(GOOD, t + 0.5)
     assert len(stats.history) == 10 and len(stats.recent) == 12
     assert stats.snapshot()["rejected"] == 93
