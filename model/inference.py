@@ -166,9 +166,7 @@ class InferenceEngine:
         self.error = None
         try:
             self.artifact = artifact if artifact is not None else accepted_artifact()
-            factory = detector_factory or (
-                lambda: create_smoke_detector(detector_asset())
-            )
+            factory = detector_factory or (lambda: create_smoke_detector(detector_asset()))
             self._detector = factory()
         except (OSError, ValueError, RuntimeError, KeyError, TypeError) as error:
             self.error = type(error).__name__
@@ -225,4 +223,3 @@ class InferenceEngine:
 
     def __exit__(self, *args):
         self.close()
-
