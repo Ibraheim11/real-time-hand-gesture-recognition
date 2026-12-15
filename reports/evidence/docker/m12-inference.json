@@ -1,0 +1,60 @@
+{
+  "status": "PASS_LOCAL_IMAGE_INFERENCE",
+  "fixture": "reviewed Apache-2.0 thumb_up.jpg",
+  "model_sha256": "4304fa74b6f7609b010c12b974a0df39c9aa87de80bdf58a527404534ae13a83",
+  "manifest_sha256": "7565669792e88542fdfecb540f7f48fdcba0513db118876ba2de2c856075a413",
+  "fixture_result": {
+    "state": "recognized",
+    "label": "like",
+    "confidence": 0.9778922704581189,
+    "message": "Recognized gesture",
+    "hands": 1,
+    "detector_ms": 34.23690199997509,
+    "classifier_ms": 18.385001000297052,
+    "processing_ms": 54.58620300032635
+  },
+  "blank_result": {
+    "state": "no_hand",
+    "label": null,
+    "confidence": null,
+    "message": "No hand detected",
+    "hands": 0,
+    "detector_ms": 13.969201000236353,
+    "classifier_ms": 0.005299999884300632,
+    "processing_ms": 14.150501000131044
+  },
+  "warmed_fixture_frames": 30,
+  "timings_ms": {
+    "detector_ms": {
+      "median": 23.310751000053642,
+      "p95": 29.80043655018107
+    },
+    "classifier_ms": {
+      "median": 1.9938999998885265,
+      "p95": 2.2734850000460938
+    },
+    "processing_ms": {
+      "median": 25.632651000023543,
+      "p95": 32.20836654993491
+    }
+  },
+  "fixture_processing_throughput_fps": 39.01274199063848,
+  "classifier_probability_calls": 100,
+  "classifier_ms_median": 1.425450000397177,
+  "classifier_ms_p95": 1.6962299999477182,
+  "scope": "offline CPU fixture processing; NOT webcam FPS or browser end-to-end timing",
+  "test_access_ledger_unchanged": true,
+  "physical_webcam": "NOT VERIFIED",
+  "streamlit": {
+    "http_status": 200,
+    "health_status": 200,
+    "script_finished": true,
+    "model_unavailable_warning": false,
+    "model_available": true,
+    "camera_error": false,
+    "component_names": [
+      "streamlit_webrtc.component.webrtc_streamer"
+    ],
+    "physical_camera_frames": "UNVERIFIED"
+  }
+}

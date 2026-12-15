@@ -6,6 +6,7 @@ import pandas as pd
 import streamlit as st
 
 from model.inference import InferenceEngine, accepted_artifact, decode_image
+from src.cloud import cloud_enabled, ice_configuration
 from src.ui.content import GESTURES, PAGES, benchmark
 from src.ui.live import FrameCounter  # noqa: F401 -- preserve M1 counter import contract
 from src.ui.session import LiveSession
@@ -138,7 +139,7 @@ def live_page(artifact):
             },
             "audio": False,
         },
-        rtc_configuration={"iceServers": []},
+        rtc_configuration=ice_configuration(st.secrets if cloud_enabled() else None),
         video_processor_factory=slot.create,
         async_processing=True,
         video_receiver_size=1,
@@ -180,7 +181,8 @@ def live_page(artifact):
             "No firewall or global networking changes are required by this app."
         )
         st.write(
-            "No STUN/TURN service is configured by default. Frames are transient, never recorded. "
+            "Cloud mode uses STUN; optional TURN requires expiring credentials. "
+            "Images/video are processed on the server, transiently, never recorded. "
             "FPS is server processing throughput, not browser end-to-end latency."
         )
 
