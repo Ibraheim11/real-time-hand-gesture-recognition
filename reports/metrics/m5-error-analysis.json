@@ -1,0 +1,61 @@
+{
+  "errors": [
+    {
+      "actual": "call",
+      "predicted": "like",
+      "count": 6
+    },
+    {
+      "actual": "call",
+      "predicted": "dislike",
+      "count": 2
+    },
+    {
+      "actual": "fist",
+      "predicted": "one",
+      "count": 2
+    },
+    {
+      "actual": "like",
+      "predicted": "call",
+      "count": 2
+    },
+    {
+      "actual": "peace",
+      "predicted": "one",
+      "count": 2
+    },
+    {
+      "actual": "dislike",
+      "predicted": "like",
+      "count": 1
+    },
+    {
+      "actual": "fist",
+      "predicted": "palm",
+      "count": 1
+    },
+    {
+      "actual": "like",
+      "predicted": "one",
+      "count": 1
+    },
+    {
+      "actual": "one",
+      "predicted": "rock",
+      "count": 1
+    },
+    {
+      "actual": "peace",
+      "predicted": "ok",
+      "count": 1
+    },
+    {
+      "actual": "rock",
+      "predicted": "one",
+      "count": 1
+    }
+  ],
+  "total": 20,
+  "scope": "aggregate class confusions; no original test images inspected"
+}

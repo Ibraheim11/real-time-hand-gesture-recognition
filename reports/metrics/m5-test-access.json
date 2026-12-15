@@ -1,0 +1,10 @@
+{
+  "first_access_utc": "2026-12-12T23:43:39.028526+00:00",
+  "selection_frozen_before_access": true,
+  "model_sha256": "4304fa74b6f7609b010c12b974a0df39c9aa87de80bdf58a527404534ae13a83",
+  "manifest_sha256": "7565669792e88542fdfecb540f7f48fdcba0513db118876ba2de2c856075a413",
+  "evaluation_runs_started": 1,
+  "completed": true,
+  "completed_utc": "2026-12-12T23:43:42.504747+00:00",
+  "result_sha256": "b99d79e39da855038a9badf2da4581169ea0d4cfff80c4726d4e9c02a37f4764"
+}

@@ -1,0 +1,92 @@
+[
+  {
+    "fold": 1,
+    "training_samples": 7200,
+    "validation_samples": 3600,
+    "training_subjects": 3078,
+    "validation_subjects": 1529,
+    "subject_overlap": 0,
+    "training_class_counts": {
+      "call": 800,
+      "dislike": 800,
+      "fist": 800,
+      "like": 800,
+      "ok": 800,
+      "one": 800,
+      "palm": 800,
+      "peace": 800,
+      "rock": 800
+    },
+    "validation_class_counts": {
+      "call": 400,
+      "dislike": 400,
+      "fist": 400,
+      "like": 400,
+      "ok": 400,
+      "one": 400,
+      "palm": 400,
+      "peace": 400,
+      "rock": 400
+    }
+  },
+  {
+    "fold": 2,
+    "training_samples": 7200,
+    "validation_samples": 3600,
+    "training_subjects": 3071,
+    "validation_subjects": 1536,
+    "subject_overlap": 0,
+    "training_class_counts": {
+      "call": 800,
+      "dislike": 800,
+      "fist": 800,
+      "like": 800,
+      "ok": 800,
+      "one": 800,
+      "palm": 800,
+      "peace": 800,
+      "rock": 800
+    },
+    "validation_class_counts": {
+      "call": 400,
+      "dislike": 400,
+      "fist": 400,
+      "like": 400,
+      "ok": 400,
+      "one": 400,
+      "palm": 400,
+      "peace": 400,
+      "rock": 400
+    }
+  },
+  {
+    "fold": 3,
+    "training_samples": 7200,
+    "validation_samples": 3600,
+    "training_subjects": 3065,
+    "validation_subjects": 1542,
+    "subject_overlap": 0,
+    "training_class_counts": {
+      "call": 800,
+      "dislike": 800,
+      "fist": 800,
+      "like": 800,
+      "ok": 800,
+      "one": 800,
+      "palm": 800,
+      "peace": 800,
+      "rock": 800
+    },
+    "validation_class_counts": {
+      "call": 400,
+      "dislike": 400,
+      "fist": 400,
+      "like": 400,
+      "ok": 400,
+      "one": 400,
+      "palm": 400,
+      "peace": 400,
+      "rock": 400
+    }
+  }
+]

@@ -1,0 +1,17 @@
+[
+  {
+    "family": "svm",
+    "validation_log_loss": 0.11544736438210129,
+    "multiclass_brier_sum": 0.01456687304152659
+  },
+  {
+    "family": "forest",
+    "validation_log_loss": 0.039197834888204844,
+    "multiclass_brier_sum": 0.014766121957727312
+  },
+  {
+    "family": "logistic",
+    "validation_log_loss": 0.049916144535452324,
+    "multiclass_brier_sum": 0.013774107521852373
+  }
+]

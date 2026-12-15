@@ -1,0 +1,898 @@
+[
+  {
+    "id": "svm-54b4825b2a67",
+    "family": "svm",
+    "parameters": {
+      "C": 10.0,
+      "gamma": "scale",
+      "cache_size": 256
+    },
+    "fingerprint": "0f6864cafcb86bdc592d76983230a42051f9745aa25026ece9aa17636b918a77",
+    "sha256": "243a23e8b3443ad95ad8b0b31e959e2e38606f58c4bede85e2e909727f4e0f02",
+    "fit_seconds": 0.9726823630007857,
+    "validation": {
+      "accuracy": 0.9933333333333333,
+      "macro_precision": 0.9934577132141755,
+      "macro_recall": 0.9933333333333333,
+      "macro_f1": 0.9933525018042432,
+      "weighted_f1": 0.993352501804243,
+      "classification_report": {
+        "call": {
+          "precision": 0.9933774834437086,
+          "recall": 1.0,
+          "f1-score": 0.9966777408637874,
+          "support": 150.0
+        },
+        "dislike": {
+          "precision": 1.0,
+          "recall": 0.9933333333333333,
+          "f1-score": 0.9966555183946488,
+          "support": 150.0
+        },
+        "fist": {
+          "precision": 0.967741935483871,
+          "recall": 1.0,
+          "f1-score": 0.9836065573770492,
+          "support": 150.0
+        },
+        "like": {
+          "precision": 1.0,
+          "recall": 0.9866666666666667,
+          "f1-score": 0.9932885906040269,
+          "support": 150.0
+        },
+        "ok": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 150.0
+        },
+        "one": {
+          "precision": 0.98,
+          "recall": 0.98,
+          "f1-score": 0.98,
+          "support": 150.0
+        },
+        "palm": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 150.0
+        },
+        "peace": {
+          "precision": 1.0,
+          "recall": 0.9933333333333333,
+          "f1-score": 0.9966555183946488,
+          "support": 150.0
+        },
+        "rock": {
+          "precision": 1.0,
+          "recall": 0.9866666666666667,
+          "f1-score": 0.9932885906040269,
+          "support": 150.0
+        },
+        "accuracy": 0.9933333333333333,
+        "macro avg": {
+          "precision": 0.9934577132141755,
+          "recall": 0.9933333333333333,
+          "f1-score": 0.9933525018042432,
+          "support": 1350.0
+        },
+        "weighted avg": {
+          "precision": 0.9934577132141755,
+          "recall": 0.9933333333333333,
+          "f1-score": 0.993352501804243,
+          "support": 1350.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          150,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          149,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          150,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          148,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          150,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          3,
+          0,
+          0,
+          147,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          150,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          149,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          148
+        ]
+      ],
+      "normalized_confusion_matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.9933333333333333,
+          0.006666666666666667,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.006666666666666667,
+          0.0,
+          0.0,
+          0.9866666666666667,
+          0.0,
+          0.006666666666666667,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.02,
+          0.0,
+          0.0,
+          0.98,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.006666666666666667,
+          0.0,
+          0.9933333333333333,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.006666666666666667,
+          0.0,
+          0.0,
+          0.006666666666666667,
+          0.0,
+          0.0,
+          0.9866666666666667
+        ]
+      ]
+    },
+    "bytes": 179025,
+    "warnings": [
+      {
+        "category": "FutureWarning",
+        "message": "The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`"
+      },
+      {
+        "category": "FutureWarning",
+        "message": "The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`"
+      },
+      {
+        "category": "FutureWarning",
+        "message": "The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`"
+      },
+      {
+        "category": "FutureWarning",
+        "message": "The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`"
+      }
+    ],
+    "calibration": "sigmoid on training-only subject-grouped OOF responses; ensemble=False"
+  },
+  {
+    "id": "forest-6c0e71ad3858",
+    "family": "forest",
+    "parameters": {
+      "n_estimators": 200,
+      "max_depth": 24,
+      "min_samples_leaf": 1
+    },
+    "fingerprint": "0f6864cafcb86bdc592d76983230a42051f9745aa25026ece9aa17636b918a77",
+    "sha256": "1a1e06522d1b6ea4703c66cabc5aefd39c2ffa14f153dcd0585cf5bed79f3842",
+    "fit_seconds": 18.54568902000028,
+    "validation": {
+      "accuracy": 0.9925925925925926,
+      "macro_precision": 0.9927535240882501,
+      "macro_recall": 0.9925925925925926,
+      "macro_f1": 0.9926163049429362,
+      "weighted_f1": 0.9926163049429363,
+      "classification_report": {
+        "call": {
+          "precision": 0.9933774834437086,
+          "recall": 1.0,
+          "f1-score": 0.9966777408637874,
+          "support": 150.0
+        },
+        "dislike": {
+          "precision": 1.0,
+          "recall": 0.9933333333333333,
+          "f1-score": 0.9966555183946488,
+          "support": 150.0
+        },
+        "fist": {
+          "precision": 0.9615384615384616,
+          "recall": 1.0,
+          "f1-score": 0.9803921568627451,
+          "support": 150.0
+        },
+        "like": {
+          "precision": 1.0,
+          "recall": 0.9866666666666667,
+          "f1-score": 0.9932885906040269,
+          "support": 150.0
+        },
+        "ok": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 150.0
+        },
+        "one": {
+          "precision": 0.9798657718120806,
+          "recall": 0.9733333333333334,
+          "f1-score": 0.9765886287625418,
+          "support": 150.0
+        },
+        "palm": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 150.0
+        },
+        "peace": {
+          "precision": 1.0,
+          "recall": 0.9933333333333333,
+          "f1-score": 0.9966555183946488,
+          "support": 150.0
+        },
+        "rock": {
+          "precision": 1.0,
+          "recall": 0.9866666666666667,
+          "f1-score": 0.9932885906040269,
+          "support": 150.0
+        },
+        "accuracy": 0.9925925925925926,
+        "macro avg": {
+          "precision": 0.9927535240882501,
+          "recall": 0.9925925925925926,
+          "f1-score": 0.9926163049429362,
+          "support": 1350.0
+        },
+        "weighted avg": {
+          "precision": 0.99275352408825,
+          "recall": 0.9925925925925926,
+          "f1-score": 0.9926163049429363,
+          "support": 1350.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          150,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          149,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          150,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          148,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          150,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          4,
+          0,
+          0,
+          146,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          150,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          149,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          148
+        ]
+      ],
+      "normalized_confusion_matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.9933333333333333,
+          0.006666666666666667,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.006666666666666667,
+          0.0,
+          0.0,
+          0.9866666666666667,
+          0.0,
+          0.006666666666666667,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.02666666666666667,
+          0.0,
+          0.0,
+          0.9733333333333334,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.006666666666666667,
+          0.0,
+          0.9933333333333333,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.006666666666666667,
+          0.0,
+          0.0,
+          0.006666666666666667,
+          0.0,
+          0.0,
+          0.9866666666666667
+        ]
+      ]
+    },
+    "bytes": 1574196,
+    "warnings": [],
+    "calibration": "sigmoid on training-only subject-grouped OOF responses; ensemble=False"
+  },
+  {
+    "id": "logistic-e6dade27368a",
+    "family": "logistic",
+    "parameters": {
+      "C": 1.0,
+      "solver": "lbfgs",
+      "max_iter": 2000
+    },
+    "fingerprint": "0f6864cafcb86bdc592d76983230a42051f9745aa25026ece9aa17636b918a77",
+    "sha256": "91929e4191cbe847ab8aa64eb8222a3ba1221ea6bb9a082d769836b429802eb4",
+    "fit_seconds": 0.4681975710000188,
+    "validation": {
+      "accuracy": 0.9925925925925926,
+      "macro_precision": 0.9927120010590674,
+      "macro_recall": 0.9925925925925926,
+      "macro_f1": 0.9926092836697207,
+      "weighted_f1": 0.9926092836697208,
+      "classification_report": {
+        "call": {
+          "precision": 0.9933774834437086,
+          "recall": 1.0,
+          "f1-score": 0.9966777408637874,
+          "support": 150.0
+        },
+        "dislike": {
+          "precision": 1.0,
+          "recall": 0.9866666666666667,
+          "f1-score": 0.9932885906040269,
+          "support": 150.0
+        },
+        "fist": {
+          "precision": 0.967741935483871,
+          "recall": 1.0,
+          "f1-score": 0.9836065573770492,
+          "support": 150.0
+        },
+        "like": {
+          "precision": 0.9932885906040269,
+          "recall": 0.9866666666666667,
+          "f1-score": 0.9899665551839465,
+          "support": 150.0
+        },
+        "ok": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 150.0
+        },
+        "one": {
+          "precision": 0.98,
+          "recall": 0.98,
+          "f1-score": 0.98,
+          "support": 150.0
+        },
+        "palm": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 150.0
+        },
+        "peace": {
+          "precision": 1.0,
+          "recall": 0.9933333333333333,
+          "f1-score": 0.9966555183946488,
+          "support": 150.0
+        },
+        "rock": {
+          "precision": 1.0,
+          "recall": 0.9866666666666667,
+          "f1-score": 0.9932885906040269,
+          "support": 150.0
+        },
+        "accuracy": 0.9925925925925926,
+        "macro avg": {
+          "precision": 0.9927120010590674,
+          "recall": 0.9925925925925926,
+          "f1-score": 0.9926092836697207,
+          "support": 1350.0
+        },
+        "weighted avg": {
+          "precision": 0.9927120010590673,
+          "recall": 0.9925925925925926,
+          "f1-score": 0.9926092836697208,
+          "support": 1350.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          150,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          148,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          150,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          148,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          150,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          3,
+          0,
+          0,
+          147,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          150,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          149,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          148
+        ]
+      ],
+      "normalized_confusion_matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.9866666666666667,
+          0.006666666666666667,
+          0.006666666666666667,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.006666666666666667,
+          0.0,
+          0.0,
+          0.9866666666666667,
+          0.0,
+          0.006666666666666667,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.02,
+          0.0,
+          0.0,
+          0.98,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.006666666666666667,
+          0.0,
+          0.9933333333333333,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.006666666666666667,
+          0.0,
+          0.0,
+          0.006666666666666667,
+          0.0,
+          0.0,
+          0.9866666666666667
+        ]
+      ]
+    },
+    "bytes": 54958,
+    "warnings": [],
+    "calibration": "sigmoid on training-only subject-grouped OOF responses; ensemble=False"
+  }
+]

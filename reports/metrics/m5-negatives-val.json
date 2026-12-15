@@ -1,0 +1,26 @@
+{
+  "contract": "cfa1c522f9874b74ff05c41f2ad7f29336c14f62f79ddfc1cc0a9fb5442b23ab",
+  "partition": "val",
+  "sha256": "ea90884ffc121b9ebc4fcfee94fb05d76b1495f4c6f45b4122d0d7a64aa37e7c",
+  "selected": 400,
+  "subjects": 294,
+  "counts": {
+    "stop/raw": 3000,
+    "stop/selected": 100,
+    "point/raw": 3000,
+    "point/selected": 100,
+    "peace_inverted/raw": 3000,
+    "peace_inverted/selected": 100,
+    "no_gesture/raw": 200,
+    "no_gesture/selected": 100
+  },
+  "exclusions": {
+    "multi_hand_or_alignment_ambiguity": 2175,
+    "known_or_prior_partition_identity_overlap": 4172,
+    "landmark_shape": 231,
+    "coordinate_range": 5
+  },
+  "known_selected_identity_overlap": 0,
+  "validation_negative_overlap": null,
+  "limitation": "annotation-only negatives; source/runtime diagnostic was on known classes"
+}

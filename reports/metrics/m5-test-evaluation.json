@@ -1,0 +1,356 @@
+{
+  "selection_frozen_before_access": true,
+  "model_sha256": "4304fa74b6f7609b010c12b974a0df39c9aa87de80bdf58a527404534ae13a83",
+  "manifest_sha256": "7565669792e88542fdfecb540f7f48fdcba0513db118876ba2de2c856075a413",
+  "test_artifact_sha256": "0a82e62e84c63fc73408a6fc27a1fcc1c3e35c735a7099d7cbcdad39473513d6",
+  "test_samples": 2250,
+  "labels": [
+    "call",
+    "dislike",
+    "fist",
+    "like",
+    "ok",
+    "one",
+    "palm",
+    "peace",
+    "rock"
+  ],
+  "closed_set": {
+    "accuracy": 0.9911111111111112,
+    "macro_precision": 0.99119761742507,
+    "macro_recall": 0.991111111111111,
+    "macro_f1": 0.9911113282791726,
+    "weighted_f1": 0.9911113282791727,
+    "classification_report": {
+      "call": {
+        "precision": 0.9918032786885246,
+        "recall": 0.968,
+        "f1-score": 0.979757085020243,
+        "support": 250.0
+      },
+      "dislike": {
+        "precision": 0.9920318725099602,
+        "recall": 0.996,
+        "f1-score": 0.9940119760479041,
+        "support": 250.0
+      },
+      "fist": {
+        "precision": 1.0,
+        "recall": 0.988,
+        "f1-score": 0.993963782696177,
+        "support": 250.0
+      },
+      "like": {
+        "precision": 0.9724409448818898,
+        "recall": 0.988,
+        "f1-score": 0.9801587301587301,
+        "support": 250.0
+      },
+      "ok": {
+        "precision": 0.9960159362549801,
+        "recall": 1.0,
+        "f1-score": 0.998003992015968,
+        "support": 250.0
+      },
+      "one": {
+        "precision": 0.9764705882352941,
+        "recall": 0.996,
+        "f1-score": 0.9861386138613861,
+        "support": 250.0
+      },
+      "palm": {
+        "precision": 0.9960159362549801,
+        "recall": 1.0,
+        "f1-score": 0.998003992015968,
+        "support": 250.0
+      },
+      "peace": {
+        "precision": 1.0,
+        "recall": 0.988,
+        "f1-score": 0.993963782696177,
+        "support": 250.0
+      },
+      "rock": {
+        "precision": 0.996,
+        "recall": 0.996,
+        "f1-score": 0.996,
+        "support": 250.0
+      },
+      "accuracy": 0.9911111111111112,
+      "macro avg": {
+        "precision": 0.99119761742507,
+        "recall": 0.991111111111111,
+        "f1-score": 0.9911113282791726,
+        "support": 2250.0
+      },
+      "weighted avg": {
+        "precision": 0.99119761742507,
+        "recall": 0.9911111111111112,
+        "f1-score": 0.9911113282791727,
+        "support": 2250.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        242,
+        2,
+        0,
+        6,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        249,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        247,
+        0,
+        0,
+        2,
+        1,
+        0,
+        0
+      ],
+      [
+        2,
+        0,
+        0,
+        247,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        250,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        249,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        250,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        2,
+        0,
+        247,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        249
+      ]
+    ],
+    "normalized_confusion_matrix": [
+      [
+        0.968,
+        0.008,
+        0.0,
+        0.024,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.996,
+        0.0,
+        0.004,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.988,
+        0.0,
+        0.0,
+        0.008,
+        0.004,
+        0.0,
+        0.0
+      ],
+      [
+        0.008,
+        0.0,
+        0.0,
+        0.988,
+        0.0,
+        0.004,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.996,
+        0.0,
+        0.0,
+        0.004
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.004,
+        0.008,
+        0.0,
+        0.988,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.004,
+        0.0,
+        0.0,
+        0.996
+      ]
+    ]
+  },
+  "rejection_aware": {
+    "threshold": 0.9700000000000006,
+    "known_samples": 2250,
+    "known_acceptance_rate": 0.952,
+    "known_rejection_rate": 0.04800000000000004,
+    "coverage": 0.952,
+    "accepted_sample_accuracy": 0.9985994397759104,
+    "all_known_samples_correct_and_accepted": 0.9506666666666667,
+    "rejection_aware_macro_f1": 0.9736323139030354,
+    "confidence_quantiles": [
+      0.38080968825643463,
+      0.9707555754507943,
+      0.9940559792123147,
+      0.9982640190832819,
+      0.9995938724770341,
+      0.9999285179058797,
+      0.9999959728410963
+    ],
+    "unknown_samples": 400,
+    "unknown_acceptance_rate": 0.33999999999999997,
+    "unknown_rejection_rate": 0.66
+  },
+  "negative_evaluation": {
+    "contract": "cfa1c522f9874b74ff05c41f2ad7f29336c14f62f79ddfc1cc0a9fb5442b23ab",
+    "partition": "test",
+    "sha256": "f3eb8b590a30223490ad133a97e7d349c56de7d3cd3c3a7b1778cc9bcb92d536",
+    "selected": 400,
+    "subjects": 309,
+    "counts": {
+      "stop/raw": 5000,
+      "stop/selected": 100,
+      "point/raw": 5000,
+      "point/selected": 100,
+      "peace_inverted/raw": 5000,
+      "peace_inverted/selected": 100,
+      "no_gesture/raw": 500,
+      "no_gesture/selected": 100
+    },
+    "exclusions": {
+      "multi_hand_or_alignment_ambiguity": 3341,
+      "known_or_prior_partition_identity_overlap": 7287,
+      "landmark_shape": 390,
+      "landmark_bbox_mismatch": 5,
+      "coordinate_range": 3,
+      "invalid_bbox": 4
+    },
+    "known_selected_identity_overlap": 0,
+    "validation_negative_overlap": 0,
+    "limitation": "annotation-only negatives; source/runtime diagnostic was on known classes"
+  },
+  "latency": {
+    "median_ms": 1.5146,
+    "p95_ms": 1.7266549999999998,
+    "calls": 100,
+    "scope": "warm single-sample classifier predict only"
+  },
+  "artifact_bytes": 54962,
+  "evaluation_runs_started": 1,
+  "completed_utc": "2026-12-12T23:43:42.465299+00:00",
+  "limitation": "stored landmarks; webcam and reliable open-set recognition unverified"
+}

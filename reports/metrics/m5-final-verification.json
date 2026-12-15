@@ -1,0 +1,14 @@
+{
+  "status": "PASS_LOCAL_M4_M5",
+  "test_evaluation_runs": 1,
+  "negative_identity_overlap": 0,
+  "validation_reload_probabilities": "identical",
+  "frozen_artifact_checksums": "PASS",
+  "notebook_code_cells": 12,
+  "notebook_errors": 0,
+  "all_imports_first_code_cell": true,
+  "identifier_output_audit": "PASS",
+  "notebook_sha256": "27a05f42e8febd9a56c2fbc8769949be83d66da64c9b9a8e55f5f66329709ad2",
+  "publication": "PRIVATE_PENDING_RELEASE_REVIEW",
+  "physical_webcam": "NOT VERIFIED"
+}

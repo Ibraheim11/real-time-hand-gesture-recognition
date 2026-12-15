@@ -1,0 +1,27 @@
+{
+  "schema": "route-gesture-training-v1",
+  "seed": 42,
+  "feature_version": "xy-wrist-maxradius-distances-v1",
+  "feature_dimension": 52,
+  "cv_folds": 3,
+  "selection_metric": "validation_macro_f1",
+  "tune_top": 2,
+  "minimum_known_validation_coverage": 0.95,
+  "unknown_labels": ["stop", "point", "peace_inverted", "no_gesture"],
+  "negative_per_class_per_partition": 100,
+  "negative_subject_cap": 5,
+  "calibration": "sigmoid_training_group_oof_ensemble_false",
+  "candidates": {
+    "dummy": {"strategy": "prior"},
+    "logistic": {"C": 1.0, "solver": "lbfgs", "max_iter": 2000},
+    "forest": {"n_estimators": 200, "max_depth": 24, "min_samples_leaf": 1},
+    "svm": {"C": 10.0, "gamma": "scale", "cache_size": 256},
+    "mlp": {"hidden_layer_sizes": [128, 64], "alpha": 0.001, "max_iter": 400, "batch_size": 128}
+  },
+  "search": {
+    "logistic": [{"C": 0.1}, {"C": 10.0}],
+    "forest": [{"n_estimators": 100, "max_depth": 12}, {"max_depth": null, "min_samples_leaf": 2}],
+    "svm": [{"C": 1.0}, {"C": 100.0}],
+    "mlp": [{"hidden_layer_sizes": [64], "alpha": 0.0001}, {"hidden_layer_sizes": [128], "alpha": 0.001}]
+  }
+}

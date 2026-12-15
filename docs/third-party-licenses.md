@@ -1,5 +1,25 @@
 # Third-party license review — M1
 
+## M5 actual artifact review — December 13, 2026
+
+Selected grouped-calibrated logistic pipeline: scaler population statistics,
+9x52 coefficients, intercepts and sigmoid calibration parameters. Inspection found
+no individual training feature rows, images or source subject/sample identifiers.
+The calibration object retains fold row-position indices; these are not source
+feature values. RBF SVM candidates contain transformed support examples and
+cannot be treated as unrestricted weights. Forest structure and MLP parameters
+are distinct estimator states, not a blanket permission grant.
+
+No artifact is published or committed. The existing clause-specific custom-license
+reading supports private academic training. A conservative public path, if actual
+weights are Adapted Material, is the same-version custom license with attribution,
+source/license/disclaimer notices and change history. The agreement does not
+expressly classify weights; this remains a conditional reading, not author consent.
+Project code, data/derived rows and separately retrieved Apache-2.0 detector assets
+are separate. Source, aggregate results, hashes and local model-generation commands
+can be reviewed while artifact release stays pending. See `docs/model-card.md` and
+`reports/metrics/m5-artifact-review.json` for the actual inspected model.
+
 ## M2/M3 reconfirmation — December 13, 2026
 
 Rechecked the official README at source commit

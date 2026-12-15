@@ -1,0 +1,42 @@
+{
+  "selected_family": "logistic",
+  "selected_state_keys": {
+    "standardscaler": [
+      "copy",
+      "mean_",
+      "n_features_in_",
+      "n_samples_seen_",
+      "scale_",
+      "var_",
+      "with_mean",
+      "with_std"
+    ],
+    "logisticregression": [
+      "C",
+      "alpha",
+      "class_weight",
+      "classes_",
+      "coef_",
+      "dual",
+      "fit_intercept",
+      "intercept_",
+      "intercept_scaling",
+      "l1_ratio",
+      "max_iter",
+      "n_features_in_",
+      "n_iter_",
+      "random_state",
+      "solver",
+      "solver_",
+      "tol",
+      "verbose",
+      "warm_start"
+    ]
+  },
+  "model_sha256": "4304fa74b6f7609b010c12b974a0df39c9aa87de80bdf58a527404534ae13a83",
+  "stored_training_rows_found": false,
+  "support_vectors_found": false,
+  "retained": "52-feature scaler statistics, 9x52 coefficients, intercepts and sigmoid parameters",
+  "publication": "PRIVATE; conditional custom-license adapted-material path, no author permission claimed",
+  "alternative": "publish source and hashes; generate locally with documented commands"
+}

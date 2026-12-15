@@ -1,0 +1,12 @@
+{
+  "completed": true,
+  "fingerprint": "0f6864cafcb86bdc592d76983230a42051f9745aa25026ece9aa17636b918a77",
+  "experiments": 9,
+  "tuned_families": [
+    "svm",
+    "forest"
+  ],
+  "test_values_accessed": false,
+  "fit_seconds_total": 64.69251010699782,
+  "optional_hist_gradient_boosting": "deferred; five candidates and top-two searches"
+}

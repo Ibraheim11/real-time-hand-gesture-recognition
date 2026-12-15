@@ -1,5 +1,18 @@
 # Acceptance criteria
 
+## M4/M5 — December 13, 2026
+
+**PASS for local training/evaluation/export; WARN for public artifact delivery and
+open-set limitations.** Nine interrupted-session experiments hash-verified/reused;
+three subject-grouped calibrated finalists compared; logistic selected by a
+pre-test near-tie/row-retention/size rule. Model/policy frozen before one final
+evaluation. Test macro F1 .991111; known coverage .952, accepted accuracy .998599;
+held-out unknown rejection .66. Private export and roundtrip verified. Full notebook
+12 cells, zero errors and no identifiers in outputs. 61 Docker tests passed,
+including all existing 54; dependency integrity and Ruff passed. Model publication
+review and physical webcam remain separate gates. M6/M7 require explicit approval.
+See [evidence](../reports/evidence/m4-m5-model-training.md).
+
 ## M2/M3 current gate — December 13, 2026
 
 M1-R is accepted and M2/M3 explicitly authorized by the attached request. The
