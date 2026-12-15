@@ -1,0 +1,9 @@
+# Opt-in source mounts reuse the accepted image without rebuilding dependencies.
+services:
+  worker:
+    volumes:
+      - ./src:/workspace/src
+      - ./model/preprocess.py:/workspace/model/preprocess.py:ro
+      - ./scripts:/workspace/scripts
+      - ./tests:/workspace/tests
+      - ./configs:/workspace/configs:ro

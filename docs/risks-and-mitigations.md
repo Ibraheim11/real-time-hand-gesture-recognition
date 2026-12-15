@@ -1,5 +1,35 @@
 # Risks and mitigations
 
+## M2/M3 observations — December 13, 2026
+
+Completion update: acquisition recovered and all ZIP CRCs passed. The 27-image
+diagnostic passed fixed criteria, with one original no-hand result; representative
+nine-class indexed overlays were reviewed. Sampling retained 14,400 isolated hands.
+This closes the bounded M2/M3 data gate, not global detector reliability, pixel-isotropic
+aspect correction, physical camera delivery or final model publication. Final actual
+results supersede the in-progress risk wording below.
+
+Official object-storage access has shown intermittent DNS failures and slow
+transfers. Resume preserves the ETag-validated prefix/chunks; HTTP retries are
+bounded. Cached small-range reads avoid repeated tiny requests for streaming JSON.
+No mirror or alternate dataset is silently substituted. Acquisition/compatibility
+remain blocked until actual completion; infrastructure tests cannot close them.
+
+The annotation schema inspected lacks image dimensions and explicit handedness.
+Versioned features therefore apply neither aspect correction nor handedness
+normalization; both paths preserve image-normalized xy and signed orientation.
+This limits invariance to camera aspect ratio and mirror changes. The same-image
+gate and future validation performance must assess suitability; 21-point counts
+alone do not establish parity. The single-hand filter can introduce selection
+bias; report exclusions and retained subjects per class, rather than claiming all
+source labels are equally supported. Annotation-only duplicate checks cannot
+rule out perceptually duplicate original images.
+
+Public model classification remains uncertain under the custom license. A
+same-version adapted-material license with attribution/notices is a plausible
+compliant path, subject to actual artifact review. Public source code/aggregate
+reports do not authorize redistributing feature rows or personal images.
+
 M1-R update: Docker Linux/WSL2 is explicitly approved as the primary execution environment. This is a supported environment choice, not a change to Windows Application Control. Native evidence remains historical and blocked. Docker's VM has about 3.7 GiB: run large workers/notebooks separately, stream future datasets, cap threads and avoid global configuration changes. PyPI connectivity caused the interrupted build to fail; bounded retries and build-only caches reduce repeated downloads without changing the lockfile. Browser-to-container ICE connectivity remains a separate manual risk; a 200 response cannot prove camera frames. See [recovery evidence](../reports/evidence/m1-docker-runtime.md).
 
 Recovery outcome: Docker infrastructure passed all 30 tests and explicit runtime/persistence/authentication checks. This closes the primary execution-environment blocker for future approved work, while the unchanged native Windows environment is still blocked. The 2.44 GB development image and build cache consume disk; no automatic pruning is authorized. Apt packages are not snapshot-pinned. Physical media delivery, HaGRID geometry and public model/feature publication remain open gates.

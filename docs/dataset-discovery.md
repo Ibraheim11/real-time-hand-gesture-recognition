@@ -1,5 +1,32 @@
 # Dataset discovery
 
+## M2/M3 update — December 13, 2026
+
+Observed completion: all nine candidate classes retained after actual validation
+and representative visual review. 281,190 candidate records scanned; 14,400 hands
+selected with official subject isolation. The 27-image same-image diagnostic passed
+its fixed criteria. See [final evidence](../reports/evidence/m2-m3-data-pipeline.md)
+for measured counts/errors and bounded conclusions; no global annotation-quality
+or exact detector-equality claim is made.
+
+M2/M3 are explicitly approved. Official source revision reconfirmed through GitHub:
+`1f2ff7b2a6e648ad50328e565428bb1130cced01` (master). The selected version is
+HaGRIDv2-1M, announced September 24, 2024. Source revision is distinct from the
+mutable object-storage annotation payload; actual payload SHA-256 is captured by
+acquisition. Current URLs and schema match the prior discovery. The reviewed
+license PDF is rechecked against its exact SHA-256 before annotation acquisition.
+
+Nine candidate source labels remain `like`, `dislike`, `fist`, `palm`, `peace`,
+`ok`, `one`, `call`, `rock`. These label names are upstream facts; final taxonomy
+acceptance depends on actual validation and visual compatibility evidence.
+No dataset switch is made. Out-of-scope single-hand labels are possible later
+unknown-rejection examples, not a verified additional class.
+
+See [implemented validation and commands](dataset-validation.md),
+[shared features](feature-engineering.md), and the generated reports under
+`reports/metrics`. Historical discovery counts below are not substituted for
+actual M2 processed counts.
+
 ## M1 update (supersedes M0 license uncertainty)
 
 The actual five-page English agreement has now been read. It is a custom public license and explicitly not a Creative Commons license. Its reproduction/adaptation/database-reuse grants provide a viable basis for local academic annotation work; public features and trained artifacts require a separate review because their classification is not expressly addressed. See [the clause-by-clause activity review](third-party-licenses.md). No HaGRID archive or images were acquired in M1. The original M0 findings below remain historical evidence; their unread-license statements describe M0, not current review status. The nine classes and subject-disjoint approach are approved provisionally; actual coordinate parity still requires same-image M2 evidence.

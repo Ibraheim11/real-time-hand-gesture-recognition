@@ -1,0 +1,15 @@
+{
+  "url": "https://rndml-team-cv.obs.ru-moscow-1.hc.sbercloud.ru/datasets/hagrid_v2/annotations_with_landmarks/annotations.zip",
+  "bytes": 719041314,
+  "etag": "\"dce88057a11a665ec53ef1ac9bf2acd4-138\"",
+  "sha256": "ca27a177cc9f061e92d59f6a7d9b1b10fe2ee8289ab5f2068cde6ab197d2a286",
+  "members": 121,
+  "uncompressed_bytes": 4248754505,
+  "license": {
+    "url": "https://raw.githubusercontent.com/hukenovs/hagrid/master/license/en_us.pdf",
+    "bytes": 157632,
+    "etag": "\"938fb1066f7b5162e6609cfd0fdea3790521043148d2d82ef02fa04823dce183\"",
+    "sha256": "14f4845e9c8d3de875cbac4139491da368ab1040a7f565e02894477279134d22"
+  },
+  "crc": "all members passed"
+}

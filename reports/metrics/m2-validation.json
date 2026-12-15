@@ -1,0 +1,380 @@
+{
+  "status": "PASS_M2_M3_DATA_READY",
+  "dataset": "HaGRIDv2-1M (2024 release)",
+  "archive_sha256": "ca27a177cc9f061e92d59f6a7d9b1b10fe2ee8289ab5f2068cde6ab197d2a286",
+  "seed": 42,
+  "feature_version": "xy-wrist-maxradius-distances-v1",
+  "feature_dimensionality": 52,
+  "raw_records": {
+    "train/like": 23244,
+    "train/dislike": 23624,
+    "train/fist": 23543,
+    "train/palm": 23710,
+    "train/peace": 23801,
+    "train/ok": 23153,
+    "train/one": 23872,
+    "train/call": 20061,
+    "train/rock": 24182,
+    "val/like": 3000,
+    "val/dislike": 3000,
+    "val/fist": 3000,
+    "val/palm": 3000,
+    "val/peace": 3000,
+    "val/ok": 3000,
+    "val/one": 3000,
+    "val/call": 3000,
+    "val/rock": 3000,
+    "test/like": 5000,
+    "test/dislike": 5000,
+    "test/fist": 5000,
+    "test/palm": 5000,
+    "test/peace": 5000,
+    "test/ok": 5000,
+    "test/one": 5000,
+    "test/call": 5000,
+    "test/rock": 5000
+  },
+  "raw_total": 281190,
+  "validation_passed_total": 214211,
+  "exclusions": {
+    "train/like/multi_hand_or_alignment_ambiguity": 5968,
+    "train/like/landmark_shape": 268,
+    "train/like/coordinate_range": 49,
+    "train/like/landmark_bbox_mismatch": 8,
+    "train/dislike/multi_hand_or_alignment_ambiguity": 5657,
+    "train/dislike/landmark_shape": 255,
+    "train/dislike/coordinate_range": 42,
+    "train/dislike/landmark_bbox_mismatch": 3,
+    "train/fist/multi_hand_or_alignment_ambiguity": 4743,
+    "train/fist/coordinate_range": 7,
+    "train/fist/landmark_shape": 459,
+    "train/fist/landmark_bbox_mismatch": 11,
+    "train/palm/multi_hand_or_alignment_ambiguity": 5135,
+    "train/palm/coordinate_range": 20,
+    "train/palm/landmark_shape": 39,
+    "train/peace/multi_hand_or_alignment_ambiguity": 5075,
+    "train/peace/coordinate_range": 73,
+    "train/peace/landmark_shape": 253,
+    "train/peace/landmark_bbox_mismatch": 1,
+    "train/ok/multi_hand_or_alignment_ambiguity": 5407,
+    "train/ok/coordinate_range": 10,
+    "train/ok/landmark_shape": 62,
+    "train/ok/landmark_bbox_mismatch": 3,
+    "train/one/multi_hand_or_alignment_ambiguity": 6146,
+    "train/one/landmark_shape": 231,
+    "train/one/landmark_bbox_mismatch": 8,
+    "train/one/coordinate_range": 3,
+    "train/one/label_mismatch": 1,
+    "train/call/multi_hand_or_alignment_ambiguity": 3981,
+    "train/call/landmark_shape": 125,
+    "train/call/coordinate_range": 1,
+    "train/call/landmark_bbox_mismatch": 2,
+    "train/rock/multi_hand_or_alignment_ambiguity": 5904,
+    "train/rock/landmark_shape": 237,
+    "train/rock/landmark_bbox_mismatch": 4,
+    "train/rock/coordinate_range": 3,
+    "val/like/multi_hand_or_alignment_ambiguity": 814,
+    "val/like/landmark_shape": 25,
+    "val/like/landmark_bbox_mismatch": 1,
+    "val/dislike/multi_hand_or_alignment_ambiguity": 791,
+    "val/dislike/landmark_shape": 29,
+    "val/fist/multi_hand_or_alignment_ambiguity": 708,
+    "val/fist/landmark_shape": 48,
+    "val/fist/landmark_bbox_mismatch": 1,
+    "val/palm/multi_hand_or_alignment_ambiguity": 702,
+    "val/palm/landmark_shape": 4,
+    "val/palm/landmark_bbox_mismatch": 1,
+    "val/palm/coordinate_range": 1,
+    "val/peace/multi_hand_or_alignment_ambiguity": 717,
+    "val/peace/landmark_shape": 33,
+    "val/peace/coordinate_range": 2,
+    "val/peace/landmark_bbox_mismatch": 1,
+    "val/ok/multi_hand_or_alignment_ambiguity": 748,
+    "val/ok/landmark_shape": 3,
+    "val/one/multi_hand_or_alignment_ambiguity": 848,
+    "val/one/landmark_shape": 29,
+    "val/call/multi_hand_or_alignment_ambiguity": 438,
+    "val/call/landmark_shape": 25,
+    "val/rock/multi_hand_or_alignment_ambiguity": 776,
+    "val/rock/landmark_bbox_mismatch": 1,
+    "val/rock/landmark_shape": 29,
+    "test/like/multi_hand_or_alignment_ambiguity": 1166,
+    "test/like/landmark_shape": 42,
+    "test/like/landmark_bbox_mismatch": 2,
+    "test/dislike/multi_hand_or_alignment_ambiguity": 1092,
+    "test/dislike/landmark_shape": 51,
+    "test/dislike/coordinate_range": 1,
+    "test/fist/multi_hand_or_alignment_ambiguity": 999,
+    "test/fist/landmark_shape": 84,
+    "test/fist/landmark_bbox_mismatch": 1,
+    "test/palm/multi_hand_or_alignment_ambiguity": 1019,
+    "test/palm/landmark_shape": 7,
+    "test/palm/coordinate_range": 2,
+    "test/peace/multi_hand_or_alignment_ambiguity": 1042,
+    "test/peace/landmark_shape": 33,
+    "test/peace/landmark_bbox_mismatch": 2,
+    "test/peace/coordinate_range": 1,
+    "test/ok/multi_hand_or_alignment_ambiguity": 1113,
+    "test/ok/coordinate_range": 1,
+    "test/ok/landmark_shape": 10,
+    "test/one/multi_hand_or_alignment_ambiguity": 1105,
+    "test/one/landmark_shape": 45,
+    "test/one/landmark_bbox_mismatch": 1,
+    "test/call/multi_hand_or_alignment_ambiguity": 1022,
+    "test/call/landmark_shape": 51,
+    "test/call/landmark_bbox_mismatch": 2,
+    "test/rock/multi_hand_or_alignment_ambiguity": 1068,
+    "test/rock/landmark_shape": 47,
+    "test/rock/landmark_bbox_mismatch": 1
+  },
+  "quarantine_exclusions_disjoint": {
+    "val/fist/raw_hash": 2,
+    "test/like/feature_hash": 2,
+    "train/fist/feature_hash": 2,
+    "train/palm/feature_hash": 4
+  },
+  "schema_field_counts": {
+    "bboxes": 281190,
+    "user_id": 281190,
+    "labels": 281190,
+    "united_bbox": 281190,
+    "united_label": 281190,
+    "meta": 281190,
+    "hand_landmarks": 281190
+  },
+  "overlap_groups_quarantined": {
+    "subject": 0,
+    "sample": 0,
+    "raw_hash": 1,
+    "feature_hash": 5
+  },
+  "retained": {
+    "train/like": {
+      "eligible": 16951,
+      "selected": 1200,
+      "subjects": 862,
+      "valid_before_quarantine": 16951,
+      "valid_subjects_before_quarantine": 6083
+    },
+    "train/dislike": {
+      "eligible": 17667,
+      "selected": 1200,
+      "subjects": 897,
+      "valid_before_quarantine": 17667,
+      "valid_subjects_before_quarantine": 6373
+    },
+    "train/fist": {
+      "eligible": 18321,
+      "selected": 1200,
+      "subjects": 921,
+      "valid_before_quarantine": 18323,
+      "valid_subjects_before_quarantine": 7051
+    },
+    "train/palm": {
+      "eligible": 18512,
+      "selected": 1200,
+      "subjects": 894,
+      "valid_before_quarantine": 18516,
+      "valid_subjects_before_quarantine": 6793
+    },
+    "train/peace": {
+      "eligible": 18399,
+      "selected": 1200,
+      "subjects": 926,
+      "valid_before_quarantine": 18399,
+      "valid_subjects_before_quarantine": 6990
+    },
+    "train/ok": {
+      "eligible": 17671,
+      "selected": 1200,
+      "subjects": 868,
+      "valid_before_quarantine": 17671,
+      "valid_subjects_before_quarantine": 6250
+    },
+    "train/one": {
+      "eligible": 17483,
+      "selected": 1200,
+      "subjects": 832,
+      "valid_before_quarantine": 17483,
+      "valid_subjects_before_quarantine": 5446
+    },
+    "train/call": {
+      "eligible": 15952,
+      "selected": 1200,
+      "subjects": 769,
+      "valid_before_quarantine": 15952,
+      "valid_subjects_before_quarantine": 3358
+    },
+    "train/rock": {
+      "eligible": 18034,
+      "selected": 1200,
+      "subjects": 881,
+      "valid_before_quarantine": 18034,
+      "valid_subjects_before_quarantine": 5803
+    },
+    "val/like": {
+      "eligible": 2160,
+      "selected": 150,
+      "subjects": 92,
+      "valid_before_quarantine": 2160,
+      "valid_subjects_before_quarantine": 406
+    },
+    "val/dislike": {
+      "eligible": 2180,
+      "selected": 150,
+      "subjects": 106,
+      "valid_before_quarantine": 2180,
+      "valid_subjects_before_quarantine": 428
+    },
+    "val/fist": {
+      "eligible": 2241,
+      "selected": 150,
+      "subjects": 98,
+      "valid_before_quarantine": 2243,
+      "valid_subjects_before_quarantine": 433
+    },
+    "val/palm": {
+      "eligible": 2292,
+      "selected": 150,
+      "subjects": 100,
+      "valid_before_quarantine": 2292,
+      "valid_subjects_before_quarantine": 456
+    },
+    "val/peace": {
+      "eligible": 2247,
+      "selected": 150,
+      "subjects": 100,
+      "valid_before_quarantine": 2247,
+      "valid_subjects_before_quarantine": 437
+    },
+    "val/ok": {
+      "eligible": 2249,
+      "selected": 150,
+      "subjects": 107,
+      "valid_before_quarantine": 2249,
+      "valid_subjects_before_quarantine": 444
+    },
+    "val/one": {
+      "eligible": 2123,
+      "selected": 150,
+      "subjects": 94,
+      "valid_before_quarantine": 2123,
+      "valid_subjects_before_quarantine": 430
+    },
+    "val/call": {
+      "eligible": 2537,
+      "selected": 150,
+      "subjects": 106,
+      "valid_before_quarantine": 2537,
+      "valid_subjects_before_quarantine": 1135
+    },
+    "val/rock": {
+      "eligible": 2194,
+      "selected": 150,
+      "subjects": 95,
+      "valid_before_quarantine": 2194,
+      "valid_subjects_before_quarantine": 394
+    },
+    "test/like": {
+      "eligible": 3788,
+      "selected": 250,
+      "subjects": 188,
+      "valid_before_quarantine": 3790,
+      "valid_subjects_before_quarantine": 705
+    },
+    "test/dislike": {
+      "eligible": 3856,
+      "selected": 250,
+      "subjects": 200,
+      "valid_before_quarantine": 3856,
+      "valid_subjects_before_quarantine": 707
+    },
+    "test/fist": {
+      "eligible": 3916,
+      "selected": 250,
+      "subjects": 203,
+      "valid_before_quarantine": 3916,
+      "valid_subjects_before_quarantine": 714
+    },
+    "test/palm": {
+      "eligible": 3972,
+      "selected": 250,
+      "subjects": 191,
+      "valid_before_quarantine": 3972,
+      "valid_subjects_before_quarantine": 726
+    },
+    "test/peace": {
+      "eligible": 3922,
+      "selected": 250,
+      "subjects": 201,
+      "valid_before_quarantine": 3922,
+      "valid_subjects_before_quarantine": 711
+    },
+    "test/ok": {
+      "eligible": 3876,
+      "selected": 250,
+      "subjects": 203,
+      "valid_before_quarantine": 3876,
+      "valid_subjects_before_quarantine": 717
+    },
+    "test/one": {
+      "eligible": 3849,
+      "selected": 250,
+      "subjects": 200,
+      "valid_before_quarantine": 3849,
+      "valid_subjects_before_quarantine": 731
+    },
+    "test/call": {
+      "eligible": 3925,
+      "selected": 250,
+      "subjects": 193,
+      "valid_before_quarantine": 3925,
+      "valid_subjects_before_quarantine": 1154
+    },
+    "test/rock": {
+      "eligible": 3884,
+      "selected": 250,
+      "subjects": 192,
+      "valid_before_quarantine": 3884,
+      "valid_subjects_before_quarantine": 733
+    }
+  },
+  "selected_total": 14400,
+  "split_sizes": {
+    "train": 10800,
+    "val": 1350,
+    "test": 2250
+  },
+  "selected_cross_split_overlap": {
+    "subject": 0,
+    "sample": 0,
+    "raw_hash": 0,
+    "feature_hash": 0
+  },
+  "artifact_sha256": {
+    "train-pending.npz": "958a7280021f46eee35d2ab99ad550e00d7446e7cc4ed3df395d5d2249524e58",
+    "val-pending.npz": "a0db405a367c433a7bdd6b1d5e5d50026143e50df82bec2c07cf1fe51ca61c3f",
+    "test-pending.npz": "651ddc215f078b51f8db96cd6eebb0190f811c436ba52ee89313847064a6f955",
+    "train-features.npz": "4fb36af88a026550a63ba5bf466d867237a7beb6a9ea686d512ceb5dd037441c",
+    "val-features.npz": "90f56434fc7b36bd3699c99fbbac767c826e8522f83dee6a8bb055f4890a62c3",
+    "test-features.npz": "0a82e62e84c63fc73408a6fc27a1fcc1c3e35c735a7099d7cbcdad39473513d6"
+  },
+  "coordinate_contract": "full-image normalized xy; aspect correction omitted consistently",
+  "test_access": "integrity/filtering/aggregate counts only; no feature selection or tuning",
+  "scientific_review": {
+    "visual_scope": "nine representative original-image indexed overlays, one per class",
+    "findings": "gesture meanings and landmark index/full-image association supported",
+    "limits": "bounded stratified diagnostic; no pixel-isotropic aspect correction or global quality guarantee; see measured detection counts",
+    "original_detection_counts": {
+      "1": 26,
+      "0": 1
+    },
+    "mirror_detection_counts": {
+      "1": 24,
+      "0": 1,
+      "2": 1
+    },
+    "publication": "actual trained-model release review still required"
+  },
+  "compatibility_report_sha256": "1d1c0d7965797df737c8d91ff42ae27a7dd5c10cc357772f06a39746129b5725"
+}

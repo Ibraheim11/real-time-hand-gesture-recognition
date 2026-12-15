@@ -2,9 +2,9 @@ name: Foundation CI
 
 on:
   push:
-    branches: [main, feature/m1-project-foundation]
+    branches: [main, feature/m1-project-foundation, feature/m2-m3-data-pipeline]
   pull_request:
-    branches: [main]
+    branches: [main, feature/m1-project-foundation]
 
 permissions:
   contents: read

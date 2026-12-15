@@ -1,5 +1,15 @@
 # Docker Linux development (M1-R)
 
+## Approved M2/M3 source overlay
+
+M2/M3 now reuse this accepted image and lockfile. Add `-f compose.yaml -f
+compose.data.yaml` for the worker to see new source/tests/configuration without a
+rebuild. Source/test/script mounts are scoped and writable for Ruff; preprocessing
+and config mounts are read-only. Limits, non-root user, security options and existing
+data/report mounts are inherited unchanged. No complete-repository or socket mount.
+See [data commands](dataset-validation.md). M1 acceptance outputs remain untouched;
+new test outputs use `reports/evidence/docker/m2-tests.xml`.
+
 Docker Linux containers on the existing authorized Docker Desktop WSL2 backend are the primary execution environment. Native Windows `.venv` and its blocked-runtime evidence remain preserved. This is infrastructure only: no HaGRID acquisition, gesture training or final UI.
 
 ## Build and one-off acceptance

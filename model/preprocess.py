@@ -1,1 +1,5 @@
-"""Reserved for the shared, versioned feature contract after M2 validation."""
+"""Application and training entry point for the same versioned geometry."""
+
+from src.features.geometry import FEATURE_NAMES, VERSION, features
+
+__all__ = ["FEATURE_NAMES", "VERSION", "features"]

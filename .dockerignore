@@ -19,6 +19,7 @@
 !tests/*.py
 !configs/
 !configs/*.md
+!configs/*.json
 !notebooks/
 !notebooks/infrastructure-smoke.ipynb
 !reports/

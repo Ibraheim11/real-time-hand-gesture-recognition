@@ -1,5 +1,25 @@
 # Acceptance criteria
 
+## M2/M3 current gate — December 13, 2026
+
+M1-R is accepted and M2/M3 explicitly authorized by the attached request. The
+historical M1 statements below do not revoke this approval. Final M2/M3 status
+must be taken from [actual evidence](../reports/evidence/m2-m3-data-pipeline.md).
+Required: complete hash/CRC-verified acquisition; measured valid data and taxonomy;
+subject/sample/duplicate isolation; actual same-image compatibility and visual
+review; shared-feature tests; reproducible artifacts; aggregate EDA and executed
+notebook. Unit tests alone do not establish a training-ready dataset. Raw rows,
+private media and identifiers stay ignored. Physical webcam and final model
+publication remain independent gates. M4/M5 still require explicit approval.
+
+Observed completion: **PASS for M2/M3 data readiness**. 281,190 candidate records
+scanned; 214,201 eligible after validation/quarantine; 14,400 selected across nine
+classes (10,800/1,350/2,250). Selected isolation checks all zero. Same-image diagnostic
+passed on 27 originals (26 single-hand, one no-hand); nine representative indexed
+overlays reviewed. Shared 52-feature exports verified. Notebook eight code cells
+executed with zero errors and no identifier outputs. Fifty-four Docker tests passed
+without skips. Aggregate figures/metrics saved. No M4/M5 execution is implied.
+
 ## M0 verification on December 12, 2026
 
 | Criterion | Result | Evidence |
