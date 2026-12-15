@@ -31,3 +31,15 @@ contents, prepared final documentation and rehearsal notes, and handled the appr
 GitHub delivery. Ibrahem retains responsibility for understanding/presenting the
 work and submitting it to the academy. No agent-performed rehearsal or academy
 submission is claimed. See [final evidence](reports/evidence/final-delivery.md).
+
+## Subsequent development — proposed responsibilities (December 16, 2026)
+
+Mohamed Hisham Qassim (@MohamedQassim1) approved a proposed role distribution for subsequent improvements. Ibrahem's approval and academy team-status confirmation remain outstanding. Both proposed project roles are AI & Machine Learning Engineer; these are project roles, not employment claims.
+
+- Ibrahem: original academic development, data preparation, feature engineering, tuning/calibration, architecture and deployment infrastructure.
+- Mohamed: training/selection/evaluation review, authorized independent experiments if separately approved, MediaPipe and inference understanding, application improvements, testing and documentation.
+- Shared: preprocessing and feature-engineering review, documentation, GitHub review, final testing, presentation and defense.
+
+The accepted original model, results and authorship remain unchanged. Reviewing an existing training run is not equivalent to training its original model. New contributions require dated evidence, actual author/reviewer attribution and disclosure of AI assistance. Branch creation alone is not a completed engineering contribution.
+
+Development branches created through Mohamed's connected GitHub account: `refactor/core-quality`, `feature/streamlit-experience`, `docs/team-portfolio`. Documentation edits prepared with ChatGPT assistance are proposals pending review; no fresh runtime acceptance or production deployment is claimed.
