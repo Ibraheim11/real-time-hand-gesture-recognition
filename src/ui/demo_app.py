@@ -5,7 +5,7 @@ from streamlit_webrtc import WebRtcMode, webrtc_streamer
 
 from model.cloud_demo import LABELS, DemoEngine
 from model.inference import decode_image
-from src.cloud import ice_configuration
+from src.turn import configuration
 from src.ui.content import GESTURES, PAGES
 from src.ui.session import LiveSession
 from src.ui.style import CSS
@@ -60,10 +60,13 @@ def main():
         if "demo_live" not in st.session_state:
             st.session_state.demo_live = LiveSession(DemoEngine)
         slot = st.session_state.demo_live
+        ice, turn_status = configuration(st.secrets)
+        st.caption(turn_status)
+        st.subheader("Continuous webcam streaming")
         context = webrtc_streamer(
             key="gestureai-pretrained-demo",
             mode=WebRtcMode.SENDRECV,
-            rtc_configuration=ice_configuration(st.secrets),
+            rtc_configuration=ice,
             media_stream_constraints={
                 "video": {"width": {"ideal": 640}, "frameRate": {"ideal": 15}},
                 "audio": False,
@@ -90,6 +93,27 @@ def main():
             "Stop releases resources. Start again to restart. FPS excludes network latency. "
             "If frames stay at zero, ICE may require authorized short-lived TURN credentials."
         )
+        st.subheader("Camera snapshot fallback")
+        st.caption(
+            "Still-image recognition from your camera; not real-time streaming. "
+            "Stop the live stream before taking a snapshot."
+        )
+        snapshot = st.camera_input("Take a gesture snapshot")
+        if snapshot is not None:
+            try:
+                rgb = decode_image(snapshot.getvalue())
+                with DemoEngine() as engine:
+                    if not engine.available:
+                        st.error("Demo model unavailable; retry shortly.")
+                    else:
+                        result, annotated = engine.process(rgb)
+                        if annotated is not None:
+                            st.image(
+                                annotated, caption="Snapshot recognition - MediaPipe Cloud Demo"
+                            )
+                        show_result(result)
+            except (OSError, ValueError, RuntimeError):
+                st.error("Snapshot processing failed. Retry or upload an image.")
     elif page == "Model Performance":
         st.info(
             "Cloud Demo accuracy has not been evaluated on the academic test set. "
