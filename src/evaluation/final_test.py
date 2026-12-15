@@ -1,5 +1,8 @@
 """One frozen final-test evaluation with a durable, honest access ledger."""
 
+import json
+import os
+
 import numpy as np
 
 from model.runtime import GestureArtifact
@@ -9,6 +12,18 @@ from src.training.data import LABELS, load_partition, verify_data
 from src.training.experiments import PRIVATE, PUBLIC, now, read_json, save_json
 from src.training.finalization import EXPORT
 from src.training.negatives import negatives
+
+
+def _claim_access(path, record):
+    """Reserve a new run exclusively before reading any held-out feature values."""
+    try:
+        with path.open("x", encoding="utf-8") as stream:
+            json.dump(record, stream, indent=2, allow_nan=False)
+            stream.write("\n")
+            stream.flush()
+            os.fsync(stream.fileno())
+    except FileExistsError as error:
+        raise PermissionError("Evaluation already claimed. Preserve the ledger.") from error
 
 
 def evaluate():
@@ -40,7 +55,7 @@ def evaluate():
         "evaluation_runs_started": 1,
         "completed": False,
     }
-    save_json(ledger_path, ledger)  # Persist exposure BEFORE loading any test feature values.
+    _claim_access(ledger_path, ledger)
     x, y = load_partition("test", report, frozen=frozen)
     probabilities = model.probabilities(x)
     prediction = np.asarray(LABELS)[probabilities.argmax(1)]
