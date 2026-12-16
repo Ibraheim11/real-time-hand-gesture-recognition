@@ -1,4 +1,25 @@
-# Final academic submission and rehearsal
+# Current submission guide — December 16, 2026
+
+GestureAI · Route Academy AI & Machine Learning Diploma · Project 3.7.
+
+Project contributors: **Ibrahem Ashraf Shaldoum** (original academic development) and **Mohamed Hisham Qassim** (subsequent AI-assisted engineering). See [contributions](../CONTRIBUTIONS.md). Formal approval of the revised team remains unconfirmed.
+
+## Submission evidence
+
+- [Public repository](https://github.com/Ibraheim11/real-time-hand-gesture-recognition), [executed notebook](../notebooks/Final_Project.ipynb), [README](../README.md).
+- [Online pretrained demonstration](https://gestureai-ibraheim.streamlit.app/): seven gestures at 0.50. The local academic model uses nine gestures at 0.97. No webcam or online accuracy claim.
+- [Integration acceptance A1–A9](integration.md#academic-checklist) and [post-merge CI](https://github.com/Ibraheim11/real-time-hand-gesture-recognition/actions/runs/49682618969): 111 Python tests per Windows, Ubuntu and Docker; eight JavaScript tests per Windows and Ubuntu.
+- The separate submission package includes an editable 18-slide presentation, static PDF, slide-by-slide roles and notes, live demonstration guide and editable technical report. Keep those materials with the team's approved submission archive.
+- Proposed seven-minute presentation (3:30 each): Ibrahem slides 1, 2, 5–9, 12, 17; Mohamed slides 3, 4, 10, 11, 13–16, 18. Confirm the official duration.
+
+## Before submitting
+
+Confirm the official requirements and team approval. Rehearse the native PowerPoint playback and live demo on the actual presentation laptop; verify camera, mobile and hosted revision. Verify the authorized academic export locally without retraining or repeating the frozen test. Keep private data and weights out of public delivery. Use the static PDF and recorded image inference as fallback, not proof of live camera operation.
+
+## Historical individual-delivery record
+
+The following is retained for provenance and describes the earlier milestone, not the current team, test counts or deployment scope.
+
 
 Developer: Ibrahem Ashraf Shaldoum. Route Academy AI & Machine Learning Diploma,
 project 3.7. Individual-project approval is developer-provided information.
