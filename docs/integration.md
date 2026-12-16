@@ -2,7 +2,7 @@
 
 ## Scope and operation
 
-The public branch combines the three contributor branches at d71668e. Follow the [README](../README.md) for setup. See [architecture](architecture.md) for execution paths and [attribution](../CONTRIBUTIONS.md) for responsibilities.
+The public main combines the three contributor branches; integration PR #8 was merged on December 16, 2026. The private cloud integration PR #1 was also merged. Follow the [README](../README.md) for setup. See [architecture](architecture.md) for execution paths and [attribution](../CONTRIBUTIONS.md) for responsibilities.
 
 | Path | Input and processing | Classes and policy |
 | --- | --- | --- |
@@ -32,7 +32,7 @@ node --test tests/browser.test.mjs tests/practice.test.mjs
 
 Windows Python 3.12.10 and Node 22.22.3 were used. The initial pytest run had 107 passes and four failures. AppTest needed absolute paths and the detector fixture needed in-memory decoding on a Unicode Windows path. A native handle exception accompanied the demo initialization failure. With Python-level capture the four affected tests passed and the full suite passed 111 tests in 90.53 seconds. The equivalent pytest default was then configured and four real detector/demo tests passed again. Ruff lint and formatting passed for 125 files, 144 installed packages passed dependency checks and all eight Node tests passed. The detector probe saw one hand with 21 landmarks.
 
-Server-side inference recognized the licensed thumb fixture and returned no hand for a blank image. Both still-image input routes were tested with mocks. The standalone browser component recognized the official thumb example, cleared the prediction on Stop and displayed the Victory instructions. Simulated tests cover camera cancellation, permission denial and cleanup. No physical camera, production console, current Docker run or hosted CI run was verified here.
+Server-side inference recognized the licensed thumb fixture and returned no hand for a blank image. Both still-image input routes were tested with mocks. The standalone browser component recognized the official thumb example, cleared the prediction on Stop and displayed the Victory instructions. Simulated tests cover camera cancellation, permission denial and cleanup. No physical camera or production console was verified in that local run. Subsequent hosted CI evidence is recorded below.
 
 The recorded notebook blob has SHA-256 `27a05f42e8febd9a56c2fbc8769949be83d66da64c9b9a8e55f5f66329709ad2`. The public ledger is complete, has one run and matches the evaluation JSON hash. No training, test prediction, recalibration or notebook execution took place on the academic run. A new exclusive first-access reservation was tested only against temporary synthetic files.
 
@@ -66,3 +66,7 @@ Keep the deployment repository private. Review shared source first. Preserve its
 - Check mirrored alignment, changing gestures, blank and two-hand scenes, frame counters, partial holds, release, reset and stale preview removal.
 - Test actual camera snapshots and uploads. On an authorized academic machine verify trusted startup and live inference without accessing the final test set.
 - Confirm the hosted model disclosure, privacy text and absence of audio, video recording or live demo frame uploads.
+
+## Post-merge acceptance evidence (December 16, 2026)
+
+[Public main CI run 49682618969](https://github.com/Ibraheim11/real-time-hand-gesture-recognition/actions/runs/49682618969) completed successfully at `36f88a07d1fb6c14ca536d597f97792944624811`. Job logs confirm 111 Python tests each on Windows, Ubuntu and Docker, eight Node tests each on Windows and Ubuntu, and passing Ruff checks. The private deployment integration is merged; the shared demo UI at revision `273a74af3c61c8ed6bdaeb1f8b3935dde701a23f` matches the tested public revision. These checks do not establish the live hosted revision or physical-camera acceptance. Documentation-only cleanup does not change the frozen evaluation or runtime.
