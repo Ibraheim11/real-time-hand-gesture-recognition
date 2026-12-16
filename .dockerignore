@@ -9,6 +9,7 @@
 !AGENTS.md
 !THIRD_PARTY_NOTICES.md
 !app.py
+!demo.py
 !model/
 !model/*.py
 !src/
@@ -36,3 +37,7 @@
 !docs/*.md
 **/__pycache__/
 **/*.pyc
+
+# Downloaded demo assets are staged and verified at runtime, never baked into the image.
+src/ui/browser_gesture/*.task
+src/ui/browser_gesture/*.jpg
