@@ -29,6 +29,7 @@ def main() -> None:
     subprocess.run(["uv", "pip", "check"], check=True)
     save("installed-packages.json", inventory())
     fetch()
+    subprocess.run([sys.executable, "-m", "scripts.prepare_demo"], check=True)
     subprocess.run(["ruff", "check", "."], check=True)
     subprocess.run(["ruff", "format", "--check", "."], check=True)
     subprocess.run(
