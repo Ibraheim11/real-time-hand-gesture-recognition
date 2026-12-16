@@ -78,6 +78,9 @@ def main():
         st.caption("Pretrained Cloud Demo")
         page = st.radio("Workspace", PAGES, key="demo_page")
         st.caption("MediaPipe · 7 gestures · threshold 0.50")
+        st.divider()
+        st.caption("Project contributors")
+        st.markdown("**Ibrahem Ashraf Shaldoum**  \n**Mohamed Hisham Qassim**")
     st.caption("GESTUREAI   /   PRETRAINED CLOUD DEMO")
     st.title(page)
     if page == "Overview":
@@ -86,6 +89,8 @@ def main():
             "<p>Practice seven static poses with live feedback, or check a single photo.</p></div>",
             unsafe_allow_html=True,
         )
+        st.markdown("**Project contributors:** Ibrahem Ashraf Shaldoum · Mohamed Hisham Qassim")
+        st.caption("Route Academy · AI & Machine Learning Diploma")
         st.info(
             "This demo uses the pretrained MediaPipe Gesture Recognizer. "
             "The nine-class academic classifier runs separately."
@@ -139,17 +144,27 @@ def main():
             "returns unknown. This policy does not alter the academic 0.97 threshold."
         )
     elif page == "About":
+        st.subheader("Project contributors")
+        left, right = st.columns(2)
+        with left.container(border=True):
+            st.markdown("**Ibrahem Ashraf Shaldoum**")
+            st.caption("AI & ML Engineer · Original academic development")
+        with right.container(border=True):
+            st.markdown("**Mohamed Hisham Qassim**")
+            st.caption("AI & ML Engineer · Subsequent AI-assisted engineering")
         st.write(
-            "Ibrahem Ashraf Shaldoum — Route Academy AI & Machine Learning project. "
-            "The primary academic system uses a custom-trained Logistic Regression classifier. "
-            "This online demonstration uses a separate pretrained model."
+            "Route Academy AI & Machine Learning Diploma project. "
+            "The academic system uses a custom-trained Logistic Regression classifier; "
+            "this demonstration uses a separate pretrained model."
         )
-        st.caption("Subsequent engineering · Mohamed Hisham Qassim with AI assistance")
         st.markdown(
             "MediaPipe Authors / Google — [Apache-2.0 license]"
             "(https://github.com/google-ai-edge/mediapipe/blob/master/LICENSE). "
             "No endorsement or warranties. See deployment license notices."
         )
+
+    st.divider()
+    st.caption("GestureAI · Ibrahem Ashraf Shaldoum & Mohamed Hisham Qassim")
 
 
 if __name__ == "__main__":
