@@ -1,6 +1,6 @@
 # Individual contributions
 
-Developer and sole team member: **Ibrahem Ashraf Shaldoum**. Academy approval for individual delivery is user-reported, not independently verified.
+Original academic developer and sole member at initial delivery: **Ibrahem Ashraf Shaldoum**. Academy approval for individual delivery is user-reported, not independently verified.
 
 | Milestone | Responsibility | Evidence / actual status |
 | --- | --- | --- |
@@ -31,3 +31,21 @@ contents, prepared final documentation and rehearsal notes, and handled the appr
 GitHub delivery. Ibrahem retains responsibility for understanding/presenting the
 work and submitting it to the academy. No agent-performed rehearsal or academy
 submission is claimed. See [final evidence](reports/evidence/final-delivery.md).
+
+## Subsequent development — proposed responsibilities (December 16, 2026)
+
+Mohamed Hisham Qassim (@MohamedQassim1) approved a proposed role distribution for subsequent improvements. Ibrahem's approval and academy team-status confirmation remain outstanding. Both proposed project roles are AI & Machine Learning Engineer; these are project roles, not employment claims.
+
+- Ibrahem: original academic development, data preparation, feature engineering, tuning/calibration, architecture and deployment infrastructure.
+- Mohamed: training/selection/evaluation review, authorized independent experiments if separately approved, MediaPipe and inference understanding, application improvements, testing and documentation.
+- Shared: preprocessing and feature-engineering review, documentation, GitHub review, final testing, presentation and defense.
+
+The accepted original model, results and authorship remain unchanged. Reviewing an existing training run is not equivalent to training its original model. New contributions require dated evidence, actual author/reviewer attribution and disclosure of AI assistance. Branch creation alone is not a completed engineering contribution.
+
+Development branches created through Mohamed's connected GitHub account: `refactor/core-quality`, `feature/streamlit-experience`, `docs/team-portfolio`. Documentation edits prepared with ChatGPT assistance are proposals pending review; no fresh runtime acceptance or production deployment is claimed.
+
+## Subsequent integration · December 16, 2026
+
+Mohamed Hisham Qassim (@MohamedQassim1) directed the follow-up engineering. The three contributor branches supplied the reliability criteria and counter test, initial practice state machine and tests, and portfolio, architecture and review notes. The integration preserves those commits.
+
+At Mohamed's direction, Codex inspected both codebases, integrated the existing browser deployment fixes, extended practice, implemented session analytics and inference safeguards, wrote regression tests, ran the checks in [integration verification](docs/integration.md) and prepared the documentation. These are AI-assisted contributions under Mohamed's Git identity. No independent model training, academic reevaluation or physical webcam validation by Mohamed is claimed. Original academic work and metrics remain attributed above. No academy approval for a revised team is documented here.

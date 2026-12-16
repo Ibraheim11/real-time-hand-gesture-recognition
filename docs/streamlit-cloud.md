@@ -1,3 +1,9 @@
+# Current deployment path
+
+The private pretrained demonstration uses browser inference. Follow [integration and deployment](integration.md). No academic classifier or TURN credentials are needed. Do not replace this deployment with the historical academic snapshot builder.
+
+The following notes concern an earlier academic hosting proposal. Its restrictions still apply to academic weights.
+
 # M12 Streamlit Community Cloud preparation
 
 Status: BLOCKED pending selection/provisioning of a private model source and account deployment. No public application URL has been verified.

@@ -2,7 +2,7 @@
 
 from concurrent.futures import ThreadPoolExecutor
 
-from app import FrameCounter
+from src.ui.live import FrameCounter
 
 
 def test_frame_counter_returns_frames_without_retaining_them():

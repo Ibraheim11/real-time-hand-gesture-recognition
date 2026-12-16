@@ -9,6 +9,7 @@ import pytest
 from mediapipe.tasks.python.vision.hand_landmarker import HandLandmark
 
 from model.hand_detector import create_smoke_detector
+from model.inference import decode_image
 from scripts.fetch_smoke_assets import MANIFEST, ROOT
 
 
@@ -25,7 +26,10 @@ def detector():
 
 @pytest.mark.integration
 def test_detector_hand_and_no_hand(detector):
-    image = mp.Image.create_from_file(str(ROOT / "data/samples/thumb_up.jpg"))
+    image = mp.Image(
+        image_format=mp.ImageFormat.SRGB,
+        data=decode_image((ROOT / "data/samples/thumb_up.jpg").read_bytes()),
+    )
     result = detector.detect(image)
     assert len(result.hand_landmarks) == 1
     points = np.array([[p.x, p.y, p.z] for p in result.hand_landmarks[0]])

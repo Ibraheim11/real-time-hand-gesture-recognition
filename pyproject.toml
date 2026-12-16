@@ -24,6 +24,8 @@ line-length = 100
 select = ["E", "F", "I"]
 
 [tool.pytest.ini_options]
+# Keep native MediaPipe handles stable across tests on Windows.
+addopts = "--capture=sys"
 testpaths = ["tests"]
 pythonpath = ["."]
 markers = ["integration: requires separately retrieved licensed runtime assets"]

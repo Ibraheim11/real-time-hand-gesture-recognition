@@ -2,6 +2,45 @@
 
 **Real-Time Intelligent Hand Gesture Recognition**
 
+Route Academy AI & Machine Learning Diploma — project 3.7.
+
+Original academic development: Ibrahem Ashraf Shaldoum. Mohamed Hisham Qassim directed subsequent AI-assisted engineering. Attribution and pending team approval are documented in [CONTRIBUTIONS.md](CONTRIBUTIONS.md).
+
+## Current baseline (December 16, 2026)
+
+- Public source: [repository](https://github.com/Ibraheim11/real-time-hand-gesture-recognition) and [v1.0.0 release](https://github.com/Ibraheim11/real-time-hand-gesture-recognition/releases/tag/v1.0.0).
+- Academic runtime: custom calibrated Logistic Regression, nine static single-hand classes, 52 features, threshold 0.97. Private classifier and dataset are not included in the public checkout.
+- Hosted demonstration: [GestureAI](https://gestureai-ibraheim.streamlit.app/), a separate pretrained MediaPipe demonstration, not the academic classifier. Its deployed revision and live behavior have not been independently verified in this review.
+- Recorded academic held-out landmark accuracy: 99.11%; macro F1: 0.991111; unknown rejection: 66%. These are not webcam or hosted-demo accuracy figures.
+- Historical CI run [49548197839](https://github.com/Ibraheim11/real-time-hand-gesture-recognition/actions/runs/49548197839): 95 tests passed per Windows, Ubuntu and Docker environment according to the inspected audit. Fresh branch checks are in [integration verification](docs/integration.md).
+- Preserve the frozen model, thresholds, final-test ledger, notebook and academic evidence. Do not redistribute private data or weights without authorization and license review.
+
+See [model card](docs/model-card.md), [local application guide](docs/application-guide.md), [cloud deployment notes](docs/streamlit-cloud.md), and [third-party notices](THIRD_PARTY_NOTICES.md).
+
+## Run the integration branch
+
+Use Python 3.12.10 and uv. Browser tests use Node 22. Run from the repository root.
+
+```powershell
+uv sync --locked --group dev
+uv run --locked python -m scripts.fetch_smoke_assets
+uv run --locked python -m scripts.prepare_demo
+uv run --locked streamlit run demo.py --server.address 127.0.0.1
+```
+
+Preparation verifies the public detector, thumb-up example and pretrained demo bundle. No HaGRID or academic weight downloads occur. Open Live Recognition, try the official example, then choose a practice target. Stop clears the preview. Snapshot and Image Recognition process stills on the server.
+
+For the academic app use `uv run --locked streamlit run app.py --server.address 127.0.0.1` or the [Docker workflow](docs/application-guide.md). Academic recognition requires an authorized installation with the accepted private export under `model/artifacts/m4-m5/export`. The public checkout still shows the library, methods and recorded performance. Never run training or evaluation to start the app.
+
+See [integration notes](docs/integration.md) for classes, privacy, tests, deployment and A1–A9.
+
+## Historical delivery README (preserved for provenance)
+
+The following is the original milestone record. Status statements and counts below describe their respective historical checkpoints; the current baseline above takes precedence.
+
+
+**Real-Time Intelligent Hand Gesture Recognition**
+
 Ibrahem Ashraf Shaldoum — AI Engineer
 
 Route Academy AI & Machine Learning Graduation Project

@@ -1,4 +1,34 @@
-# Proposed architecture and contracts
+# GestureAI architecture
+
+## Current source baseline — December 16, 2026
+
+The project has two distinct recognition paths. The local academic application uses the frozen custom classifier; the hosted demonstration uses a separate pretrained MediaPipe gesture recognizer. Do not transfer metrics or label mappings between them.
+
+### Local academic path
+
+1. Still image decoding or browser WebRTC frame capture.
+2. CPU MediaPipe Hand Landmarker extracts 21 two-dimensional landmarks per detected hand.
+3. Shared geometry produces 52 features: wrist-centered, radius-normalized XY coordinates and ten fingertip distances.
+4. The trusted artifact contains a scaled, sigmoid-calibrated Logistic Regression classifier for nine static gestures.
+5. The frozen 0.97 threshold and explicit hand-count/geometry states control the result.
+6. Streamlit presents the label, confidence and overlay. The local video processor owns session resources and counters.
+
+Source entry points: `app.py`, `model/inference.py`, `model/runtime.py`, `src/features/geometry.py`, `src/ui/live.py` and `src/ui/session.py`. Training and evaluation are separate under `src/training/` and `src/evaluation/`. The public checkout excludes private academic model weights and dataset rows.
+
+### Hosted demonstration
+
+The public source includes a separate pretrained demo under `model/cloud_demo.py` and `src/ui/demo_app.py`. The public demo starts at `demo.py`. The private deployment retains its own `app.py`. Both use the browser component in `src/ui/browser_gesture/`. Tasks Vision 0.10.21 receives the original frame. One canvas transform mirrors that same frozen image and its landmarks together. Each run owns an abort signal, media tracks, animation callback and recognizer. Cancellation invalidates the run before releasing resources. Late resources are closed.
+
+Uploads and snapshots share one server decoder and DemoEngine. The browser live path uses no server video, audio, TURN or recording. Academic WebRTC sends frames to the local Python process and uses IMAGE-mode Hand Landmarker detection. See [practice and analytics](integration.md). The academic accuracy is not a measurement of this demo.
+
+### Evidence and change boundaries
+
+Recorded academic accuracy is 99.11% on held-out source landmarks, not physical webcam input. Preserve the original model, feature schema, threshold, notebook, evaluation ledger and reports. Application changes must be tested without repeating the frozen evaluation. This documentation review is not fresh runtime verification.
+
+## Historical architecture proposal (preserved)
+
+The sections below record earlier design decisions; statements about missing modules and proposed detector modes are historical rather than descriptions of the current implementation.
+
 
 ## M1-R execution environment update
 

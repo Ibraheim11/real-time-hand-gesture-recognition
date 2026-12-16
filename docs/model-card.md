@@ -1,5 +1,8 @@
 # Static single-hand gesture classifier
 
+> Current-state note (2026-12-16): This card preserves the original academic model and its evaluation. Later local application integration exists; the separately hosted pretrained demonstration does not use these academic metrics. Historical webcam statements below refer to the original milestone. No new evaluation or runtime acceptance is claimed.
+
+
 Developer: Ibrahem Ashraf Shaldoum, Route Academy AI & Machine Learning Diploma.
 M4/M5 completed December 13, 2026 (Africa/Cairo). CPU sklearn 1.10.0; Python 3.12.10.
 

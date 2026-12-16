@@ -8,7 +8,6 @@ import streamlit as st
 from model.inference import InferenceEngine, accepted_artifact, decode_image
 from src.cloud import cloud_enabled, ice_configuration
 from src.ui.content import GESTURES, PAGES, benchmark
-from src.ui.live import FrameCounter  # noqa: F401 -- preserve M1 counter import contract
 from src.ui.session import LiveSession
 from src.ui.style import CSS
 
@@ -30,7 +29,10 @@ def result_panel(result):
     label = GESTURES[result["label"]][1] if result.get("label") in GESTURES else result["message"]
     if result["state"] == "recognized":
         st.success(label)
-    elif result["state"] in ("invalid_input", "model_unavailable"):
+    elif result["state"].endswith("_error") or result["state"] in (
+        "invalid_input",
+        "model_unavailable",
+    ):
         st.error(label)
     else:
         st.info(label)
@@ -125,9 +127,20 @@ def live_page(artifact):
     st.caption(
         "Live video · audio disabled · no recording · original orientation · one hand at a time"
     )
-    if "gesture_live" not in st.session_state:
-        st.session_state.gesture_live = LiveSession(lambda: InferenceEngine(artifact=artifact))
-    slot = st.session_state.gesture_live
+    slot = st.session_state.get("gesture_live")
+    if slot is None or slot.artifact is not artifact:
+        if slot is not None:
+            slot.close()
+        slot = LiveSession(lambda: InferenceEngine(artifact=artifact), artifact=artifact)
+        st.session_state.gesture_live = slot
+    target = st.selectbox(
+        "Practice target",
+        [None, *GESTURES],
+        format_func=lambda key: GESTURES[key][1] if key else "Free recognition",
+    )
+    if target:
+        st.info(f"{GESTURES[target][2]} Hold for one second, then release to try again.")
+    slot.configure(target, st.button("Reset session statistics"))
     context = webrtc_streamer(
         key="gestureai-live",
         mode=WebRtcMode.SENDRECV,
@@ -146,8 +159,14 @@ def live_page(artifact):
         video_html_attrs={"autoPlay": True, "controls": True, "muted": True, "playsInline": True},
         desired_playing_state=False if artifact is None else None,
     )
+    if not context.state.playing and not context.state.signalling:
+        slot.close()
     if artifact is None:
         st.warning("Live inference requires the trusted local model. Camera is stopped.")
+    st.caption(
+        "Camera blocked? Allow camera access for localhost, close other camera apps "
+        "and restart. You can also upload a still image."
+    )
     st.button("Refresh live statistics")
 
     @st.fragment(run_every=1.0 if context.state.playing else None)
@@ -158,7 +177,27 @@ def live_page(artifact):
         b.metric("Processed frames", snapshot["processed"] if snapshot else 0)
         c.metric("Processed FPS", f"{snapshot['fps']:.1f}" if snapshot else "—")
         if snapshot:
-            result_panel(snapshot)
+            if snapshot["ended"]:
+                st.info(snapshot["message"])
+            else:
+                result_panel(snapshot)
+            if snapshot["target"]:
+                st.progress(
+                    snapshot["progress"],
+                    text=f"Practice · {snapshot['successes']} holds / "
+                    f"{snapshot['attempts']} attempts",
+                )
+            st.write(
+                f"Recognized frames {snapshot['recognized']} · "
+                f"Rejected {snapshot['rejected']} · "
+                f"Recent stability {snapshot['stability']:.0%}"
+            )
+            st.caption("Last gestures · " + (" → ".join(snapshot["history"]) or "None yet"))
+            if snapshot["frequency"]:
+                st.caption(
+                    "Frames per gesture · "
+                    + " · ".join(f"{key} {n}" for key, n in snapshot["frequency"].items())
+                )
             st.caption(
                 f"Skipped stale frames: {snapshot['dropped']} · "
                 f"resources released: {snapshot['ended']}"
@@ -218,6 +257,10 @@ def performance(test, data):
         strict=True,
     ):
         col.metric(title, f"{test['closed_set'][key]:.2%}")
+    st.info(
+        "These results measure stored landmarks. Webcam accuracy depends on "
+        "detection, lighting and framing. The browser demo has a separate classifier."
+    )
     st.subheader("Models compared")
     path = Path("reports/metrics/m4-model-comparison.csv")
     if path.exists():
@@ -296,6 +339,7 @@ def how_it_works():
 
 
 def about():
+    st.caption("Subsequent engineering · Mohamed Hisham Qassim with AI assistance")
     st.markdown(
         "### Ibrahem Ashraf Shaldoum\n**AI Engineer**\n\n"
         "Route Academy AI & Machine Learning Graduation Project\n\n"
@@ -345,6 +389,7 @@ def main():
         st.divider()
         st.caption("Ibrahem Ashraf Shaldoum\n\nAI Engineer · Route Academy")
         st.caption("Local processing · no recordings")
+        st.caption("Academic · 9 gestures · threshold 0.97")
     artifact, error = trusted_model()
     if artifact is not None:
         st.success("Trusted model ready · frozen policy 0.97")
@@ -354,6 +399,8 @@ def main():
             "local artifacts are installed."
         )
         if st.button("Retry trusted model"):
+            if "gesture_live" in st.session_state:
+                st.session_state.pop("gesture_live").close()
             trusted_model.clear()
             st.rerun()
     st.title("GestureAI" if page == "Overview" else page)

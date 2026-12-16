@@ -13,7 +13,7 @@ def cloud_enabled():
 
 
 def detector_asset(destination=Path("assets/hand_landmarker.task"), opener=None):
-    if not cloud_enabled():
+    if not cloud_enabled() and not destination.exists():
         return destination
     entry = json.loads(Path("reports/evidence/m1-assets.json").read_text())[0]
     expected_size, expected_hash = entry["size_bytes"], entry["sha256"]
@@ -24,9 +24,11 @@ def detector_asset(destination=Path("assets/hand_landmarker.task"), opener=None)
         )
 
     if destination.is_file():
-        if not valid(destination.read_bytes()):
+        if destination.stat().st_size != expected_size or not valid(destination.read_bytes()):
             raise ValueError("Detector cache checksum mismatch")
         return destination
+    if not cloud_enabled():
+        raise FileNotFoundError(destination)
     request = urllib.request.Request(entry["url"], headers={"User-Agent": "GestureAI"})
     with (opener or urllib.request.urlopen)(request, timeout=30) as response:
         payload = response.read(expected_size + 1)

@@ -9,12 +9,16 @@ import numpy as np
 from mediapipe.tasks.python.vision.hand_landmarker import HandLandmark
 
 from model.hand_detector import create_smoke_detector
+from model.inference import decode_image
 from scripts.fetch_smoke_assets import ROOT, fetch
 
 
 def probe() -> dict:
     fetch()
-    image = mp.Image.create_from_file(str(ROOT / "data/samples/thumb_up.jpg"))
+    image = mp.Image(
+        image_format=mp.ImageFormat.SRGB,
+        data=decode_image((ROOT / "data/samples/thumb_up.jpg").read_bytes()),
+    )
     rgb = image.numpy_view()[:, :, :3]
     with create_smoke_detector(ROOT / "assets/hand_landmarker.task") as detector:
         hand = detector.detect(image)

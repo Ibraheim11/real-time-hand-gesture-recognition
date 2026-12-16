@@ -1,4 +1,4 @@
-"""Small CPU detector factory for M1 infrastructure probes, not final inference."""
+"""CPU image-mode landmark detector for academic inference and smoke probes."""
 
 from pathlib import Path
 
@@ -12,7 +12,7 @@ def create_smoke_detector(asset: Path) -> vision.HandLandmarker:
         raise FileNotFoundError(f"Retrieve the licensed detector asset first: {asset}")
     options = vision.HandLandmarkerOptions(
         base_options=python.BaseOptions(
-            model_asset_path=str(asset.resolve()), delegate=python.BaseOptions.Delegate.CPU
+            model_asset_buffer=asset.read_bytes(), delegate=python.BaseOptions.Delegate.CPU
         ),
         running_mode=vision.RunningMode.IMAGE,
         num_hands=2,
